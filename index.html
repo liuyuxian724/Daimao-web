@@ -13,7 +13,7 @@
     <style>
         :root {
             /* 淺色馬卡龍模式：馬卡龍藍粉為主色 */
-            --bg-base: #fcf8fc;
+            --bg-base: #f6f9ff;
             --surface: rgba(255, 255, 255, 0.88);
             --surface-strong: #ffffff;
             --ink-main: #23263d;
@@ -24,28 +24,33 @@
             --blue-dark: #437dd6;
             --blue-soft: #eaf2ff;
 
-            --pink: #eb7aa9;
-            --pink-dark: #cf5e8d;
-            --pink-soft: #ffedf5;
+            --pink: #f49bc0;
+            --pink-dark: #d976a1;
+            --pink-soft: #fff3f8;
 
-            --accent-sub: #9e82ed;
-            --accent-sub-soft: #f3eeff;
+            --accent-sub: #6fa6f7;
+            --accent-sub-soft: #eef5ff;
 
-            /* 淺色馬卡龍漸層：粉藍 → 草莓粉 */
             --main-grad: linear-gradient(135deg, var(--blue), var(--pink));
             --main-grad-h: linear-gradient(90deg, var(--blue), var(--pink));
 
-            --border: rgba(92, 152, 242, 0.18);
-            --border-strong: rgba(235, 122, 169, 0.34);
-            --shadow-sm: 0 8px 26px rgba(92, 152, 242, 0.06);
-            --shadow-lg: 0 20px 46px rgba(235, 122, 169, 0.14);
+            --border: rgba(92, 152, 242, 0.2);
+            --border-strong: rgba(235, 122, 169, 0.36);
+            --shadow-sm: 0 8px 26px rgba(92, 152, 242, 0.08);
+            --shadow-lg: 0 20px 46px rgba(235, 122, 169, 0.16);
             --radius-xl: 25px;
-            --dot-grid: rgba(235, 122, 169, 0.09);
+
+            --bg-layers:
+                radial-gradient(circle at 12% 14%, rgba(168, 208, 255, 0.55) 0%, transparent 38%),
+                radial-gradient(circle at 88% 16%, rgba(255, 212, 231, 0.48) 0%, transparent 40%),
+                radial-gradient(circle at 72% 84%, rgba(176, 215, 255, 0.48) 0%, transparent 42%),
+                radial-gradient(rgba(120, 155, 215, 0.17) 1px, transparent 1px),
+                linear-gradient(155deg, #f5f9ff 0%, #f9fbff 52%, #fff8fb 100%);
         }
 
         /* 深色馬卡龍模式：馬卡龍藍紫為主色 */
         body.dark-theme {
-            --bg-base: #111324;
+            --bg-base: #0b1020;
             --surface: rgba(24, 28, 52, 0.88);
             --surface-strong: #202647;
             --ink-main: #f6f5ff;
@@ -63,18 +68,25 @@
             --accent-sub: #f49ec4;
             --accent-sub-soft: rgba(244, 158, 196, 0.14);
 
-            /* 深色馬卡龍漸層：粉藍 → 薰衣草紫 */
             --main-grad: linear-gradient(135deg, var(--blue), var(--purple));
             --main-grad-h: linear-gradient(90deg, var(--blue), var(--purple));
 
-            --border: rgba(140, 184, 255, 0.18);
-            --border-strong: rgba(194, 168, 255, 0.36);
+            --border: rgba(140, 184, 255, 0.2);
+            --border-strong: rgba(194, 168, 255, 0.38);
             --shadow-sm: 0 10px 28px rgba(0, 0, 0, 0.36);
             --shadow-lg: 0 24px 52px rgba(0, 0, 0, 0.54);
-            --dot-grid: rgba(194, 168, 255, 0.08);
+
+            --bg-layers:
+                radial-gradient(circle at 15% 15%, rgba(92, 138, 242, 0.26) 0%, transparent 42%),
+                radial-gradient(circle at 86% 20%, rgba(162, 112, 245, 0.22) 0%, transparent 44%),
+                radial-gradient(circle at 65% 85%, rgba(110, 175, 255, 0.16) 0%, transparent 45%),
+                radial-gradient(rgba(165, 190, 255, 0.11) 1px, transparent 1px),
+                linear-gradient(160deg, #0b1020 0%, #12182d 52%, #171429 100%);
         }
 
-        * {
+        *,
+        *::before,
+        *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -82,40 +94,101 @@
 
         html {
             scroll-behavior: smooth;
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: "Plus Jakarta Sans", "Noto Sans TC", sans-serif;
         }
 
         body {
-            font-family: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg-base);
-            background-image:
-                radial-gradient(circle at 10% 8%, rgba(92, 152, 242, 0.17) 0%, transparent 44%),
-                radial-gradient(circle at 90% 10%, rgba(235, 122, 169, 0.17) 0%, transparent 44%),
-                radial-gradient(circle at 82% 80%, rgba(158, 130, 237, 0.12) 0%, transparent 44%),
-                radial-gradient(circle at 16% 82%, rgba(235, 122, 169, 0.12) 0%, transparent 42%);
-            background-attachment: fixed;
-            color: var(--ink-main);
-            line-height: 1.76;
-            -webkit-font-smoothing: antialiased;
+            position: relative;
+            min-height: 100vh;
+            max-width: 100%;
             overflow-x: hidden;
-            transition: background-color 0.35s ease, color 0.35s ease;
+            color: var(--ink-main);
+            background-color: var(--bg-base);
+            background-image: var(--bg-layers);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px, 100% 100%;
+            background-attachment: fixed;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        body.dark-theme {
-            background-image:
-                radial-gradient(circle at 10% 8%, rgba(140, 184, 255, 0.16) 0%, transparent 44%),
-                radial-gradient(circle at 90% 10%, rgba(194, 168, 255, 0.18) 0%, transparent 44%),
-                radial-gradient(circle at 82% 80%, rgba(194, 168, 255, 0.13) 0%, transparent 44%),
-                radial-gradient(circle at 16% 82%, rgba(140, 184, 255, 0.12) 0%, transparent 42%);
-        }
-
-        body::before {
-            content: "";
+        /* 背景輕柔浮動裝飾 */
+        .bg-decor-layer {
             position: fixed;
             inset: 0;
-            background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
-            background-size: 24px 24px;
+            z-index: 0;
             pointer-events: none;
-            z-index: -1;
+            overflow: hidden;
+        }
+
+        .decor-item {
+            position: absolute;
+            opacity: 0.26;
+            will-change: transform;
+            animation: floatSlow 10s ease-in-out infinite;
+        }
+
+        .decor-item--drift {
+            animation: floatDrift 13s ease-in-out infinite;
+        }
+
+        .decor-item--twinkle {
+            animation: floatTwinkle 7.5s ease-in-out infinite;
+        }
+
+        body.dark-theme .decor-item {
+            opacity: 0.2;
+        }
+
+        @keyframes floatSlow {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-11px) rotate(3.5deg);
+            }
+        }
+
+        @keyframes floatDrift {
+
+            0%,
+            100% {
+                transform: translate(0px, 0px) rotate(-2deg);
+            }
+
+            50% {
+                transform: translate(8px, -12px) rotate(4deg);
+            }
+        }
+
+        @keyframes floatTwinkle {
+
+            0%,
+            100% {
+                transform: translateY(0px) scale(1) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-7px) scale(1.08) rotate(12deg);
+            }
+        }
+
+        /* 淺色模式微調背景插圖色彩，確保無紫感、粉紅更輕柔 */
+        body:not(.dark-theme) .decor-feather-light {
+            filter: hue-rotate(-6deg) saturate(0.85);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .decor-item,
+            .decor-item--drift,
+            .decor-item--twinkle,
+            .hero-corner-feather {
+                animation: none !important;
+            }
         }
 
         /* 頂部閱讀進度條 */
@@ -130,13 +203,16 @@
             transition: width 0.1s ease-out;
         }
 
-        /* 懸浮膠囊導覽列 */
+        /* 固定懸浮膠囊導覽列（隨時可點） */
         header.navbar {
-            position: sticky;
-            top: 16px;
-            z-index: 100;
+            position: fixed;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            z-index: 120;
             max-width: 1000px;
-            margin: 16px auto 0;
+            margin: 0;
             padding: 0 18px;
         }
 
@@ -160,9 +236,10 @@
             letter-spacing: 0.04em;
             color: var(--ink-main);
             text-decoration: none;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 9px;
+            flex-shrink: 0;
         }
 
         .brand-dot {
@@ -237,11 +314,13 @@
             color: var(--purple);
         }
 
-        /* 主容器 */
+        /* 主容器（為固定頂部導覽列預留空間） */
         .container {
+            position: relative;
+            z-index: 1;
             max-width: 1000px;
             margin: 0 auto;
-            padding: 28px 20px 88px;
+            padding: 86px 20px 64px;
         }
 
         section {
@@ -286,6 +365,7 @@
         .section-sub {
             color: var(--ink-sub);
             font-size: 0.94rem;
+            line-height: 1.65;
             margin-top: 4px;
         }
 
@@ -308,63 +388,63 @@
             border-color: var(--border-strong);
         }
 
-        /* 柔和裝飾插畫（羽毛／貓咪／狗狗） */
-        .deco-feather {
-            position: absolute;
-            right: 22px;
-            top: 20px;
-            width: 56px;
-            height: 56px;
-            opacity: 0.42;
-            pointer-events: none;
-            transform: rotate(18deg);
-        }
-
-        .pet-charm-strip {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 5px 12px;
-            border-radius: 999px;
-            background: var(--surface-strong);
-            border: 1px solid var(--border);
-            font-size: 0.76rem;
-            font-weight: 700;
-            color: var(--ink-sub);
-        }
-
         /* 1. 個人資訊區塊（Bento 雙欄設計） */
         .hero-bento {
             display: grid;
-            grid-template-columns: 1.44fr 1.02fr;
+            grid-template-columns: minmax(0, 1.44fr) minmax(0, 1.02fr);
             gap: 20px;
+            align-items: stretch;
         }
 
         .hero-main {
-            padding: 36px;
+            padding: 32px 36px 36px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            gap: 20px;
+        }
+
+        .hero-corner-feather {
+            position: absolute;
+            top: 22px;
+            right: 26px;
+            width: 96px;
+            height: auto;
+            pointer-events: none;
+            opacity: 0.92;
+            animation: featherFloat 5.5s ease-in-out infinite;
+        }
+
+        @keyframes featherFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-5px) rotate(2.5deg);
+            }
         }
 
         .status-pill {
             display: inline-flex;
             align-items: center;
-            gap: 9px;
+            gap: 8px;
             width: fit-content;
             max-width: 100%;
-            background: linear-gradient(135deg, var(--blue-soft), var(--pink-soft));
+            background: var(--surface-strong);
             color: var(--blue-dark);
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 700;
             padding: 6px 14px;
             border-radius: 999px;
-            margin-bottom: 18px;
-            border: 1px solid var(--border-strong);
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
         }
 
         body.dark-theme .status-pill {
-            background: linear-gradient(135deg, var(--blue-soft), var(--purple-soft));
+            background: rgba(35, 42, 74, 0.85);
             color: var(--purple);
         }
 
@@ -372,37 +452,28 @@
             width: 8px;
             height: 8px;
             border-radius: 50%;
-            background: var(--pink);
+            background: var(--blue);
             flex-shrink: 0;
+            box-shadow: 0 0 8px rgba(92, 152, 242, 0.7);
             animation: pulseDot 2.2s infinite;
         }
 
         body.dark-theme .status-dot {
             background: var(--purple);
-            animation: pulseDotPurple 2.2s infinite;
+            box-shadow: 0 0 8px rgba(194, 168, 255, 0.75);
         }
 
         @keyframes pulseDot {
 
             0%,
             100% {
-                box-shadow: 0 0 0 0 rgba(235, 122, 169, 0.5);
+                transform: scale(1);
+                opacity: 1;
             }
 
             50% {
-                box-shadow: 0 0 0 6px rgba(235, 122, 169, 0);
-            }
-        }
-
-        @keyframes pulseDotPurple {
-
-            0%,
-            100% {
-                box-shadow: 0 0 0 0 rgba(194, 168, 255, 0.5);
-            }
-
-            50% {
-                box-shadow: 0 0 0 6px rgba(194, 168, 255, 0);
+                transform: scale(1.25);
+                opacity: 0.7;
             }
         }
 
@@ -412,13 +483,7 @@
             letter-spacing: -0.03em;
             line-height: 1.18;
             margin-bottom: 14px;
-            background: linear-gradient(135deg, var(--blue) 15%, var(--pink) 95%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        body.dark-theme .hero-name {
-            background: linear-gradient(135deg, var(--blue) 15%, var(--purple) 95%);
+            background: var(--main-grad);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -466,14 +531,13 @@
             color: var(--ink-sub);
             font-size: 0.95rem;
             line-height: 1.82;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
         }
 
         .identity-chips {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin-bottom: 24px;
         }
 
         .id-chip {
@@ -499,94 +563,150 @@
             color: var(--purple);
         }
 
-        .contact-row {
+        /* 聯絡資訊區塊 */
+        .contact-panel {
             display: flex;
             flex-wrap: wrap;
+            align-items: center;
             gap: 10px;
-            align-items: center;
+            max-width: 100%;
         }
 
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
+        .contact-mail-box {
+            flex: 1 1 210px;
+            min-width: 0;
+            padding: 12px 16px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(235, 244, 255, 0.94), rgba(255, 244, 249, 0.92));
+            border: 1px solid rgba(154, 178, 255, 0.45);
+            box-shadow: 0 6px 18px rgba(110, 130, 190, 0.12);
+        }
+
+        .contact-mail-label {
+            display: block;
+            font-size: 12px;
+            letter-spacing: 0.04em;
+            color: #5b6d9c;
+            margin-bottom: 3px;
+        }
+
+        .contact-mail-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: #263254;
+            word-break: break-all;
+        }
+
+        .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
             gap: 8px;
-            background: var(--main-grad);
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 0.87rem;
-            font-weight: 700;
-            padding: 11px 17px;
-            border-radius: 13px;
-            transition: all 0.22s ease;
-            box-shadow: 0 8px 22px rgba(235, 122, 169, 0.24);
         }
 
-        body.dark-theme .btn-primary {
-            color: #111324;
-            box-shadow: 0 8px 22px rgba(194, 168, 255, 0.26);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 28px rgba(92, 152, 242, 0.3);
-        }
-
-        .btn-ghost {
+        .contact-btn {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
-            background: var(--surface-strong);
-            color: var(--ink-main);
-            border: 1px solid var(--border);
-            text-decoration: none;
-            font-size: 0.87rem;
-            font-weight: 700;
-            padding: 11px 15px;
-            border-radius: 13px;
-            cursor: pointer;
+            justify-content: center;
+            gap: 6px;
+            padding: 11px 16px;
+            border-radius: 14px;
             font-family: inherit;
-            transition: all 0.22s ease;
+            font-size: 13.5px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .btn-ghost:hover {
-            background: var(--pink-soft);
-            border-color: var(--pink);
-            color: var(--pink-dark);
-            transform: translateY(-2px);
+        .contact-btn--copy {
+            background: var(--surface-strong);
+            color: #36456e;
+            border: 1px solid rgba(145, 170, 255, 0.45);
+            box-shadow: 0 4px 12px rgba(110, 130, 190, 0.1);
         }
 
-        body.dark-theme .btn-ghost:hover {
-            background: var(--purple-soft);
-            border-color: var(--purple);
-            color: var(--purple);
+        .contact-btn--copy:hover {
+            transform: translateY(-1px);
+            background: #f2f6ff;
+            border-color: #7ea6ff;
         }
 
-        /* 右側個人識別卡（放大純動物馬卡龍像素風頭像 ＋ 亮點 ＋ 數據） */
+        .contact-btn--github {
+            background: linear-gradient(135deg, #7eb2ff, #f7a8c8);
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 4px 14px rgba(126, 178, 255, 0.32);
+        }
+
+        .contact-btn--github:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(140, 184, 255, 0.45);
+        }
+
+        body.dark-theme .contact-mail-box {
+            background: linear-gradient(135deg, rgba(96, 138, 255, 0.16), rgba(168, 124, 255, 0.14));
+            border: 1px solid rgba(154, 178, 255, 0.34);
+            box-shadow: 0 6px 18px rgba(8, 12, 28, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        body.dark-theme .contact-mail-label {
+            color: #b7c5ff;
+        }
+
+        body.dark-theme .contact-mail-value {
+            color: #f3f6ff;
+        }
+
+        body.dark-theme .contact-btn--copy {
+            background: rgba(34, 41, 74, 0.85);
+            color: #e2e8ff;
+            border: 1px solid rgba(145, 170, 255, 0.28);
+        }
+
+        body.dark-theme .contact-btn--copy:hover {
+            background: rgba(52, 62, 108, 0.92);
+            border-color: rgba(168, 190, 255, 0.5);
+        }
+
+        body.dark-theme .contact-btn--github {
+            background: linear-gradient(135deg, rgba(118, 152, 255, 0.28), rgba(169, 122, 255, 0.28));
+            color: #ffffff;
+            border: 1px solid rgba(176, 156, 255, 0.45);
+        }
+
+        body.dark-theme .contact-btn--github:hover {
+            background: linear-gradient(135deg, rgba(118, 152, 255, 0.38), rgba(169, 122, 255, 0.38));
+            border-color: rgba(196, 180, 255, 0.7);
+        }
+
+        /* 右側個人識別卡 */
         .hero-side {
-            padding: 28px 24px;
+            padding: 20px 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: space-between;
+            justify-content: center;
             text-align: center;
-            gap: 14px;
+            gap: 10px;
         }
 
         .side-identity {
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
             width: 100%;
+            flex: 1 1 auto;
         }
 
         .avatar-frame {
-            width: 176px;
-            height: 176px;
-            border-radius: 38px;
+            width: min(286px, 100%);
+            aspect-ratio: 1 / 1;
+            height: auto;
+            border-radius: 36px;
             padding: 5px;
             background: var(--main-grad);
             box-shadow: 0 16px 32px rgba(92, 152, 242, 0.26);
-            margin-bottom: 14px;
             cursor: pointer;
             transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
             user-select: none;
@@ -596,14 +716,16 @@
             box-shadow: 0 16px 32px rgba(194, 168, 255, 0.28);
         }
 
-        .avatar-frame:hover {
+        .avatar-frame:hover,
+        .avatar-frame:focus-visible {
             transform: rotate(-2.5deg) scale(1.04);
+            outline: none;
         }
 
         .avatar-inner {
             width: 100%;
             height: 100%;
-            border-radius: 33px;
+            border-radius: 29px;
             background: var(--surface-strong);
             overflow: hidden;
             display: flex;
@@ -619,31 +741,82 @@
             display: block;
         }
 
-        .side-en-name {
-            font-size: 1.04rem;
-            font-weight: 800;
-            color: var(--ink-main);
+        .pet-charm-strip {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(145, 168, 255, 0.3);
+            box-shadow: 0 6px 18px rgba(126, 149, 235, 0.12);
         }
 
-        .side-tagline {
-            font-size: 0.8rem;
+        .pet-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .pet-badge svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .pet-badge--cat {
+            background: #ffe3f0;
+        }
+
+        .pet-badge--dog {
+            background: #e1eeff;
+        }
+
+        .pet-badge--dog svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .pet-charm-text {
+            font-size: 0.9rem;
             font-weight: 700;
-            color: var(--pink-dark);
-            margin-top: 3px;
+            letter-spacing: 0.02em;
+            color: var(--ink-main);
+            white-space: nowrap;
         }
 
-        body.dark-theme .side-tagline {
-            color: var(--purple);
+        body.dark-theme .pet-charm-strip {
+            background: linear-gradient(135deg, rgba(35, 42, 74, 0.92), rgba(48, 39, 78, 0.92));
+            border: 1px solid rgba(154, 178, 255, 0.35);
+            box-shadow: 0 8px 22px rgba(10, 14, 32, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        body.dark-theme .pet-charm-text {
+            color: #eef2ff;
+            text-shadow: 0 1px 6px rgba(154, 178, 255, 0.25);
+        }
+
+        body.dark-theme .pet-badge--cat {
+            background: rgba(196, 140, 255, 0.22);
+            border: 1px solid rgba(216, 175, 255, 0.35);
+        }
+
+        body.dark-theme .pet-badge--dog {
+            background: rgba(114, 172, 255, 0.22);
+            border: 1px solid rgba(145, 194, 255, 0.35);
         }
 
         .fun-fact-box {
             width: 100%;
             background: linear-gradient(135deg, var(--blue-soft), var(--pink-soft));
             border: 1px dashed var(--pink);
-            border-radius: 16px;
-            padding: 12px 14px;
-            font-size: 0.82rem;
-            line-height: 1.6;
+            border-radius: 15px;
+            padding: 9px 12px;
+            font-size: 0.8rem;
+            line-height: 1.5;
             color: var(--ink-main);
             font-weight: 700;
             cursor: pointer;
@@ -655,21 +828,23 @@
             border: 1px dashed var(--purple);
         }
 
-        .fun-fact-box:hover {
+        .fun-fact-box:hover,
+        .fun-fact-box:focus-visible {
             transform: scale(1.02);
+            outline: none;
         }
 
         .mini-stats {
             width: 100%;
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 10px;
+            gap: 8px;
         }
 
         .stat-box {
             background: var(--surface-strong);
-            border-radius: 15px;
-            padding: 12px 8px;
+            border-radius: 14px;
+            padding: 9px 8px;
             border: 1px solid var(--border);
         }
 
@@ -769,7 +944,7 @@
         }
 
         .skill-pill[data-domain="leadership"] .skill-dot {
-            background: var(--accent-sub);
+            background: var(--pink);
         }
 
         .skill-pill.dimmed {
@@ -835,10 +1010,6 @@
 
         .timeline-card[data-stage="junior"]::after {
             border-color: var(--pink);
-        }
-
-        .timeline-card[data-stage="college"]::after {
-            border-color: var(--blue);
         }
 
         body.dark-theme .timeline-card::after {
@@ -940,7 +1111,7 @@
             border: 1px solid var(--border);
         }
 
-        /* 4. 專案作品集卡片＋實作照片排版容器 */
+        /* 4. 專案作品集卡片 */
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -965,57 +1136,6 @@
             right: 0;
             height: 4px;
             background: var(--main-grad-h);
-        }
-
-        .project-photo-box {
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            border-radius: 16px;
-            overflow: hidden;
-            margin-bottom: 16px;
-            border: 1px solid var(--border);
-            background: linear-gradient(135deg, var(--blue-soft), var(--pink-soft));
-            position: relative;
-        }
-
-        body.dark-theme .project-photo-box {
-            background: linear-gradient(135deg, var(--blue-soft), var(--purple-soft));
-        }
-
-        .project-photo-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .photo-placeholder {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-            padding: 12px;
-            text-align: center;
-            color: var(--ink-sub);
-            font-size: 0.78rem;
-            font-weight: 700;
-        }
-
-        .photo-placeholder span.hint-path {
-            font-family: "JetBrains Mono", monospace;
-            font-size: 0.71rem;
-            color: var(--blue-dark);
-            background: var(--surface-strong);
-            padding: 2px 8px;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-        }
-
-        body.dark-theme .photo-placeholder span.hint-path {
-            color: var(--purple);
         }
 
         .project-meta {
@@ -1201,12 +1321,15 @@
             transform: translateY(0);
         }
 
+        /* 頁尾 */
         footer {
+            position: relative;
+            z-index: 1;
             text-align: center;
             color: var(--ink-muted);
-            font-size: 0.88rem;
-            margin-top: 76px;
-            padding-top: 24px;
+            margin: 28px auto 0;
+            padding: 20px 20px 32px;
+            max-width: 1000px;
             border-top: 1px solid var(--border);
         }
 
@@ -1217,13 +1340,31 @@
             gap: 10px;
             margin-bottom: 10px;
             flex-wrap: wrap;
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--ink-sub);
         }
 
-        /* 響應式設計：手機版（寬度 < 600px） */
-        @media (max-width: 600px) {
+        footer p {
+            font-size: 0.78rem;
+            line-height: 1.65;
+        }
+
+        /* 平板／窄螢幕響應式 */
+        @media (max-width: 860px) {
+            .hero-bento {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 手機版響應式（寬度 <= 640px） */
+        @media (max-width: 640px) {
             header.navbar {
                 top: 10px;
-                margin-top: 10px;
+            }
+
+            .container {
+                padding-top: 112px;
             }
 
             .nav-pill {
@@ -1234,21 +1375,19 @@
                 gap: 10px;
             }
 
-            .nav-links {
-                gap: 4px;
-            }
-
             .nav-links a {
-                font-size: 0.81rem;
-                padding: 5px 8px;
-            }
-
-            .hero-bento {
-                grid-template-columns: 1fr;
+                font-size: 0.82rem;
+                padding: 6px 10px;
             }
 
             .hero-main {
                 padding: 24px 20px;
+            }
+
+            .hero-corner-feather {
+                width: 80px;
+                top: 16px;
+                right: 16px;
             }
 
             .hero-name {
@@ -1256,8 +1395,9 @@
             }
 
             .avatar-frame {
-                width: 152px;
-                height: 152px;
+                width: 210px;
+                aspect-ratio: 1 / 1;
+                height: auto;
             }
 
             .projects-grid,
@@ -1280,13 +1420,93 @@
 </head>
 
 <body>
+    <div class="bg-decor-layer" aria-hidden="true">
+        <!-- 1. 保留並精煉的肉球插圖（爪子，右下） -->
+        <svg class="decor-item" style="bottom: 10%; right: 4%; width: 64px; animation-delay: 2.2s;" viewBox="0 0 64 64"
+            fill="none">
+            <path
+                d="M32 31C24.5 31 19 35.5 19 41.5C19 46.8 23.5 50.5 28.5 49.3C30.8 48.8 33.2 48.8 35.5 49.3C40.5 50.5 45 46.8 45 41.5C45 35.5 39.5 31 32 31Z"
+                fill="#b6d4ff" stroke="#5c98f2" stroke-width="1.8" />
+            <ellipse cx="17.5" cy="25" rx="5.2" ry="6.8" transform="rotate(-18 17.5 25)" fill="#b6d4ff" stroke="#5c98f2"
+                stroke-width="1.6" />
+            <ellipse cx="27" cy="18.5" rx="5.2" ry="6.8" transform="rotate(-6 27 18.5)" fill="#b6d4ff" stroke="#5c98f2"
+                stroke-width="1.6" />
+            <ellipse cx="37" cy="18.5" rx="5.2" ry="6.8" transform="rotate(6 37 18.5)" fill="#b6d4ff" stroke="#5c98f2"
+                stroke-width="1.6" />
+            <ellipse cx="46.5" cy="25" rx="5.2" ry="6.8" transform="rotate(18 46.5 25)" fill="#b6d4ff" stroke="#5c98f2"
+                stroke-width="1.6" />
+        </svg>
+
+        <!-- 2. 細緻雙層羽毛＋羽枝紋理（左上） -->
+        <svg class="decor-item decor-feather-light decor-item--drift"
+            style="top: 12%; left: 3%; width: 78px; animation-delay: 0s;" viewBox="0 0 84 84" fill="none">
+            <path d="M62 16C42 18 25 32 18 56C32 53 50 38 62 16Z" fill="#fbc7de" fill-opacity="0.65" stroke="#e586b1"
+                stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M58 22C45 29 34 40 26 52" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"
+                opacity="0.8" />
+            <path d="M14 64C31 48 47 32 61 17" stroke="#dc77a4" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M27 50L22 47M36 41L31 38M45 32L40 29" stroke="#e586b1" stroke-width="1.2" stroke-linecap="round" />
+        </svg>
+
+        <!-- 3. 飄揚雙音符與樂譜弧線（右上，呼應長笛與管樂團經歷） -->
+        <svg class="decor-item decor-item--twinkle" style="top: 14%; right: 4%; width: 74px; animation-delay: 1.2s;"
+            viewBox="0 0 80 80" fill="none">
+            <path d="M14 58C24 44 40 36 58 34" stroke="#6ca2f2" stroke-width="1.4" stroke-dasharray="3 3"
+                stroke-linecap="round" />
+            <path d="M34 48V24L56 20V44" stroke="#5c98f2" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" />
+            <path d="M34 30L56 26" stroke="#e586b1" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="29.5" cy="48.5" r="4.5" fill="#fbc7de" stroke="#e586b1" stroke-width="1.6" />
+            <circle cx="51.5" cy="44.5" r="4.5" fill="#b6d4ff" stroke="#5c98f2" stroke-width="1.6" />
+        </svg>
+
+        <!-- 4. 貓咪與毛線球線條（左中） -->
+        <svg class="decor-item decor-item--drift" style="top: 44%; left: 2.8%; width: 76px; animation-delay: 2.6s;"
+            viewBox="0 0 80 80" fill="none">
+            <path
+                d="M18 30L15 16L27 23C30 22 33 21.5 36 21.5C39 21.5 42 22 45 23L57 16L54 30C57.5 33.5 59 38 59 43C59 52 50 57 36 57C22 57 13 52 13 43C13 38 14.5 33.5 18 30Z"
+                fill="#ffe5f0" fill-opacity="0.72" stroke="#e586b1" stroke-width="1.6" stroke-linejoin="round" />
+            <circle cx="56" cy="58" r="7.5" fill="#c7deff" fill-opacity="0.75" stroke="#5c98f2" stroke-width="1.5" />
+            <path d="M50.5 55.5C54 58 58.5 57.5 62.5 55M52 63.5C56 61.5 60 62 63 63.5" stroke="#5c98f2"
+                stroke-width="1.2" stroke-linecap="round" />
+        </svg>
+
+        <!-- 5. 獅子座星座連線＋星芒與 ♌ 符號（右中） -->
+        <svg class="decor-item decor-item--twinkle" style="top: 48%; right: 3%; width: 76px; animation-delay: 1.9s;"
+            viewBox="0 0 78 78" fill="none">
+            <path d="M16 32L27 21L40 23L55 17L59 29L46 37L29 37Z" stroke="#e586b1" stroke-width="1.4"
+                stroke-linejoin="round" opacity="0.85" />
+            <circle cx="16" cy="32" r="2.4" fill="#e586b1" />
+            <circle cx="27" cy="21" r="2.4" fill="#e586b1" />
+            <circle cx="40" cy="23" r="2.4" fill="#e586b1" />
+            <circle cx="55" cy="17" r="2.8" fill="#6ca2f2" />
+            <circle cx="59" cy="29" r="2.3" fill="#e586b1" />
+            <circle cx="46" cy="37" r="2.3" fill="#e586b1" />
+            <circle cx="29" cy="37" r="2.3" fill="#e586b1" />
+            <!-- 獅子座符號 Leo ♌ -->
+            <circle cx="32" cy="57" r="4.2" stroke="#6ca2f2" stroke-width="1.75" />
+            <path d="M36.2 57C36.2 50 43 48.5 44.6 53.2C45.8 56.8 42 60.4 44.8 62.8C46.5 64.2 48.6 63.2 49.4 61.4"
+                stroke="#6ca2f2" stroke-width="1.75" stroke-linecap="round" />
+        </svg>
+
+        <!-- 6. 可愛骨頭與輕柔羽毛點綴（左下） -->
+        <svg class="decor-item decor-feather-light" style="bottom: 11%; left: 3.4%; width: 74px; animation-delay: 3.4s;"
+            viewBox="0 0 78 78" fill="none">
+            <path d="M56 16C39 18 25 30 19 49C31 47 45 35 56 16Z" fill="#fbc7de" fill-opacity="0.62" stroke="#e586b1"
+                stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M15 56C29 42 42 29 55 17" stroke="#dc77a4" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M44 58C42 55 46 52 49 54L57 48C56 45 60 42 62 45C64 48 61 51 58 50L50 56C51 59 47 61 44 58Z"
+                fill="#c7deff" fill-opacity="0.72" stroke="#5c98f2" stroke-width="1.45" stroke-linejoin="round" />
+        </svg>
+    </div>
+
     <div class="scroll-progress" id="scrollProgress"></div>
 
     <header class="navbar">
         <div class="nav-pill">
             <a href="#profile" class="brand">
                 <span class="brand-dot"></span>
-                <span>LIU YU-HSUAN</span>
+                <span>SELINA LIU</span>
             </a>
             <div class="nav-right">
                 <nav aria-label="主要導覽列">
@@ -1308,18 +1528,29 @@
         <section id="profile" style="margin-top: 0;">
             <div class="hero-bento">
                 <div class="glass-card hero-main">
-                    <!-- 「羽」字羽毛裝飾 -->
-                    <svg class="deco-feather" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                        <path d="M52 10C34 12 20 24 14 42L10 54L22 50C40 44 52 30 54 12L52 10Z"
-                            fill="url(#featherGradLight)" />
-                        <path d="M50 14L12 52" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+                    <svg class="hero-corner-feather" width="96" height="96" viewBox="0 0 120 120" fill="none"
+                        aria-hidden="true">
                         <defs>
-                            <linearGradient id="featherGradLight" x1="12" y1="52" x2="54" y2="10"
+                            <linearGradient id="elegantFeatherGrad" x1="20" y1="95" x2="100" y2="20"
                                 gradientUnits="userSpaceOnUse">
-                                <stop stop-color="#5c98f2" />
-                                <stop offset="1" stop-color="#eb7aa9" />
+                                <stop offset="0%" stop-color="#9bc5ff" stop-opacity="0.75" />
+                                <stop offset="50%" stop-color="#c6b2ff" stop-opacity="0.7" />
+                                <stop offset="100%" stop-color="#f7b5d4" stop-opacity="0.8" />
+                            </linearGradient>
+                            <linearGradient id="featherWingBack" x1="30" y1="85" x2="95" y2="25"
+                                gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#cce2ff" stop-opacity="0.5" />
+                                <stop offset="100%" stop-color="#ffd6e8" stop-opacity="0.55" />
                             </linearGradient>
                         </defs>
+                        <path d="M28 92C26 64 46 30 98 20C93 44 83 62 68 74L75 77C61 87 45 92 28 92Z"
+                            fill="url(#featherWingBack)" />
+                        <path d="M30 90C31 62 50 33 96 22C89 43 79 58 65 68L72 71C59 81 45 87 30 90Z"
+                            fill="url(#elegantFeatherGrad)" />
+                        <path d="M21 99C41 81 66 56 91 27" stroke="#9bb8f5" stroke-width="1.6" stroke-linecap="round"
+                            opacity="0.85" />
+                        <path d="M47 68C54 65 61 61 67 56M58 55C65 52 71 48 77 43M43 75C50 77 57 77 63 75"
+                            stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" opacity="0.85" />
                     </svg>
 
                     <div>
@@ -1335,15 +1566,15 @@
                             </span>
                         </h1>
                         <p class="hero-bio">
-                            從小接觸程式並動手製作輸送帶與扭蛋機；<br />
-                            國中在管樂團吹奏長笛、擔任隊長兼樂旗隊指揮，<br />
-                            並拿下全國行進管樂特優。<br />
-                            就讀萬芳高中數位學習實驗班（自然組）期間，<br />
-                            橫跨積木社、機器人研究社與 AI 醫療營隊，<br />
-                            也在生活科技、仿生設計、全國自走車競賽及高二小論文與捷運盃中累積實作經驗。<br />
-                            高三透過特殊選才錄取六間校系，<br />
-                            現於輔仁大一修習 Java 程式設計與醫學資訊，<br />
-                            朝智慧醫療與系統開發邁進。
+                            從小對寫程式與動手做很有興趣，早期做過輸送帶與扭蛋機。<br />
+                            國中在管樂團吹長笛、擔任隊長兼樂旗隊指揮，<br />
+                            曾獲全國行進管樂特優。<br />
+                            高中就讀萬芳數位學習實驗班，參與積木社、機器人研究社，<br />
+                            也投入 AI 醫療營隊、生活科技、仿生設計、自走車競賽，<br />
+                            以及高二小論文與捷運盃，累積不少實作與比賽經驗。<br />
+                            高三透過特殊選才錄取六個校系，<br />
+                            目前在輔仁大一修習 Java 與醫學資訊相關課程，<br />
+                            持續學習程式開發與醫療應用的結合。
                         </p>
                         <div class="identity-chips">
                             <span class="id-chip">萬芳高中數位學習實驗班</span>
@@ -1352,51 +1583,66 @@
                             <span class="id-chip pink-or-purple">管樂團長笛 ＆ 樂旗指揮</span>
                         </div>
                     </div>
-                    <div class="contact-row">
-                        <a class="btn-primary"
-                            href="mailto:415570432@cloud.fju.edu.tw">聯絡信箱：<br />415570432@cloud.fju.edu.tw</a>
-                        <button type="button" class="btn-ghost" id="copyEmailBtn"
-                            data-email="415570432@cloud.fju.edu.tw">複製信箱</button>
-                        <a class="btn-ghost" href="https://github.com/liuyuxian724" target="_blank"
-                            rel="noopener noreferrer">GitHub 主頁</a>
+
+                    <div class="contact-panel">
+                        <div class="contact-mail-box">
+                            <span class="contact-mail-label">聯絡信箱</span>
+                            <span class="contact-mail-value">415570432@cloud.fju.edu.tw</span>
+                        </div>
+
+                        <div class="contact-actions">
+                            <button type="button" class="contact-btn contact-btn--copy" id="copyEmailBtn"
+                                data-email="415570432@cloud.fju.edu.tw">複製信箱</button>
+                            <a href="https://github.com/liuyuxian724" target="_blank" rel="noopener noreferrer"
+                                class="contact-btn contact-btn--github">GitHub 主頁</a>
+                        </div>
                     </div>
                 </div>
 
                 <aside class="glass-card hero-side">
                     <div class="side-identity">
-                        <div class="avatar-frame" id="avatarEasterEgg" title="點我觸發驚喜效果與下一則亮點">
+                        <div class="avatar-frame" id="avatarEasterEgg" role="button" tabindex="0"
+                            aria-label="點我觸發驚喜效果與下一則亮點" title="點我觸發驚喜效果與下一則亮點">
                             <div class="avatar-inner">
                                 <img src="pet_avatar.jpg" alt="劉羽軒純動物馬卡龍像素風形象頭像" />
                             </div>
                         </div>
-                        <div class="side-en-name">Liu Yu-Hsuan</div>
-                        <div class="side-tagline">智慧醫療 × 創客與系統開發</div>
                     </div>
 
-                    <div class="pet-charm-strip" aria-label="貓咪與狗狗日常元素">
-                        <!-- 可愛貓咪 SVG -->
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <path
-                                d="M5 9L4 4L9 6.5C10 6.2 11 6 12 6C13 6 14 6.2 15 6.5L20 4L19 9C20.2 10.3 21 12 21 13.8C21 18 17 20.5 12 20.5C7 20.5 3 18 3 13.8C3 12 3.8 10.3 5 9Z"
-                                fill="#ffedf5" stroke="#eb7aa9" stroke-width="1.6" stroke-linejoin="round" />
-                            <circle cx="9.2" cy="13.5" r="1.2" fill="#23263d" />
-                            <circle cx="14.8" cy="13.5" r="1.2" fill="#23263d" />
-                            <path d="M11.2 15.5L12 16.3L12.8 15.5" stroke="#cf5e8d" stroke-width="1.4"
-                                stroke-linecap="round" />
-                        </svg>
-                        <span>貓咪 ＆ 狗狗愛好者</span>
-                        <!-- 可愛狗狗 SVG -->
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <path
-                                d="M6 8C4.2 8 3 9.8 3 12.2C3 14.3 4.2 15.8 5.8 16.2C6.8 18.8 9.2 20.2 12 20.2C14.8 20.2 17.2 18.8 18.2 16.2C19.8 15.8 21 14.3 21 12.2C21 9.8 19.8 8 18 8C17.3 8 16.7 8.3 16.2 8.7C14.9 7.6 13.5 7 12 7C10.5 7 9.1 7.6 7.8 8.7C7.3 8.3 6.7 8 6 8Z"
-                                fill="#eaf2ff" stroke="#5c98f2" stroke-width="1.6" stroke-linejoin="round" />
-                            <circle cx="9.3" cy="12.5" r="1.2" fill="#23263d" />
-                            <circle cx="14.7" cy="12.5" r="1.2" fill="#23263d" />
-                            <ellipse cx="12" cy="14.8" rx="1.5" ry="1.1" fill="#437dd6" />
-                        </svg>
+                    <div class="pet-charm-strip" aria-label="個人特色標籤">
+                        <span class="pet-badge pet-badge--cat" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path
+                                    d="M5.5 10L4.5 5.5L9 7.5C10 7.1 11 7 12 7C13 7 14 7.1 15 7.5L19.5 5.5L18.5 10C19.8 11.2 20.5 12.8 20.5 14.5C20.5 17.8 16.9 20 12 20C7.1 20 3.5 17.8 3.5 14.5C3.5 12.8 4.2 11.2 5.5 10Z"
+                                    fill="#ffffff" stroke="#e0639b" stroke-width="1.8" stroke-linejoin="round" />
+                                <circle cx="9.5" cy="13.5" r="1.25" fill="#4a3b52" />
+                                <circle cx="14.5" cy="13.5" r="1.25" fill="#4a3b52" />
+                                <path d="M11.3 15.6L12 16.3L12.7 15.6" stroke="#e0639b" stroke-width="1.6"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span>
+
+                        <span class="pet-charm-text">貓咪 &amp; 狗狗愛好者</span>
+
+                        <span class="pet-badge pet-badge--dog" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path
+                                    d="M12 12.5C9.3 12.5 7.2 14.6 7.2 17.2C7.2 19.1 8.9 20.3 10.7 19.8C11.5 19.6 12.5 19.6 13.3 19.8C15.1 20.3 16.8 19.1 16.8 17.2C16.8 14.6 14.7 12.5 12 12.5Z"
+                                    fill="#4f8ef7" />
+                                <ellipse cx="6.3" cy="10.2" rx="1.8" ry="2.5" transform="rotate(-18 6.3 10.2)"
+                                    fill="#4f8ef7" />
+                                <ellipse cx="10.1" cy="7.8" rx="1.75" ry="2.6" transform="rotate(-6 10.1 7.8)"
+                                    fill="#4f8ef7" />
+                                <ellipse cx="13.9" cy="7.8" rx="1.75" ry="2.6" transform="rotate(6 13.9 7.8)"
+                                    fill="#4f8ef7" />
+                                <ellipse cx="17.7" cy="10.2" rx="1.8" ry="2.5" transform="rotate(18 17.7 10.2)"
+                                    fill="#4f8ef7" />
+                            </svg>
+                        </span>
                     </div>
 
-                    <div class="fun-fact-box" id="funFactBox" title="點擊切換下一則">
+                    <div class="fun-fact-box" id="funFactBox" role="button" tabindex="0" aria-label="切換下一則個人亮點"
+                        title="點擊切換下一則">
                         國中管樂團長笛手 ＆ 樂旗隊指揮<br />全國賽特優<br />(點我換一句)
                     </div>
 
@@ -1427,7 +1673,7 @@
             <div class="section-header">
                 <span class="section-kicker">Capabilities</span>
                 <h2 class="section-title">技能展示</h2>
-                <p class="section-sub">可點選下方領域按鈕聚焦查看我的程式開發、<br />硬體製造與領導統籌能力。</p>
+                <p class="section-sub">可依類別篩選查看，<br />涵蓋程式開發、硬體實作、團隊帶領與專題研究。</p>
             </div>
 
             <div class="filter-bar" role="group" aria-label="技能領域高亮">
@@ -1460,12 +1706,12 @@
             </div>
         </section>
 
-        <!-- 3. 學習與經歷時間軸（國中 → 高中 → 大學） -->
+        <!-- 3. 學習與經歷時間軸 -->
         <section id="timeline" class="reveal">
             <div class="section-header">
                 <span class="section-kicker">Journey</span>
                 <h2 class="section-title">學習與經歷時間軸</h2>
-                <p class="section-sub">依序記錄國中、高中（萬芳高中數位學習實驗班）<br />至目前大一階段的完整歷程。</p>
+                <p class="section-sub">整理從國中、萬芳高中數位學習實驗班<br />到目前大一階段的學習與經歷。</p>
             </div>
 
             <div class="filter-bar" role="group" aria-label="求學階段篩選">
@@ -1603,12 +1849,12 @@
             </div>
         </section>
 
-        <!-- 4. 專案作品集展示（含 16:10 實作照片排版槽） -->
+        <!-- 4. 專案作品集展示 -->
         <section id="projects" class="reveal">
             <div class="section-header">
                 <span class="section-kicker">Selected Works</span>
                 <h2 class="section-title">專案作品集</h2>
-                <p class="section-sub">精選從早期動手創客到高中全國競賽<br />與 AI 醫療專題的代表作品。</p>
+                <p class="section-sub">精選從早期機構手作到高中競賽<br />與 AI 醫療專題的實作紀錄。</p>
             </div>
 
             <div class="filter-bar" role="group" aria-label="作品分類篩選">
@@ -1622,39 +1868,27 @@
                 <article class="glass-card project-card reveal" data-category="medical">
                     <div class="project-top-bar"></div>
                     <div>
-                        <div class="project-photo-box">
-                            <div class="photo-placeholder">
-                                <div>可攜式 X 光機 + AI 肺塌陷判讀實作照</div>
-                                <span class="hint-path">images/project-01.jpg</span>
-                            </div>
-                        </div>
                         <div class="project-meta">
                             <span class="project-category">高中專題｜AI4kids 醫療實作營</span>
                             <span class="project-index">01</span>
                         </div>
                         <h3 class="project-title">可攜式 X 光機 + AI 肺塌陷判讀系統</h3>
                         <p class="project-desc">
-                            針對偏鄉醫療資源與醫師人力不足問題，<br />
-                            構思結合輕巧可攜式 X 光機與 AI 影像輔助判讀的肺塌陷篩檢方案。<br />
+                            考量偏鄉醫療資源與醫師人力有限，<br />
+                            嘗試將可攜式 X 光機構想結合 AI 肺塌陷判讀。<br />
                             使用 400 張 X 光影像訓練模型，<br />
-                            並調整資料增強與訓練參數，使模型 AUC 達約 0.83。
+                            透過資料增強與參數調整，AUC 約達 0.83。
                         </p>
                     </div>
                     <div class="project-role">
-                        <strong>角色分工：</strong>概念整合發想者與整體計畫規劃者，<br />
-                        參與系統架構、模型訓練參數實驗與簡報展示。
+                        <strong>負責內容：</strong>協助整合專題方向與時程規劃，<br />
+                        並參與模型參數調整、系統架構與簡報發表。
                     </div>
                 </article>
 
                 <article class="glass-card project-card reveal" data-category="iot">
                     <div class="project-top-bar"></div>
                     <div>
-                        <div class="project-photo-box">
-                            <div class="photo-placeholder">
-                                <div>Neko 的智能管家硬體與裝置實作照</div>
-                                <span class="hint-path">images/project-02.jpg</span>
-                            </div>
-                        </div>
                         <div class="project-meta">
                             <span class="project-category">高中專題｜物聯網軟硬體整合</span>
                             <span class="project-index">02</span>
@@ -1668,119 +1902,91 @@
                         </p>
                     </div>
                     <div class="project-role">
-                        <strong>角色分工：</strong>負責實體結構設計與製作、電路連接、<br />
-                        控制程式撰寫與調整，以及互動網頁介面開發。
+                        <strong>負責內容：</strong>完成機構組裝、電路接線與控制程式，<br />
+                        並實作互動網頁操作介面。
                     </div>
                 </article>
 
                 <article class="glass-card project-card reveal" data-category="competition">
                     <div class="project-top-bar"></div>
                     <div>
-                        <div class="project-photo-box">
-                            <div class="photo-placeholder">
-                                <div>自主循跡與避障自走車實作照</div>
-                                <span class="hint-path">images/project-03.jpg</span>
-                            </div>
-                        </div>
                         <div class="project-meta">
                             <span class="project-category">高二競賽｜全國自走車競賽 全國第二名</span>
                             <span class="project-index">03</span>
                         </div>
                         <h3 class="project-title">自主循跡與避障自走車</h3>
                         <p class="project-desc">
-                            針對複雜賽道開發自主循跡與避障程式，<br />
-                            運用四路紅外線感測器辨識路線，<br />
-                            並結合超音波感測器預先偵測障礙物，<br />
-                            依環境光線、地面狀況與障礙物距離動態調整車速與轉向。
+                            針對賽道彎道與障礙物設計循跡與避障邏輯，<br />
+                            以四路紅外線辨識路線、超音波偵測前方障礙，<br />
+                            並依現場光線、地面材質與距離調整車速與轉向。
                         </p>
                     </div>
                     <div class="project-role">
-                        <strong>角色分工：</strong>負責 mBot2 循跡判斷邏輯、超音波避障演算法優化<br />
-                        與四路紅外線感測器參數調校。
+                        <strong>負責內容：</strong>撰寫 mBot2 循跡與避障程式，<br />
+                        並反覆測試與校正紅外線感測器參數。
                     </div>
                 </article>
 
                 <article class="glass-card project-card reveal" data-category="competition">
                     <div class="project-top-bar"></div>
                     <div>
-                        <div class="project-photo-box">
-                            <div class="photo-placeholder">
-                                <div>仿生水土石流攔截裝置模型實作照</div>
-                                <span class="hint-path">images/project-04.jpg</span>
-                            </div>
-                        </div>
                         <div class="project-meta">
                             <span class="project-category">高一競賽｜台灣仿生設計競賽 全國第二名</span>
                             <span class="project-index">04</span>
                         </div>
                         <h3 class="project-title">仿生水土石流攔截裝置</h3>
                         <p class="project-desc">
-                            結合海狸水壩（過濾緩流）、熱帶樹木（螺旋支撐抗衝擊）<br />
-                            與紅樹林根莖（擴大基底面積）三種生物特性，<br />
-                            設計採榫卯接合、留有水中生物棲息空間<br />
-                            且可減緩水流與土石衝擊的生態友善裝置。
+                            借鏡海狸水壩蓄流、熱帶樹木螺旋抗衝擊與紅樹林根莖穩固結構，<br />
+                            以榫卯方式製作土石流攔截模型，<br />
+                            兼顧減緩水流衝擊與保留水生生物通道。
                         </p>
                     </div>
                     <div class="project-role">
-                        <strong>角色分工：</strong>參與生物特性研究、模組化結構發想<br />
-                        （空心球體與螺旋木棒架構）及成品測試。
+                        <strong>負責內容：</strong>參與資料蒐集與結構設計，<br />
+                        負責球體與螺旋木棒元件製作及模型測試。
                     </div>
                 </article>
 
                 <article class="glass-card project-card reveal" data-category="competition">
                     <div class="project-top-bar"></div>
                     <div>
-                        <div class="project-photo-box">
-                            <div class="photo-placeholder">
-                                <div>生活科技機構設計與限時任務裝置實作照</div>
-                                <span class="hint-path">images/project-05.jpg</span>
-                            </div>
-                        </div>
                         <div class="project-meta">
                             <div class="project-badges">
                                 <span class="project-category">高一競賽｜第 16 屆生活科技學藝競賽</span>
-                                <span class="favorite-tag">個人最得意代表作</span>
+                                <span class="favorite-tag">印象最深作品</span>
                             </div>
                             <span class="project-index">05</span>
                         </div>
                         <h3 class="project-title">生活科技機構設計與限時任務實作裝置</h3>
                         <p class="project-desc">
-                            榮獲高中職組「佳作」與「精英銅獎」。<br />
-                            從零構思結構力學與傳動機構，結合材料加工與機構配置，<br />
-                            在限時條件下反覆測試穩定度與操作精準度，<br />
-                            完成高完成度的實體裝置。
+                            獲高中職組「佳作」與「精英銅獎」。<br />
+                            在限時內依題目設計機構、加工材料、組裝並測試，<br />
+                            完成度與現場應變都很有收穫。
                         </p>
                     </div>
                     <div class="project-role">
-                        <strong>角色分工：</strong>主導機構設計規劃、結構加工組裝與現場實測調校，<br />
-                        將設計圖轉化為穩定運作的實體作品。
+                        <strong>負責內容：</strong>負責機構設計、實作組裝與現場試跑調整，<br />
+                        確保裝置穩定完成任務。
                     </div>
                 </article>
 
                 <article class="glass-card project-card reveal" data-category="competition">
                     <div class="project-top-bar"></div>
                     <div>
-                        <div class="project-photo-box">
-                            <div class="photo-placeholder">
-                                <div>手工輸送帶與扭蛋機機構實作照</div>
-                                <span class="hint-path">images/project-06.jpg</span>
-                            </div>
-                        </div>
                         <div class="project-meta">
                             <span class="project-category">早期創客起點｜結構與機構手作</span>
                             <span class="project-index">06</span>
                         </div>
                         <h3 class="project-title">手工輸送帶與扭蛋機機構製作</h3>
                         <p class="project-desc">
-                            在接觸更進階的數位製造與機器人之前，<br />
-                            親手設計並製作輸送帶成品與扭蛋機，<br />
-                            包含投幣口機構與內部通道設計，<br />
-                            建立起對結構運作與「從零到有」造物的熱情。
+                            在接觸機器人與 3D 列印前，<br />
+                            自己規劃並製作輸送帶與扭蛋機，<br />
+                            包含投幣口與內部滑道設計，培養動手實作習慣。
                         </p>
                     </div>
                     <div class="project-role">
-                        <strong>角色分工：</strong>獨立完成結構發想、材料裁切組裝、<br />
-                        投幣口與內部軌道設計及成品測試。
+                        <strong>負責內容：</strong>獨立完成設計、裁切組裝與測試，<br />
+                        遇到卡關便拆解調整並重新測試。
                     </div>
                 </article>
             </div>
@@ -1790,8 +1996,8 @@
         <section id="honors" class="reveal">
             <div class="section-header">
                 <span class="section-kicker">Honors &amp; Credentials</span>
-                <h2 class="section-title">競賽榮譽、升學錄取與多元表現</h2>
-                <p class="section-sub">整合全國競賽、高二小論文與捷運盃、特殊選才錄取成果、<br />運算思維挑戰賽與音樂榮譽。</p>
+                <h2 class="section-title">競賽獎項、升學錄取與其他紀錄</h2>
+                <p class="section-sub">彙整競賽名次、高二小論文與捷運盃、特殊選才錄取，<br />以及運算思維與音樂比賽紀錄。</p>
             </div>
 
             <div class="honors-grid">
@@ -1810,7 +2016,7 @@
                 <article class="glass-card honor-card reveal">
                     <span class="honor-badge pink-or-purple">高一生活科技｜精英銅獎</span>
                     <h3 class="honor-title">第 16 屆生活科技學藝競賽<br />高中職組</h3>
-                    <p class="honor-sub">榮獲「佳作」與「精英銅獎」<br />個人最得意代表作</p>
+                    <p class="honor-sub">獲「佳作」與「精英銅獎」<br />印象最深代表作</p>
                 </article>
 
                 <article class="glass-card honor-card reveal">
@@ -1822,8 +2028,12 @@
                 <article class="glass-card honor-card reveal">
                     <span class="honor-badge">高三特殊選才 ＆ 高一競賽</span>
                     <h3 class="honor-title">特殊選才錄取 6 校系<br />＆ Bebras PR 94</h3>
-                    <p class="honor-sub">錄取中教大資工、長庚資管、高醫醫管暨醫資、<br />中山醫醫資、世新資管 AI 組、輔仁醫資（資安外加）<br />Bebras Junior 全國 PR
-                        94（高一）</p>
+                    <p class="honor-sub">
+                        中教大資工、長庚資管<br />
+                        高醫醫管暨醫資、中山醫醫資<br />
+                        世新資管智慧媒體組、輔大醫資<br />
+                        Bebras Junior 全國 PR 94（高一）
+                    </p>
                 </article>
 
                 <article class="glass-card honor-card reveal">
@@ -1837,17 +2047,27 @@
 
     <footer>
         <div class="footer-friends">
-            <!-- 輕羽圖示 -->
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M19 4C13 5 8 9 6 15L4 20L9 18C15 16 19 11 20 5L19 4Z" fill="#ffedf5" stroke="#eb7aa9"
-                    stroke-width="1.5" stroke-linejoin="round" />
-            </svg>
-            <span>Feather × Cat × Puppy</span>
-            <!-- 貓咪與狗狗小圖示 -->
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path
-                    d="M6 9L5 5L9 7C10.8 6.5 13.2 6.5 15 7L19 5L18 9C19.2 10.2 20 11.8 20 13.5C20 17.5 16.4 20 12 20C7.6 20 4 17.5 4 13.5C4 11.8 4.8 10.2 6 9Z"
+                    d="M20.6 3.4C15.2 3.2 9.8 6 7 11.2C5.6 13.8 4.8 16.2 4.4 18.2L6.6 18.8C8.8 18.4 11.8 17.4 14.8 15.4L13.5 13.4L16.4 13.8C19.4 11.4 20.9 7.6 20.6 3.4Z"
+                    fill="#ffeaf2" stroke="#eb7aa9" stroke-width="1.5" stroke-linejoin="round" />
+                <path d="M3.4 20.6C8.4 16 14 10.2 19 4.8" stroke="#eb7aa9" stroke-width="1.45" stroke-linecap="round" />
+            </svg>
+
+            <span>Feather × Cat × Puppy</span>
+
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                    d="M12 12.0C9.4 12.0 7.4 13.7 7.4 15.9C7.4 17.8 9.0 19.1 10.8 18.7C11.6 18.5 12.4 18.5 13.2 18.7C15.0 19.1 16.6 17.8 16.6 15.9C16.6 13.7 14.6 12.0 12 12.0Z"
                     fill="#eaf2ff" stroke="#5c98f2" stroke-width="1.5" stroke-linejoin="round" />
+                <ellipse cx="6.3" cy="9.9" rx="2.05" ry="2.5" transform="rotate(-20 6.3 9.9)" fill="#eaf2ff"
+                    stroke="#5c98f2" stroke-width="1.45" />
+                <ellipse cx="10.0" cy="7.5" rx="2.05" ry="2.5" transform="rotate(-7 10.0 7.5)" fill="#eaf2ff"
+                    stroke="#5c98f2" stroke-width="1.45" />
+                <ellipse cx="14.0" cy="7.5" rx="2.05" ry="2.5" transform="rotate(7 14.0 7.5)" fill="#eaf2ff"
+                    stroke="#5c98f2" stroke-width="1.45" />
+                <ellipse cx="17.7" cy="9.9" rx="2.05" ry="2.5" transform="rotate(20 17.7 9.9)" fill="#eaf2ff"
+                    stroke="#5c98f2" stroke-width="1.45" />
             </svg>
         </div>
         <p>© 2026 劉羽軒<br />Crafted with HTML, CSS &amp; Git/GitHub</p>
@@ -1857,6 +2077,34 @@
         const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
         const sections = document.querySelectorAll('main section[id]');
         const scrollProgress = document.getElementById('scrollProgress');
+        const themeToggle = document.getElementById('themeToggle');
+
+        // 0. 載入儲存的主題設定
+        function applyTheme(isDark) {
+            document.body.classList.toggle('dark-theme', isDark);
+            if (themeToggle) {
+                themeToggle.textContent = isDark ? '淺色模式' : '深色模式';
+            }
+        }
+
+        try {
+            const savedTheme = localStorage.getItem('portfolio-theme');
+            if (savedTheme === 'dark' || savedTheme === 'light') {
+                applyTheme(savedTheme === 'dark');
+            }
+        } catch {
+            // 忽略無法存取 localStorage 的環境
+        }
+
+        themeToggle?.addEventListener('click', () => {
+            const nextDark = !document.body.classList.contains('dark-theme');
+            applyTheme(nextDark);
+            try {
+                localStorage.setItem('portfolio-theme', nextDark ? 'dark' : 'light');
+            } catch {
+                // 忽略儲存錯誤
+            }
+        });
 
         // 1. 錨點平滑捲動
         navLinks.forEach((link) => {
@@ -1873,23 +2121,34 @@
         });
 
         // 2. 閱讀進度條與導覽列高亮（Scroll Spy）
-        window.addEventListener('scroll', () => {
+        function updateScrollState() {
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-            scrollProgress.style.width = `${scrolled}%`;
+            const scrolled = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+            if (scrollProgress) {
+                scrollProgress.style.width = `${scrolled}%`;
+            }
 
             let currentId = 'profile';
-            sections.forEach((sec) => {
-                const top = sec.offsetTop - 160;
-                if (window.scrollY >= top) {
-                    currentId = sec.getAttribute('id');
-                }
-            });
+            const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+
+            if (nearBottom && sections.length > 0) {
+                currentId = sections[sections.length - 1].getAttribute('id');
+            } else {
+                sections.forEach((sec) => {
+                    const top = sec.offsetTop - 160;
+                    if (window.scrollY >= top) {
+                        currentId = sec.getAttribute('id');
+                    }
+                });
+            }
 
             navLinks.forEach((link) => {
                 link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
             });
-        });
+        }
+
+        window.addEventListener('scroll', updateScrollState, { passive: true });
+        updateScrollState();
 
         // 3. 捲動進場動畫
         const observer = new IntersectionObserver(
@@ -1917,6 +2176,7 @@
         let isDeleting = true;
 
         function runTypewriter() {
+            if (!typewriterEl) return;
             const current = roles[roleIdx];
             if (isDeleting) {
                 charIdx--;
@@ -1944,6 +2204,7 @@
         // 5. 小檔案亮點切換 ＋ 點擊頭像馬卡龍粒子驚喜
         const funFacts = [
             '國中管樂團長笛手 ＆ 樂旗隊指揮<br />全國賽特優',
+            '喜歡貓與狗，<br />遇到有興趣的題目會想動手試試看',
             '高一 Bebras Junior 全國 PR 94<br />高二下自走車課程班排第一',
             '高三特殊選才錄取 6 間校系<br />（含輔仁醫資資安外加）',
             '高一仿生設計 ＆ 高二自走車<br />雙料全國第二',
@@ -1958,7 +2219,7 @@
             const isDark = document.body.classList.contains('dark-theme');
             const colors = isDark
                 ? ['#8cb8ff', '#b3d0ff', '#c2a8ff', '#dccaff', '#f49ec4']
-                : ['#6da4f5', '#9ec2fa', '#f285b2', '#f9b3cf', '#b89ff5'];
+                : ['#72a8f7', '#a7c8ff', '#f59ec1', '#fbb8d3', '#96c0ff'];
             for (let i = 0; i < 16; i++) {
                 const piece = document.createElement('span');
                 piece.className = 'confetti-piece';
@@ -1976,13 +2237,30 @@
 
         function nextFunFact(e) {
             factIndex = (factIndex + 1) % funFacts.length;
-            funFactBox.innerHTML = `${funFacts[factIndex]}<br />(點我換一句)`;
-            if (e && e.clientX) {
+            if (funFactBox) {
+                funFactBox.innerHTML = `${funFacts[factIndex]}<br />(點我換一句)`;
+            }
+            if (e && e.clientX && e.clientY) {
                 spawnConfetti(e.clientX, e.clientY);
+            } else if (avatarEgg) {
+                const rect = avatarEgg.getBoundingClientRect();
+                spawnConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
             }
         }
-        funFactBox?.addEventListener('click', nextFunFact);
-        avatarEgg?.addEventListener('click', nextFunFact);
+
+        function bindInteractiveClickAndKey(el, handler) {
+            if (!el) return;
+            el.addEventListener('click', handler);
+            el.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handler(e);
+                }
+            });
+        }
+
+        bindInteractiveClickAndKey(funFactBox, nextFunFact);
+        bindInteractiveClickAndKey(avatarEgg, nextFunFact);
 
         // 6. 技能領域高亮切換
         const domainBtns = document.querySelectorAll('[data-skill-domain]');
@@ -2015,6 +2293,7 @@
                     const match = targetStage === 'all' || card.dataset.stage === targetStage;
                     card.classList.toggle('hidden', !match);
                 });
+                updateScrollState();
             });
         });
 
@@ -2032,6 +2311,7 @@
                     const match = category === 'all' || card.dataset.category === category;
                     card.classList.toggle('hidden', !match);
                 });
+                updateScrollState();
             });
         });
 
@@ -2049,13 +2329,6 @@
             } catch {
                 copyBtn.textContent = email;
             }
-        });
-
-        // 10. 日／夜雙主題切換
-        const themeToggle = document.getElementById('themeToggle');
-        themeToggle?.addEventListener('click', () => {
-            const isDark = document.body.classList.toggle('dark-theme');
-            themeToggle.textContent = isDark ? '淺色模式' : '深色模式';
         });
     </script>
 </body>
