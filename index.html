@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>劉羽軒｜Portfolio &amp; Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            /* 淺色馬卡龍模式：馬卡龍藍粉為主色 */
+            --bg-base: #fcf8fc;
+            --surface: rgba(255, 255, 255, 0.88);
+            --surface-strong: #ffffff;
+            --ink-main: #23263d;
+            --ink-sub: #585e7c;
+            --ink-muted: #959bb8;
+
+            --blue: #5c98f2;
+            --blue-dark: #437dd6;
+            --blue-soft: #eaf2ff;
+
+            --pink: #eb7aa9;
+            --pink-dark: #cf5e8d;
+            --pink-soft: #ffedf5;
+
+            --accent-sub: #9e82ed;
+            --accent-sub-soft: #f3eeff;
+
+            /* 淺色馬卡龍漸層：粉藍 → 草莓粉 */
+            --main-grad: linear-gradient(135deg, var(--blue), var(--pink));
+            --main-grad-h: linear-gradient(90deg, var(--blue), var(--pink));
+
+            --border: rgba(92, 152, 242, 0.18);
+            --border-strong: rgba(235, 122, 169, 0.34);
+            --shadow-sm: 0 8px 26px rgba(92, 152, 242, 0.06);
+            --shadow-lg: 0 20px 46px rgba(235, 122, 169, 0.14);
+            --radius-xl: 25px;
+            --dot-grid: rgba(235, 122, 169, 0.09);
+        }
+
+        /* 深色馬卡龍模式：馬卡龍藍紫為主色 */
+        body.dark-theme {
+            --bg-base: #111324;
+            --surface: rgba(24, 28, 52, 0.88);
+            --surface-strong: #202647;
+            --ink-main: #f6f5ff;
+            --ink-sub: #c6c9e8;
+            --ink-muted: #8288b2;
+
+            --blue: #8cb8ff;
+            --blue-dark: #6b9ce8;
+            --blue-soft: rgba(140, 184, 255, 0.16);
+
+            --purple: #c2a8ff;
+            --purple-dark: #a587f0;
+            --purple-soft: rgba(194, 168, 255, 0.18);
+
+            --accent-sub: #f49ec4;
+            --accent-sub-soft: rgba(244, 158, 196, 0.14);
+
+            /* 深色馬卡龍漸層：粉藍 → 薰衣草紫 */
+            --main-grad: linear-gradient(135deg, var(--blue), var(--purple));
+            --main-grad-h: linear-gradient(90deg, var(--blue), var(--purple));
+
+            --border: rgba(140, 184, 255, 0.18);
+            --border-strong: rgba(194, 168, 255, 0.36);
+            --shadow-sm: 0 10px 28px rgba(0, 0, 0, 0.36);
+            --shadow-lg: 0 24px 52px rgba(0, 0, 0, 0.54);
+            --dot-grid: rgba(194, 168, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-base);
+            background-image:
+                radial-gradient(circle at 10% 8%, rgba(92, 152, 242, 0.17) 0%, transparent 44%),
+                radial-gradient(circle at 90% 10%, rgba(235, 122, 169, 0.17) 0%, transparent 44%),
+                radial-gradient(circle at 82% 80%, rgba(158, 130, 237, 0.12) 0%, transparent 44%),
+                radial-gradient(circle at 16% 82%, rgba(235, 122, 169, 0.12) 0%, transparent 42%);
+            background-attachment: fixed;
+            color: var(--ink-main);
+            line-height: 1.76;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        body.dark-theme {
+            background-image:
+                radial-gradient(circle at 10% 8%, rgba(140, 184, 255, 0.16) 0%, transparent 44%),
+                radial-gradient(circle at 90% 10%, rgba(194, 168, 255, 0.18) 0%, transparent 44%),
+                radial-gradient(circle at 82% 80%, rgba(194, 168, 255, 0.13) 0%, transparent 44%),
+                radial-gradient(circle at 16% 82%, rgba(140, 184, 255, 0.12) 0%, transparent 42%);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* 頂部閱讀進度條 */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            width: 0%;
+            background: var(--main-grad-h);
+            z-index: 200;
+            transition: width 0.1s ease-out;
+        }
+
+        /* 懸浮膠囊導覽列 */
+        header.navbar {
+            position: sticky;
+            top: 16px;
+            z-index: 100;
+            max-width: 1000px;
+            margin: 16px auto 0;
+            padding: 0 18px;
+        }
+
+        .nav-pill {
+            background: var(--surface);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            border-radius: 999px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            font-weight: 800;
+            font-size: 0.95rem;
+            letter-spacing: 0.04em;
+            color: var(--ink-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .brand-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: var(--main-grad);
+            box-shadow: 0 0 0 3px var(--blue-soft);
+        }
+
+        body.dark-theme .brand-dot {
+            box-shadow: 0 0 0 3px var(--purple-soft);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--ink-sub);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 6px 12px;
+            border-radius: 999px;
+            transition: all 0.22s ease;
+            display: inline-block;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--main-grad);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        body.dark-theme .nav-links a:hover,
+        body.dark-theme .nav-links a.active {
+            color: #111324;
+        }
+
+        .theme-toggle {
+            border: 1px solid var(--border);
+            background: var(--surface-strong);
+            color: var(--ink-main);
+            font-family: inherit;
+            font-size: 0.81rem;
+            font-weight: 700;
+            padding: 6px 13px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.22s ease;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--pink);
+            color: var(--pink);
+        }
+
+        body.dark-theme .theme-toggle:hover {
+            border-color: var(--purple);
+            color: var(--purple);
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 28px 20px 88px;
+        }
+
+        section {
+            margin-top: 72px;
+        }
+
+        .section-header {
+            margin-bottom: 24px;
+        }
+
+        .section-kicker {
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--pink);
+            margin-bottom: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        body.dark-theme .section-kicker {
+            color: var(--purple);
+        }
+
+        .section-kicker::before {
+            content: "";
+            width: 18px;
+            height: 3px;
+            background: var(--main-grad-h);
+            border-radius: 3px;
+        }
+
+        .section-title {
+            font-size: 1.82rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: var(--ink-main);
+        }
+
+        .section-sub {
+            color: var(--ink-sub);
+            font-size: 0.94rem;
+            margin-top: 4px;
+        }
+
+        /* 卡片基底 */
+        .glass-card {
+            position: relative;
+            background: var(--surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            overflow: hidden;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--border-strong);
+        }
+
+        /* 柔和裝飾插畫（羽毛／貓咪／狗狗） */
+        .deco-feather {
+            position: absolute;
+            right: 22px;
+            top: 20px;
+            width: 56px;
+            height: 56px;
+            opacity: 0.42;
+            pointer-events: none;
+            transform: rotate(18deg);
+        }
+
+        .pet-charm-strip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--surface-strong);
+            border: 1px solid var(--border);
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--ink-sub);
+        }
+
+        /* 1. 個人資訊區塊（Bento 雙欄設計） */
+        .hero-bento {
+            display: grid;
+            grid-template-columns: 1.44fr 1.02fr;
+            gap: 20px;
+        }
+
+        .hero-main {
+            padding: 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            width: fit-content;
+            max-width: 100%;
+            background: linear-gradient(135deg, var(--blue-soft), var(--pink-soft));
+            color: var(--blue-dark);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+            border: 1px solid var(--border-strong);
+        }
+
+        body.dark-theme .status-pill {
+            background: linear-gradient(135deg, var(--blue-soft), var(--purple-soft));
+            color: var(--purple);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--pink);
+            flex-shrink: 0;
+            animation: pulseDot 2.2s infinite;
+        }
+
+        body.dark-theme .status-dot {
+            background: var(--purple);
+            animation: pulseDotPurple 2.2s infinite;
+        }
+
+        @keyframes pulseDot {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(235, 122, 169, 0.5);
+            }
+
+            50% {
+                box-shadow: 0 0 0 6px rgba(235, 122, 169, 0);
+            }
+        }
+
+        @keyframes pulseDotPurple {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(194, 168, 255, 0.5);
+            }
+
+            50% {
+                box-shadow: 0 0 0 6px rgba(194, 168, 255, 0);
+            }
+        }
+
+        .hero-name {
+            font-size: 2.55rem;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 1.18;
+            margin-bottom: 14px;
+            background: linear-gradient(135deg, var(--blue) 15%, var(--pink) 95%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body.dark-theme .hero-name {
+            background: linear-gradient(135deg, var(--blue) 15%, var(--purple) 95%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .typewriter-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--pink-dark);
+            -webkit-text-fill-color: var(--pink-dark);
+            letter-spacing: 0.02em;
+            margin-top: 6px;
+            min-height: 1.6em;
+        }
+
+        body.dark-theme .typewriter-row {
+            color: var(--purple);
+            -webkit-text-fill-color: var(--purple);
+        }
+
+        .cursor-blink {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            background: var(--blue);
+            animation: blink 0.9s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            49% {
+                opacity: 1;
+            }
+
+            50%,
+            100% {
+                opacity: 0;
+            }
+        }
+
+        .hero-bio {
+            color: var(--ink-sub);
+            font-size: 0.95rem;
+            line-height: 1.82;
+            margin-bottom: 22px;
+        }
+
+        .identity-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .id-chip {
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 10px;
+            background: var(--blue-soft);
+            color: var(--blue-dark);
+        }
+
+        body.dark-theme .id-chip {
+            color: var(--blue);
+        }
+
+        .id-chip.pink-or-purple {
+            background: var(--pink-soft);
+            color: var(--pink-dark);
+        }
+
+        body.dark-theme .id-chip.pink-or-purple {
+            background: var(--purple-soft);
+            color: var(--purple);
+        }
+
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--main-grad);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.87rem;
+            font-weight: 700;
+            padding: 11px 17px;
+            border-radius: 13px;
+            transition: all 0.22s ease;
+            box-shadow: 0 8px 22px rgba(235, 122, 169, 0.24);
+        }
+
+        body.dark-theme .btn-primary {
+            color: #111324;
+            box-shadow: 0 8px 22px rgba(194, 168, 255, 0.26);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(92, 152, 242, 0.3);
+        }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--surface-strong);
+            color: var(--ink-main);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            font-size: 0.87rem;
+            font-weight: 700;
+            padding: 11px 15px;
+            border-radius: 13px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.22s ease;
+        }
+
+        .btn-ghost:hover {
+            background: var(--pink-soft);
+            border-color: var(--pink);
+            color: var(--pink-dark);
+            transform: translateY(-2px);
+        }
+
+        body.dark-theme .btn-ghost:hover {
+            background: var(--purple-soft);
+            border-color: var(--purple);
+            color: var(--purple);
+        }
+
+        /* 右側個人識別卡（放大純動物馬卡龍像素風頭像 ＋ 亮點 ＋ 數據） */
+        .hero-side {
+            padding: 28px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+            gap: 14px;
+        }
+
+        .side-identity {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .avatar-frame {
+            width: 176px;
+            height: 176px;
+            border-radius: 38px;
+            padding: 5px;
+            background: var(--main-grad);
+            box-shadow: 0 16px 32px rgba(92, 152, 242, 0.26);
+            margin-bottom: 14px;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            user-select: none;
+        }
+
+        body.dark-theme .avatar-frame {
+            box-shadow: 0 16px 32px rgba(194, 168, 255, 0.28);
+        }
+
+        .avatar-frame:hover {
+            transform: rotate(-2.5deg) scale(1.04);
+        }
+
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 33px;
+            background: var(--surface-strong);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            image-rendering: pixelated;
+            display: block;
+        }
+
+        .side-en-name {
+            font-size: 1.04rem;
+            font-weight: 800;
+            color: var(--ink-main);
+        }
+
+        .side-tagline {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--pink-dark);
+            margin-top: 3px;
+        }
+
+        body.dark-theme .side-tagline {
+            color: var(--purple);
+        }
+
+        .fun-fact-box {
+            width: 100%;
+            background: linear-gradient(135deg, var(--blue-soft), var(--pink-soft));
+            border: 1px dashed var(--pink);
+            border-radius: 16px;
+            padding: 12px 14px;
+            font-size: 0.82rem;
+            line-height: 1.6;
+            color: var(--ink-main);
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        body.dark-theme .fun-fact-box {
+            background: linear-gradient(135deg, var(--blue-soft), var(--purple-soft));
+            border: 1px dashed var(--purple);
+        }
+
+        .fun-fact-box:hover {
+            transform: scale(1.02);
+        }
+
+        .mini-stats {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .stat-box {
+            background: var(--surface-strong);
+            border-radius: 15px;
+            padding: 12px 8px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-num {
+            font-size: 1.12rem;
+            font-weight: 900;
+            color: var(--blue);
+        }
+
+        .stat-box:nth-child(even) .stat-num {
+            color: var(--pink);
+        }
+
+        body.dark-theme .stat-box:nth-child(even) .stat-num {
+            color: var(--purple);
+        }
+
+        .stat-label {
+            font-size: 0.74rem;
+            color: var(--ink-sub);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        /* 共用篩選膠囊列 */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .filter-btn {
+            border: 1px solid var(--border);
+            background: var(--surface-strong);
+            color: var(--ink-sub);
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.22s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--main-grad);
+            color: #ffffff;
+            border-color: transparent;
+        }
+
+        body.dark-theme .filter-btn:hover,
+        body.dark-theme .filter-btn.active {
+            color: #111324;
+        }
+
+        /* 2. 技能展示區 */
+        .skills-wrap {
+            padding: 30px;
+        }
+
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 11px;
+        }
+
+        .skill-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 17px;
+            border-radius: 14px;
+            background: var(--surface-strong);
+            color: var(--ink-main);
+            font-weight: 700;
+            font-size: 0.91rem;
+            border: 1px solid var(--border);
+            transition: all 0.22s ease;
+            cursor: default;
+        }
+
+        .skill-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--blue);
+        }
+
+        .skill-pill[data-domain="maker"] .skill-dot {
+            background: var(--pink);
+        }
+
+        body.dark-theme .skill-pill[data-domain="maker"] .skill-dot {
+            background: var(--purple);
+        }
+
+        .skill-pill[data-domain="leadership"] .skill-dot {
+            background: var(--accent-sub);
+        }
+
+        .skill-pill.dimmed {
+            opacity: 0.28;
+        }
+
+        .skill-pill:hover {
+            transform: translateY(-3px);
+            border-color: var(--pink);
+            background: var(--pink-soft);
+            color: var(--pink-dark);
+        }
+
+        body.dark-theme .skill-pill:hover {
+            border-color: var(--purple);
+            background: var(--purple-soft);
+            color: var(--purple);
+        }
+
+        /* 3. 學習與經歷時間軸 */
+        .timeline-list {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            padding-left: 32px;
+        }
+
+        .timeline-list::before {
+            content: "";
+            position: absolute;
+            left: 9px;
+            top: 18px;
+            bottom: 18px;
+            width: 3px;
+            background: var(--main-grad);
+            border-radius: 999px;
+        }
+
+        .timeline-card {
+            position: relative;
+            padding: 24px 28px;
+            overflow: visible;
+        }
+
+        .timeline-card.hidden {
+            display: none;
+        }
+
+        .timeline-card::after {
+            content: "";
+            position: absolute;
+            left: -28px;
+            top: 28px;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: var(--surface-strong);
+            border: 3px solid var(--blue);
+            box-shadow: 0 0 0 4px var(--bg-base);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .timeline-card[data-stage="junior"]::after {
+            border-color: var(--pink);
+        }
+
+        .timeline-card[data-stage="college"]::after {
+            border-color: var(--blue);
+        }
+
+        body.dark-theme .timeline-card::after {
+            border-color: var(--purple);
+        }
+
+        body.dark-theme .timeline-card[data-stage="college"]::after {
+            border-color: var(--blue);
+        }
+
+        .timeline-card:hover::after {
+            transform: scale(1.25);
+            background: var(--pink);
+        }
+
+        body.dark-theme .timeline-card:hover::after {
+            background: var(--purple);
+        }
+
+        .timeline-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-stage {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: var(--blue-soft);
+            color: var(--blue-dark);
+        }
+
+        body.dark-theme .timeline-stage {
+            background: var(--purple-soft);
+            color: var(--purple);
+        }
+
+        .timeline-card[data-stage="junior"] .timeline-stage {
+            background: var(--pink-soft);
+            color: var(--pink-dark);
+        }
+
+        body.dark-theme .timeline-card[data-stage="junior"] .timeline-stage {
+            background: var(--purple-soft);
+            color: var(--purple);
+        }
+
+        .timeline-card[data-stage="college"] .timeline-stage {
+            background: var(--blue-soft);
+            color: var(--blue-dark);
+        }
+
+        body.dark-theme .timeline-card[data-stage="college"] .timeline-stage {
+            background: var(--blue-soft);
+            color: var(--blue);
+        }
+
+        .timeline-year {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--ink-muted);
+        }
+
+        .timeline-title {
+            font-size: 1.14rem;
+            font-weight: 800;
+            color: var(--ink-main);
+            margin-bottom: 10px;
+            line-height: 1.42;
+        }
+
+        .timeline-body {
+            color: var(--ink-sub);
+            font-size: 0.93rem;
+            line-height: 1.8;
+        }
+
+        .timeline-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 14px;
+        }
+
+        .t-tag {
+            font-size: 0.77rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 8px;
+            background: var(--surface-strong);
+            color: var(--ink-sub);
+            border: 1px solid var(--border);
+        }
+
+        /* 4. 專案作品集卡片＋實作照片排版容器 */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .project-card {
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card.hidden {
+            display: none;
+        }
+
+        .project-top-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--main-grad-h);
+        }
+
+        .project-photo-box {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+            background: linear-gradient(135deg, var(--blue-soft), var(--pink-soft));
+            position: relative;
+        }
+
+        body.dark-theme .project-photo-box {
+            background: linear-gradient(135deg, var(--blue-soft), var(--purple-soft));
+        }
+
+        .project-photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 12px;
+            text-align: center;
+            color: var(--ink-sub);
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .photo-placeholder span.hint-path {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.71rem;
+            color: var(--blue-dark);
+            background: var(--surface-strong);
+            padding: 2px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        body.dark-theme .photo-placeholder span.hint-path {
+            color: var(--purple);
+        }
+
+        .project-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .project-badges {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .project-category {
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 4px 11px;
+            border-radius: 8px;
+            background: var(--blue-soft);
+            color: var(--blue-dark);
+        }
+
+        body.dark-theme .project-category {
+            color: var(--blue);
+        }
+
+        .project-card[data-category="competition"] .project-category {
+            background: var(--pink-soft);
+            color: var(--pink-dark);
+        }
+
+        body.dark-theme .project-card[data-category="competition"] .project-category {
+            background: var(--purple-soft);
+            color: var(--purple);
+        }
+
+        .favorite-tag {
+            font-size: 0.76rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: var(--main-grad);
+            color: #ffffff;
+        }
+
+        body.dark-theme .favorite-tag {
+            color: #111324;
+        }
+
+        .project-index {
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: var(--ink-muted);
+        }
+
+        .project-title {
+            font-size: 1.16rem;
+            font-weight: 800;
+            color: var(--ink-main);
+            margin-bottom: 10px;
+            line-height: 1.38;
+        }
+
+        .project-desc {
+            color: var(--ink-sub);
+            font-size: 0.92rem;
+            line-height: 1.78;
+            margin-bottom: 16px;
+        }
+
+        .project-role {
+            font-size: 0.87rem;
+            line-height: 1.72;
+            color: var(--ink-main);
+            background: var(--blue-soft);
+            border-radius: 13px;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+        }
+
+        body.dark-theme .project-role {
+            background: var(--purple-soft);
+        }
+
+        .project-role strong {
+            color: var(--pink-dark);
+        }
+
+        body.dark-theme .project-role strong {
+            color: var(--purple);
+        }
+
+        /* 5. 榮譽獎項與專業證照牆 */
+        .honors-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .honor-card {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .honor-badge {
+            display: inline-block;
+            width: fit-content;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: var(--blue-soft);
+            color: var(--blue-dark);
+        }
+
+        body.dark-theme .honor-badge {
+            color: var(--blue);
+        }
+
+        .honor-badge.pink-or-purple {
+            background: var(--pink-soft);
+            color: var(--pink-dark);
+        }
+
+        body.dark-theme .honor-badge.pink-or-purple {
+            background: var(--purple-soft);
+            color: var(--purple);
+        }
+
+        .honor-title {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--ink-main);
+            line-height: 1.42;
+        }
+
+        .honor-sub {
+            font-size: 0.85rem;
+            line-height: 1.72;
+            color: var(--ink-sub);
+        }
+
+        /* 點擊頭像馬卡龍粒子 */
+        .confetti-piece {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            pointer-events: none;
+            z-index: 300;
+            animation: confettiFly 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes confettiFly {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(var(--dx), var(--dy)) rotate(320deg) scale(0.4);
+            }
+        }
+
+        /* 捲動淡入效果 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            text-align: center;
+            color: var(--ink-muted);
+            font-size: 0.88rem;
+            margin-top: 76px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-friends {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* 響應式設計：手機版（寬度 < 600px） */
+        @media (max-width: 600px) {
+            header.navbar {
+                top: 10px;
+                margin-top: 10px;
+            }
+
+            .nav-pill {
+                border-radius: 20px;
+                padding: 12px 16px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .nav-links {
+                gap: 4px;
+            }
+
+            .nav-links a {
+                font-size: 0.81rem;
+                padding: 5px 8px;
+            }
+
+            .hero-bento {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-main {
+                padding: 24px 20px;
+            }
+
+            .hero-name {
+                font-size: 1.95rem;
+            }
+
+            .avatar-frame {
+                width: 152px;
+                height: 152px;
+            }
+
+            .projects-grid,
+            .honors-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-card,
+            .timeline-card,
+            .skills-wrap,
+            .honor-card {
+                padding: 20px 18px;
+            }
+
+            .section-title {
+                font-size: 1.48rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <header class="navbar">
+        <div class="nav-pill">
+            <a href="#profile" class="brand">
+                <span class="brand-dot"></span>
+                <span>LIU YU-HSUAN</span>
+            </a>
+            <div class="nav-right">
+                <nav aria-label="主要導覽列">
+                    <ul class="nav-links">
+                        <li><a href="#profile" class="active">關於我</a></li>
+                        <li><a href="#skills">技能</a></li>
+                        <li><a href="#timeline">經歷</a></li>
+                        <li><a href="#projects">作品集</a></li>
+                        <li><a href="#honors">獎項證照</a></li>
+                    </ul>
+                </nav>
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="切換深淺色主題">深色模式</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- 1. 個人資訊區塊 -->
+        <section id="profile" style="margin-top: 0;">
+            <div class="hero-bento">
+                <div class="glass-card hero-main">
+                    <!-- 「羽」字羽毛裝飾 -->
+                    <svg class="deco-feather" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <path d="M52 10C34 12 20 24 14 42L10 54L22 50C40 44 52 30 54 12L52 10Z"
+                            fill="url(#featherGradLight)" />
+                        <path d="M50 14L12 52" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+                        <defs>
+                            <linearGradient id="featherGradLight" x1="12" y1="52" x2="54" y2="10"
+                                gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#5c98f2" />
+                                <stop offset="1" stop-color="#eb7aa9" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+
+                    <div>
+                        <div class="status-pill">
+                            <span class="status-dot"></span>
+                            <span>輔仁大學 醫學資訊與創新應用學士學位學程｜大一學生</span>
+                        </div>
+                        <h1 class="hero-name">
+                            劉羽軒
+                            <span class="typewriter-row">
+                                <span id="typewriterText">Medical Informatics</span>
+                                <span class="cursor-blink"></span>
+                            </span>
+                        </h1>
+                        <p class="hero-bio">
+                            從小接觸程式並動手製作輸送帶與扭蛋機；<br />
+                            國中在管樂團吹奏長笛、擔任隊長兼樂旗隊指揮，<br />
+                            並拿下全國行進管樂特優。<br />
+                            就讀萬芳高中數位學習實驗班（自然組）期間，<br />
+                            橫跨積木社、機器人研究社與 AI 醫療營隊，<br />
+                            也在生活科技、仿生設計、全國自走車競賽及高二小論文與捷運盃中累積實作經驗。<br />
+                            高三透過特殊選才錄取六間校系，<br />
+                            現於輔仁大一修習 Java 程式設計與醫學資訊，<br />
+                            朝智慧醫療與系統開發邁進。
+                        </p>
+                        <div class="identity-chips">
+                            <span class="id-chip">萬芳高中數位學習實驗班</span>
+                            <span class="id-chip pink-or-purple">ESP32 物聯網 ＆ 機器人</span>
+                            <span class="id-chip">Java ＆ 網頁版本控制</span>
+                            <span class="id-chip pink-or-purple">管樂團長笛 ＆ 樂旗指揮</span>
+                        </div>
+                    </div>
+                    <div class="contact-row">
+                        <a class="btn-primary"
+                            href="mailto:415570432@cloud.fju.edu.tw">聯絡信箱：<br />415570432@cloud.fju.edu.tw</a>
+                        <button type="button" class="btn-ghost" id="copyEmailBtn"
+                            data-email="415570432@cloud.fju.edu.tw">複製信箱</button>
+                        <a class="btn-ghost" href="https://github.com/liuyuxian724" target="_blank"
+                            rel="noopener noreferrer">GitHub 主頁</a>
+                    </div>
+                </div>
+
+                <aside class="glass-card hero-side">
+                    <div class="side-identity">
+                        <div class="avatar-frame" id="avatarEasterEgg" title="點我觸發驚喜效果與下一則亮點">
+                            <div class="avatar-inner">
+                                <img src="pet_avatar.jpg" alt="劉羽軒純動物馬卡龍像素風形象頭像" />
+                            </div>
+                        </div>
+                        <div class="side-en-name">Liu Yu-Hsuan</div>
+                        <div class="side-tagline">智慧醫療 × 創客與系統開發</div>
+                    </div>
+
+                    <div class="pet-charm-strip" aria-label="貓咪與狗狗日常元素">
+                        <!-- 可愛貓咪 SVG -->
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path
+                                d="M5 9L4 4L9 6.5C10 6.2 11 6 12 6C13 6 14 6.2 15 6.5L20 4L19 9C20.2 10.3 21 12 21 13.8C21 18 17 20.5 12 20.5C7 20.5 3 18 3 13.8C3 12 3.8 10.3 5 9Z"
+                                fill="#ffedf5" stroke="#eb7aa9" stroke-width="1.6" stroke-linejoin="round" />
+                            <circle cx="9.2" cy="13.5" r="1.2" fill="#23263d" />
+                            <circle cx="14.8" cy="13.5" r="1.2" fill="#23263d" />
+                            <path d="M11.2 15.5L12 16.3L12.8 15.5" stroke="#cf5e8d" stroke-width="1.4"
+                                stroke-linecap="round" />
+                        </svg>
+                        <span>貓咪 ＆ 狗狗愛好者</span>
+                        <!-- 可愛狗狗 SVG -->
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path
+                                d="M6 8C4.2 8 3 9.8 3 12.2C3 14.3 4.2 15.8 5.8 16.2C6.8 18.8 9.2 20.2 12 20.2C14.8 20.2 17.2 18.8 18.2 16.2C19.8 15.8 21 14.3 21 12.2C21 9.8 19.8 8 18 8C17.3 8 16.7 8.3 16.2 8.7C14.9 7.6 13.5 7 12 7C10.5 7 9.1 7.6 7.8 8.7C7.3 8.3 6.7 8 6 8Z"
+                                fill="#eaf2ff" stroke="#5c98f2" stroke-width="1.6" stroke-linejoin="round" />
+                            <circle cx="9.3" cy="12.5" r="1.2" fill="#23263d" />
+                            <circle cx="14.7" cy="12.5" r="1.2" fill="#23263d" />
+                            <ellipse cx="12" cy="14.8" rx="1.5" ry="1.1" fill="#437dd6" />
+                        </svg>
+                    </div>
+
+                    <div class="fun-fact-box" id="funFactBox" title="點擊切換下一則">
+                        國中管樂團長笛手 ＆ 樂旗隊指揮<br />全國賽特優<br />(點我換一句)
+                    </div>
+
+                    <div class="mini-stats">
+                        <div class="stat-box">
+                            <div class="stat-num">6 件</div>
+                            <div class="stat-label">代表專題與實作</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-num">6 校系</div>
+                            <div class="stat-label">特殊選才錄取</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-num">2 項</div>
+                            <div class="stat-label">全國競賽第二名</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-num">12 項</div>
+                            <div class="stat-label">跨領域技術能力</div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- 2. 技能展示區 -->
+        <section id="skills" class="reveal">
+            <div class="section-header">
+                <span class="section-kicker">Capabilities</span>
+                <h2 class="section-title">技能展示</h2>
+                <p class="section-sub">可點選下方領域按鈕聚焦查看我的程式開發、<br />硬體製造與領導統籌能力。</p>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="技能領域高亮">
+                <button type="button" class="filter-btn active" data-skill-domain="all">全部技能 (12)</button>
+                <button type="button" class="filter-btn" data-skill-domain="code">程式與 AI 開發</button>
+                <button type="button" class="filter-btn" data-skill-domain="maker">硬體感測與數位製造</button>
+                <button type="button" class="filter-btn" data-skill-domain="leadership">音樂領導與研究企劃</button>
+            </div>
+
+            <div class="glass-card skills-wrap">
+                <div class="tag-cloud">
+                    <span class="skill-pill" data-domain="code"><span class="skill-dot"></span>Java 程式設計</span>
+                    <span class="skill-pill" data-domain="code"><span class="skill-dot"></span>Python 與 AI 影像分析</span>
+                    <span class="skill-pill" data-domain="code"><span class="skill-dot"></span>C / C++ 程式設計</span>
+                    <span class="skill-pill" data-domain="code"><span class="skill-dot"></span>HTML / CSS /
+                        JavaScript</span>
+                    <span class="skill-pill" data-domain="code"><span class="skill-dot"></span>Git / GitHub 版本控制</span>
+                    <span class="skill-pill" data-domain="maker"><span class="skill-dot"></span>ESP32 / Arduino /
+                        Wokwi</span>
+                    <span class="skill-pill" data-domain="maker"><span class="skill-dot"></span>Mixly / mBlock / App
+                        Inventor</span>
+                    <span class="skill-pill" data-domain="maker"><span class="skill-dot"></span>Rhino 7 / 雷射切割 / 3D
+                        列印</span>
+                    <span class="skill-pill" data-domain="maker"><span class="skill-dot"></span>PhotoImpact 影像處理</span>
+                    <span class="skill-pill" data-domain="leadership"><span class="skill-dot"></span>長笛演奏 ＆
+                        團隊領導統籌</span>
+                    <span class="skill-pill" data-domain="leadership"><span class="skill-dot"></span>小論文研究 ＆ 專題發表</span>
+                    <span class="skill-pill" data-domain="leadership"><span class="skill-dot"></span>幹部服務 ＆ 班級事務</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 學習與經歷時間軸（國中 → 高中 → 大學） -->
+        <section id="timeline" class="reveal">
+            <div class="section-header">
+                <span class="section-kicker">Journey</span>
+                <h2 class="section-title">學習與經歷時間軸</h2>
+                <p class="section-sub">依序記錄國中、高中（萬芳高中數位學習實驗班）<br />至目前大一階段的完整歷程。</p>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="求學階段篩選">
+                <button type="button" class="filter-btn active" data-stage-filter="all">全部階段 (6)</button>
+                <button type="button" class="filter-btn" data-stage-filter="junior">國中時期</button>
+                <button type="button" class="filter-btn" data-stage-filter="senior">高中時期</button>
+                <button type="button" class="filter-btn" data-stage-filter="college">大學時期</button>
+            </div>
+
+            <div class="timeline-list">
+                <article class="glass-card timeline-card reveal" data-stage="junior">
+                    <div class="timeline-top">
+                        <span class="timeline-stage">國中與國前時期</span>
+                        <span class="timeline-year">109 – 110 學年度</span>
+                    </div>
+                    <h3 class="timeline-title">管樂團（長笛）隊長兼樂旗隊指揮<br />＆ 早期創客程式啟蒙</h3>
+                    <p class="timeline-body">
+                        國中全程參與管樂團吹奏長笛，<br />
+                        擔任管樂團隊長兼樂旗隊指揮，<br />
+                        獲臺北市東區優等第 1 名及全國學生音樂比賽行進管樂國中團體組「特優」；<br />
+                        國前參加 Python 核心能力－MTA 國際認證營（檢定 97 分），<br />
+                        並動手製作輸送帶與扭蛋機。
+                    </p>
+                    <div class="timeline-tags">
+                        <span class="t-tag">全國行進管樂特優</span>
+                        <span class="t-tag">MTA 認證 97 分</span>
+                        <span class="t-tag">輸送帶 ＆ 扭蛋機手作</span>
+                    </div>
+                </article>
+
+                <article class="glass-card timeline-card reveal" data-stage="senior">
+                    <div class="timeline-top">
+                        <span class="timeline-stage">高一時期｜萬芳高中數位學習實驗班</span>
+                        <span class="timeline-year">2023 – 2024</span>
+                    </div>
+                    <h3 class="timeline-title">積木社幹部、生活科技、仿生設計競賽<br />＆ Bebras PR 94</h3>
+                    <p class="timeline-body">
+                        擔任積木社活動股長（高一上）、場務股長（高一下）及英文小老師；<br />
+                        獲 2024 台灣仿生設計競賽高中職組全國第二名、<br />
+                        第 16 屆生活科技學藝競賽高中職組佳作／精英銅獎、<br />
+                        Bebras 國際運算思維挑戰賽 Junior 組全國 PR 94，<br />
+                        高一程式設計與資訊科技成績班上前五。
+                    </p>
+                    <div class="timeline-tags">
+                        <span class="t-tag">仿生設計全國第二</span>
+                        <span class="t-tag">生活科技精英銅獎</span>
+                        <span class="t-tag">Bebras PR 94</span>
+                        <span class="t-tag">程式／資科班上前五</span>
+                    </div>
+                </article>
+
+                <article class="glass-card timeline-card reveal" data-stage="senior">
+                    <div class="timeline-top">
+                        <span class="timeline-stage">高二時期｜萬芳高中數位學習實驗班</span>
+                        <span class="timeline-year">2024 – 2025</span>
+                    </div>
+                    <h3 class="timeline-title">機器人研究社、全國自走車競賽、GoSTEAM 優勝<br />＆ 小論文／捷運盃</h3>
+                    <p class="timeline-body">
+                        投入機器人研究社與自走車實作，<br />
+                        獲 2024 青年程式設計競賽－全國自走車競賽高中職開放車型組全國第二名、<br />
+                        GoSTEAM 自造之星競賽高中組優勝、<br />
+                        臺北市 STEAM 跨域競賽高中組－智慧滾珠類參與；<br />
+                        並參與中學生網站第 1140315 梯次小論文寫作比賽（優等）<br />
+                        及第十二屆捷運盃高中校際小論文暨專題發表會海報組，<br />
+                        擔任班級圖書股長與英文小老師，<br />
+                        高二下自走車課程班排第一。
+                    </p>
+                    <div class="timeline-tags">
+                        <span class="t-tag">全國自走車第二名</span>
+                        <span class="t-tag">GoSTEAM 優勝</span>
+                        <span class="t-tag">高二小論文優等 ＆ 捷運盃</span>
+                        <span class="t-tag">自走車課程班排第一</span>
+                    </div>
+                </article>
+
+                <article class="glass-card timeline-card reveal" data-stage="senior">
+                    <div class="timeline-top">
+                        <span class="timeline-stage">高二至高三時期｜營隊與自主學習</span>
+                        <span class="timeline-year">2024 – 2025</span>
+                    </div>
+                    <h3 class="timeline-title">AI 醫療實作營、APCS 精修營隊<br />＆ 智慧醫療分流自主學習</h3>
+                    <p class="timeline-body">
+                        參與 AI4kids 2025 暑假 AI 醫療專題實作營與黑客松，<br />
+                        完成「可攜式 X 光機 + AI 肺塌陷判讀系統」；<br />
+                        完成「CASe407 智慧醫療分流系統」自主學習，<br />
+                        並參與 2025 APCSS × APCS Guide Camp 與 APCS 程式精修班＋實作班。
+                    </p>
+                    <div class="timeline-tags">
+                        <span class="t-tag">AI 肺塌陷判讀系統</span>
+                        <span class="t-tag">CASe407 醫療分流</span>
+                        <span class="t-tag">APCS 精修與實作營</span>
+                    </div>
+                </article>
+
+                <article class="glass-card timeline-card reveal" data-stage="senior">
+                    <div class="timeline-top">
+                        <span class="timeline-stage">高三時期｜特殊選才</span>
+                        <span class="timeline-year">2025</span>
+                    </div>
+                    <h3 class="timeline-title">特殊選才錄取六間校系</h3>
+                    <p class="timeline-body">
+                        高三參與特殊選才，錄取六間校系：<br />
+                        台中教育大學資訊工程學系、長庚大學資訊管理學系、<br />
+                        高雄醫學大學醫務管理暨醫療資訊學系、中山醫學大學醫學資訊學系、<br />
+                        世新大學資訊管理學系人工智慧暨科技傳播組、<br />
+                        輔仁大學醫學資訊與創新應用學士學位學程（資安外加）。
+                    </p>
+                    <div class="timeline-tags">
+                        <span class="t-tag">中教大資工</span>
+                        <span class="t-tag">長庚資管</span>
+                        <span class="t-tag">高醫醫管暨醫資</span>
+                        <span class="t-tag">中山醫醫資</span>
+                        <span class="t-tag">世新資管 AI 組</span>
+                        <span class="t-tag">輔仁醫資（資安外加）</span>
+                    </div>
+                </article>
+
+                <article class="glass-card timeline-card reveal" data-stage="college">
+                    <div class="timeline-top">
+                        <span class="timeline-stage">大一時期｜輔仁大學</span>
+                        <span class="timeline-year">2026.09 – 至今</span>
+                    </div>
+                    <h3 class="timeline-title">醫學資訊與創新應用學士學位學程<br />大一學生</h3>
+                    <p class="timeline-body">
+                        修習 Java 程式設計、計算機概論、人工智慧概論、<br />
+                        醫學資訊概論與醫療標準及術語等課程，<br />
+                        建立個人履歷網站並運用 Git / GitHub 實作分支、PR 與部署流程。
+                    </p>
+                    <div class="timeline-tags">
+                        <span class="t-tag">Java 程式設計</span>
+                        <span class="t-tag">醫學資訊 ＆ 醫療標準</span>
+                        <span class="t-tag">Git / GitHub 工作流</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 4. 專案作品集展示（含 16:10 實作照片排版槽） -->
+        <section id="projects" class="reveal">
+            <div class="section-header">
+                <span class="section-kicker">Selected Works</span>
+                <h2 class="section-title">專案作品集</h2>
+                <p class="section-sub">精選從早期動手創客到高中全國競賽<br />與 AI 醫療專題的代表作品。</p>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="作品分類篩選">
+                <button type="button" class="filter-btn active" data-project-filter="all">全部作品 (6)</button>
+                <button type="button" class="filter-btn" data-project-filter="medical">AI 醫療專題</button>
+                <button type="button" class="filter-btn" data-project-filter="iot">物聯網整合</button>
+                <button type="button" class="filter-btn" data-project-filter="competition">競賽與創客實作</button>
+            </div>
+
+            <div class="projects-grid">
+                <article class="glass-card project-card reveal" data-category="medical">
+                    <div class="project-top-bar"></div>
+                    <div>
+                        <div class="project-photo-box">
+                            <div class="photo-placeholder">
+                                <div>可攜式 X 光機 + AI 肺塌陷判讀實作照</div>
+                                <span class="hint-path">images/project-01.jpg</span>
+                            </div>
+                        </div>
+                        <div class="project-meta">
+                            <span class="project-category">高中專題｜AI4kids 醫療實作營</span>
+                            <span class="project-index">01</span>
+                        </div>
+                        <h3 class="project-title">可攜式 X 光機 + AI 肺塌陷判讀系統</h3>
+                        <p class="project-desc">
+                            針對偏鄉醫療資源與醫師人力不足問題，<br />
+                            構思結合輕巧可攜式 X 光機與 AI 影像輔助判讀的肺塌陷篩檢方案。<br />
+                            使用 400 張 X 光影像訓練模型，<br />
+                            並調整資料增強與訓練參數，使模型 AUC 達約 0.83。
+                        </p>
+                    </div>
+                    <div class="project-role">
+                        <strong>角色分工：</strong>概念整合發想者與整體計畫規劃者，<br />
+                        參與系統架構、模型訓練參數實驗與簡報展示。
+                    </div>
+                </article>
+
+                <article class="glass-card project-card reveal" data-category="iot">
+                    <div class="project-top-bar"></div>
+                    <div>
+                        <div class="project-photo-box">
+                            <div class="photo-placeholder">
+                                <div>Neko 的智能管家硬體與裝置實作照</div>
+                                <span class="hint-path">images/project-02.jpg</span>
+                            </div>
+                        </div>
+                        <div class="project-meta">
+                            <span class="project-category">高中專題｜物聯網軟硬體整合</span>
+                            <span class="project-index">02</span>
+                        </div>
+                        <h3 class="project-title">Neko 的智能管家</h3>
+                        <p class="project-desc">
+                            整合 ESP32-CAM 影像監控、RFID RC522 卡片感應、<br />
+                            HX711 重量感測與伺服馬達於 ESP32 PLUS 開發版，<br />
+                            實現定量投餵、分貓供食避免誤食處方飼料，<br />
+                            並搭配可跨裝置操作的互動網頁介面。
+                        </p>
+                    </div>
+                    <div class="project-role">
+                        <strong>角色分工：</strong>負責實體結構設計與製作、電路連接、<br />
+                        控制程式撰寫與調整，以及互動網頁介面開發。
+                    </div>
+                </article>
+
+                <article class="glass-card project-card reveal" data-category="competition">
+                    <div class="project-top-bar"></div>
+                    <div>
+                        <div class="project-photo-box">
+                            <div class="photo-placeholder">
+                                <div>自主循跡與避障自走車實作照</div>
+                                <span class="hint-path">images/project-03.jpg</span>
+                            </div>
+                        </div>
+                        <div class="project-meta">
+                            <span class="project-category">高二競賽｜全國自走車競賽 全國第二名</span>
+                            <span class="project-index">03</span>
+                        </div>
+                        <h3 class="project-title">自主循跡與避障自走車</h3>
+                        <p class="project-desc">
+                            針對複雜賽道開發自主循跡與避障程式，<br />
+                            運用四路紅外線感測器辨識路線，<br />
+                            並結合超音波感測器預先偵測障礙物，<br />
+                            依環境光線、地面狀況與障礙物距離動態調整車速與轉向。
+                        </p>
+                    </div>
+                    <div class="project-role">
+                        <strong>角色分工：</strong>負責 mBot2 循跡判斷邏輯、超音波避障演算法優化<br />
+                        與四路紅外線感測器參數調校。
+                    </div>
+                </article>
+
+                <article class="glass-card project-card reveal" data-category="competition">
+                    <div class="project-top-bar"></div>
+                    <div>
+                        <div class="project-photo-box">
+                            <div class="photo-placeholder">
+                                <div>仿生水土石流攔截裝置模型實作照</div>
+                                <span class="hint-path">images/project-04.jpg</span>
+                            </div>
+                        </div>
+                        <div class="project-meta">
+                            <span class="project-category">高一競賽｜台灣仿生設計競賽 全國第二名</span>
+                            <span class="project-index">04</span>
+                        </div>
+                        <h3 class="project-title">仿生水土石流攔截裝置</h3>
+                        <p class="project-desc">
+                            結合海狸水壩（過濾緩流）、熱帶樹木（螺旋支撐抗衝擊）<br />
+                            與紅樹林根莖（擴大基底面積）三種生物特性，<br />
+                            設計採榫卯接合、留有水中生物棲息空間<br />
+                            且可減緩水流與土石衝擊的生態友善裝置。
+                        </p>
+                    </div>
+                    <div class="project-role">
+                        <strong>角色分工：</strong>參與生物特性研究、模組化結構發想<br />
+                        （空心球體與螺旋木棒架構）及成品測試。
+                    </div>
+                </article>
+
+                <article class="glass-card project-card reveal" data-category="competition">
+                    <div class="project-top-bar"></div>
+                    <div>
+                        <div class="project-photo-box">
+                            <div class="photo-placeholder">
+                                <div>生活科技機構設計與限時任務裝置實作照</div>
+                                <span class="hint-path">images/project-05.jpg</span>
+                            </div>
+                        </div>
+                        <div class="project-meta">
+                            <div class="project-badges">
+                                <span class="project-category">高一競賽｜第 16 屆生活科技學藝競賽</span>
+                                <span class="favorite-tag">個人最得意代表作</span>
+                            </div>
+                            <span class="project-index">05</span>
+                        </div>
+                        <h3 class="project-title">生活科技機構設計與限時任務實作裝置</h3>
+                        <p class="project-desc">
+                            榮獲高中職組「佳作」與「精英銅獎」。<br />
+                            從零構思結構力學與傳動機構，結合材料加工與機構配置，<br />
+                            在限時條件下反覆測試穩定度與操作精準度，<br />
+                            完成高完成度的實體裝置。
+                        </p>
+                    </div>
+                    <div class="project-role">
+                        <strong>角色分工：</strong>主導機構設計規劃、結構加工組裝與現場實測調校，<br />
+                        將設計圖轉化為穩定運作的實體作品。
+                    </div>
+                </article>
+
+                <article class="glass-card project-card reveal" data-category="competition">
+                    <div class="project-top-bar"></div>
+                    <div>
+                        <div class="project-photo-box">
+                            <div class="photo-placeholder">
+                                <div>手工輸送帶與扭蛋機機構實作照</div>
+                                <span class="hint-path">images/project-06.jpg</span>
+                            </div>
+                        </div>
+                        <div class="project-meta">
+                            <span class="project-category">早期創客起點｜結構與機構手作</span>
+                            <span class="project-index">06</span>
+                        </div>
+                        <h3 class="project-title">手工輸送帶與扭蛋機機構製作</h3>
+                        <p class="project-desc">
+                            在接觸更進階的數位製造與機器人之前，<br />
+                            親手設計並製作輸送帶成品與扭蛋機，<br />
+                            包含投幣口機構與內部通道設計，<br />
+                            建立起對結構運作與「從零到有」造物的熱情。
+                        </p>
+                    </div>
+                    <div class="project-role">
+                        <strong>角色分工：</strong>獨立完成結構發想、材料裁切組裝、<br />
+                        投幣口與內部軌道設計及成品測試。
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 5. 榮譽獎項與專業證照牆 -->
+        <section id="honors" class="reveal">
+            <div class="section-header">
+                <span class="section-kicker">Honors &amp; Credentials</span>
+                <h2 class="section-title">競賽榮譽、升學錄取與多元表現</h2>
+                <p class="section-sub">整合全國競賽、高二小論文與捷運盃、特殊選才錄取成果、<br />運算思維挑戰賽與音樂榮譽。</p>
+            </div>
+
+            <div class="honors-grid">
+                <article class="glass-card honor-card reveal">
+                    <span class="honor-badge">高一全國競賽｜第二名</span>
+                    <h3 class="honor-title">2024 台灣仿生設計競賽<br />高中職組</h3>
+                    <p class="honor-sub">全國第二名<br />仿生水土石流攔截裝置</p>
+                </article>
+
+                <article class="glass-card honor-card reveal">
+                    <span class="honor-badge pink-or-purple">高二全國競賽｜第二名</span>
+                    <h3 class="honor-title">2024 青年程式設計競賽<br />全國自走車競賽</h3>
+                    <p class="honor-sub">高中職開放車型組全國第二名<br />高二下自走車課程班排第一</p>
+                </article>
+
+                <article class="glass-card honor-card reveal">
+                    <span class="honor-badge pink-or-purple">高一生活科技｜精英銅獎</span>
+                    <h3 class="honor-title">第 16 屆生活科技學藝競賽<br />高中職組</h3>
+                    <p class="honor-sub">榮獲「佳作」與「精英銅獎」<br />個人最得意代表作</p>
+                </article>
+
+                <article class="glass-card honor-card reveal">
+                    <span class="honor-badge pink-or-purple">高二競賽與小論文</span>
+                    <h3 class="honor-title">GoSTEAM 優勝、高二小論文優等<br />＆ 捷運盃</h3>
+                    <p class="honor-sub">GoSTEAM 自造之星高中組優勝（高二）<br />高二小論文優等 ＆ 第十二屆捷運盃海報組</p>
+                </article>
+
+                <article class="glass-card honor-card reveal">
+                    <span class="honor-badge">高三特殊選才 ＆ 高一競賽</span>
+                    <h3 class="honor-title">特殊選才錄取 6 校系<br />＆ Bebras PR 94</h3>
+                    <p class="honor-sub">錄取中教大資工、長庚資管、高醫醫管暨醫資、<br />中山醫醫資、世新資管 AI 組、輔仁醫資（資安外加）<br />Bebras Junior 全國 PR
+                        94（高一）</p>
+                </article>
+
+                <article class="glass-card honor-card reveal">
+                    <span class="honor-badge">全國音樂賽｜特優</span>
+                    <h3 class="honor-title">110 學年度全國學生音樂比賽</h3>
+                    <p class="honor-sub">行進管樂國中團體組 71 人以上「特優」<br />管樂團長笛手 ＆ 樂旗隊指揮</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-friends">
+            <!-- 輕羽圖示 -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M19 4C13 5 8 9 6 15L4 20L9 18C15 16 19 11 20 5L19 4Z" fill="#ffedf5" stroke="#eb7aa9"
+                    stroke-width="1.5" stroke-linejoin="round" />
+            </svg>
+            <span>Feather × Cat × Puppy</span>
+            <!-- 貓咪與狗狗小圖示 -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                    d="M6 9L5 5L9 7C10.8 6.5 13.2 6.5 15 7L19 5L18 9C19.2 10.2 20 11.8 20 13.5C20 17.5 16.4 20 12 20C7.6 20 4 17.5 4 13.5C4 11.8 4.8 10.2 6 9Z"
+                    fill="#eaf2ff" stroke="#5c98f2" stroke-width="1.5" stroke-linejoin="round" />
+            </svg>
+        </div>
+        <p>© 2026 劉羽軒<br />Crafted with HTML, CSS &amp; Git/GitHub</p>
+    </footer>
+
+    <script>
+        const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+        const sections = document.querySelectorAll('main section[id]');
+        const scrollProgress = document.getElementById('scrollProgress');
+
+        // 1. 錨點平滑捲動
+        navLinks.forEach((link) => {
+            link.addEventListener('click', (e) => {
+                const targetId = link.getAttribute('href');
+                const targetEl = document.querySelector(targetId);
+                if (targetEl) {
+                    e.preventDefault();
+                    const headerHeight = document.querySelector('header.navbar')?.offsetHeight || 72;
+                    const topPos = targetEl.getBoundingClientRect().top + window.scrollY - headerHeight - 20;
+                    window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+                }
+            });
+        });
+
+        // 2. 閱讀進度條與導覽列高亮（Scroll Spy）
+        window.addEventListener('scroll', () => {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+            scrollProgress.style.width = `${scrolled}%`;
+
+            let currentId = 'profile';
+            sections.forEach((sec) => {
+                const top = sec.offsetTop - 160;
+                if (window.scrollY >= top) {
+                    currentId = sec.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach((link) => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+            });
+        });
+
+        // 3. 捲動進場動畫
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            },
+            { threshold: 0.1 }
+        );
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // 4. 英雄區打字機輪播副標
+        const roles = [
+            'Medical Informatics · Maker · Developer',
+            'AI Healthcare & X-Ray Vision Explorer',
+            'ESP32 IoT & Robotics Builder',
+            'Flute & Band Conductor → Java Developer'
+        ];
+        const typewriterEl = document.getElementById('typewriterText');
+        let roleIdx = 0;
+        let charIdx = roles[0].length;
+        let isDeleting = true;
+
+        function runTypewriter() {
+            const current = roles[roleIdx];
+            if (isDeleting) {
+                charIdx--;
+                typewriterEl.textContent = current.slice(0, charIdx);
+                if (charIdx === 0) {
+                    isDeleting = false;
+                    roleIdx = (roleIdx + 1) % roles.length;
+                    setTimeout(runTypewriter, 350);
+                    return;
+                }
+                setTimeout(runTypewriter, 36);
+            } else {
+                charIdx++;
+                typewriterEl.textContent = current.slice(0, charIdx);
+                if (charIdx === current.length) {
+                    isDeleting = true;
+                    setTimeout(runTypewriter, 1900);
+                    return;
+                }
+                setTimeout(runTypewriter, 62);
+            }
+        }
+        setTimeout(runTypewriter, 2000);
+
+        // 5. 小檔案亮點切換 ＋ 點擊頭像馬卡龍粒子驚喜
+        const funFacts = [
+            '國中管樂團長笛手 ＆ 樂旗隊指揮<br />全國賽特優',
+            '高一 Bebras Junior 全國 PR 94<br />高二下自走車課程班排第一',
+            '高三特殊選才錄取 6 間校系<br />（含輔仁醫資資安外加）',
+            '高一仿生設計 ＆ 高二自走車<br />雙料全國第二',
+            '高二 GoSTEAM 自造之星高中組優勝<br />高一第 16 屆生活科技精英銅獎',
+            '國前 MTA 認證 97 分<br />手作輸送帶與扭蛋機'
+        ];
+        let factIndex = 0;
+        const funFactBox = document.getElementById('funFactBox');
+        const avatarEgg = document.getElementById('avatarEasterEgg');
+
+        function spawnConfetti(x, y) {
+            const isDark = document.body.classList.contains('dark-theme');
+            const colors = isDark
+                ? ['#8cb8ff', '#b3d0ff', '#c2a8ff', '#dccaff', '#f49ec4']
+                : ['#6da4f5', '#9ec2fa', '#f285b2', '#f9b3cf', '#b89ff5'];
+            for (let i = 0; i < 16; i++) {
+                const piece = document.createElement('span');
+                piece.className = 'confetti-piece';
+                const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.4;
+                const dist = 46 + Math.random() * 50;
+                piece.style.left = `${x}px`;
+                piece.style.top = `${y}px`;
+                piece.style.backgroundColor = colors[i % colors.length];
+                piece.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+                piece.style.setProperty('--dy', `${Math.sin(angle) * dist - 14}px`);
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 900);
+            }
+        }
+
+        function nextFunFact(e) {
+            factIndex = (factIndex + 1) % funFacts.length;
+            funFactBox.innerHTML = `${funFacts[factIndex]}<br />(點我換一句)`;
+            if (e && e.clientX) {
+                spawnConfetti(e.clientX, e.clientY);
+            }
+        }
+        funFactBox?.addEventListener('click', nextFunFact);
+        avatarEgg?.addEventListener('click', nextFunFact);
+
+        // 6. 技能領域高亮切換
+        const domainBtns = document.querySelectorAll('[data-skill-domain]');
+        const skillPills = document.querySelectorAll('.skill-pill');
+
+        domainBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                domainBtns.forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                const domain = btn.dataset.skillDomain;
+
+                skillPills.forEach((pill) => {
+                    const match = domain === 'all' || pill.dataset.domain === domain;
+                    pill.classList.toggle('dimmed', !match);
+                });
+            });
+        });
+
+        // 7. 時間軸階段篩選
+        const stageBtns = document.querySelectorAll('[data-stage-filter]');
+        const timelineCards = document.querySelectorAll('.timeline-card');
+
+        stageBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                stageBtns.forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                const targetStage = btn.dataset.stageFilter;
+
+                timelineCards.forEach((card) => {
+                    const match = targetStage === 'all' || card.dataset.stage === targetStage;
+                    card.classList.toggle('hidden', !match);
+                });
+            });
+        });
+
+        // 8. 作品集分類篩選
+        const projectBtns = document.querySelectorAll('[data-project-filter]');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        projectBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                projectBtns.forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                const category = btn.dataset.projectFilter;
+
+                projectCards.forEach((card) => {
+                    const match = category === 'all' || card.dataset.category === category;
+                    card.classList.toggle('hidden', !match);
+                });
+            });
+        });
+
+        // 9. 一鍵複製信箱
+        const copyBtn = document.getElementById('copyEmailBtn');
+        copyBtn?.addEventListener('click', async () => {
+            const email = copyBtn.dataset.email;
+            try {
+                await navigator.clipboard.writeText(email);
+                const originalText = copyBtn.textContent;
+                copyBtn.textContent = '已複製信箱';
+                setTimeout(() => {
+                    copyBtn.textContent = originalText;
+                }, 1800);
+            } catch {
+                copyBtn.textContent = email;
+            }
+        });
+
+        // 10. 日／夜雙主題切換
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle?.addEventListener('click', () => {
+            const isDark = document.body.classList.toggle('dark-theme');
+            themeToggle.textContent = isDark ? '淺色模式' : '深色模式';
+        });
+    </script>
+</body>
+
+</html>
