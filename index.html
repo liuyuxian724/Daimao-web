@@ -432,7 +432,7 @@
             align-items: center;
             gap: 8px;
             width: fit-content;
-            max-width: 100%;
+            max-width: calc(100% - 88px);
             background: var(--surface-strong);
             color: var(--blue-dark);
             font-size: 0.78rem;
@@ -1364,7 +1364,7 @@
             }
 
             .container {
-                padding-top: 112px;
+                padding-top: 176px;
             }
 
             .nav-pill {
@@ -1385,9 +1385,22 @@
             }
 
             .hero-corner-feather {
-                width: 80px;
-                top: 16px;
-                right: 16px;
+                width: 58px;
+                top: 12px;
+                right: 12px;
+                opacity: 0.72;
+            }
+
+            .status-pill {
+                font-size: 0.74rem;
+                line-height: 1.45;
+                padding: 6px 12px;
+                max-width: calc(100% - 54px);
+                align-items: flex-start;
+            }
+
+            .status-dot {
+                margin-top: 5px;
             }
 
             .hero-name {
