@@ -13,27 +13,27 @@
     <style>
         :root {
             --bg-base: #f6f9ff;
-            --surface: rgba(255, 255, 255, 0.14);
-            --surface-strong: rgba(255, 255, 255, 0.24);
+            --surface: rgba(255, 255, 255, 0.58);
+            --surface-strong: rgba(255, 255, 255, 0.76);
             --ink-main: #23263d;
             --ink-sub: #4f5675;
-            --ink-muted: #868dad;
+            --ink-muted: #7c84a6;
 
             --blue: #5c98f2;
             --blue-dark: #437dd6;
-            --blue-soft: rgba(186, 216, 255, 0.14);
+            --blue-soft: rgba(140, 190, 255, 0.22);
 
             --pink: #f49bc0;
             --pink-dark: #d976a1;
-            --pink-soft: rgba(255, 206, 228, 0.14);
+            --pink-soft: rgba(244, 155, 192, 0.22);
 
             --main-grad: linear-gradient(135deg, var(--blue), var(--pink));
             --main-grad-h: linear-gradient(90deg, var(--blue), var(--pink));
 
-            --border: rgba(92, 152, 242, 0.24);
-            --border-strong: rgba(235, 122, 169, 0.42);
+            --border: rgba(92, 152, 242, 0.25);
+            --border-strong: rgba(235, 122, 169, 0.45);
             --shadow-sm: 0 8px 26px rgba(92, 152, 242, 0.09);
-            --shadow-lg: 0 20px 46px rgba(235, 122, 169, 0.18);
+            --shadow-lg: 0 20px 46px rgba(235, 122, 169, 0.16);
             --radius-xl: 25px;
 
             --bg-layers:
@@ -46,19 +46,19 @@
 
         body.dark-theme {
             --bg-base: #0b1020;
-            --surface: rgba(18, 22, 44, 0.24);
-            --surface-strong: rgba(28, 34, 66, 0.34);
+            --surface: rgba(18, 22, 44, 0.44);
+            --surface-strong: rgba(28, 34, 66, 0.62);
             --ink-main: #f6f5ff;
             --ink-sub: #c6c9e8;
             --ink-muted: #8c92bc;
 
             --blue: #8cb8ff;
             --blue-dark: #6b9ce8;
-            --blue-soft: rgba(140, 184, 255, 0.1);
+            --blue-soft: rgba(140, 184, 255, 0.14);
 
             --purple: #c2a8ff;
             --purple-dark: #a587f0;
-            --purple-soft: rgba(194, 168, 255, 0.1);
+            --purple-soft: rgba(194, 168, 255, 0.14);
 
             --main-grad: linear-gradient(135deg, var(--blue), var(--purple));
             --main-grad-h: linear-gradient(90deg, var(--blue), var(--purple));
@@ -205,9 +205,9 @@
         }
 
         .nav-pill {
-            background: rgba(255, 255, 255, 0.78);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             border: 1px solid var(--border);
             box-shadow: var(--shadow-sm);
             border-radius: 999px;
@@ -219,7 +219,7 @@
         }
 
         body.dark-theme .nav-pill {
-            background: rgba(18, 22, 44, 0.78);
+            background: rgba(18, 22, 44, 0.82);
         }
 
         .brand {
@@ -311,7 +311,7 @@
             z-index: 1;
             max-width: 1000px;
             margin: 0 auto;
-            padding: 86px 20px 64px;
+            padding: 88px 20px 64px;
         }
 
         section {
@@ -363,8 +363,8 @@
         .glass-card {
             position: relative;
             background: var(--surface);
-            backdrop-filter: blur(2px);
-            -webkit-backdrop-filter: blur(2px);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             border: 1px solid var(--border);
             border-radius: var(--radius-xl);
             box-shadow: var(--shadow-sm);
@@ -563,23 +563,23 @@
             min-width: 0;
             padding: 12px 16px;
             border-radius: 16px;
-            background: linear-gradient(135deg, rgba(220, 236, 255, 0.14), rgba(255, 220, 236, 0.12));
-            border: 1px solid rgba(154, 178, 255, 0.45);
-            box-shadow: 0 6px 18px rgba(110, 130, 190, 0.12);
+            background: var(--surface-strong);
+            border: 1px solid var(--border);
+            box-shadow: 0 6px 18px rgba(110, 130, 190, 0.1);
         }
 
         .contact-mail-label {
             display: block;
             font-size: 12px;
             letter-spacing: 0.04em;
-            color: #5b6d9c;
+            color: var(--ink-muted);
             margin-bottom: 3px;
         }
 
         .contact-mail-value {
             font-size: 14px;
             font-weight: 600;
-            color: #263254;
+            color: var(--ink-main);
             word-break: break-all;
         }
 
@@ -606,15 +606,14 @@
 
         .contact-btn--copy {
             background: var(--surface-strong);
-            color: #36456e;
-            border: 1px solid rgba(145, 170, 255, 0.45);
+            color: var(--ink-main);
+            border: 1px solid var(--border);
             box-shadow: 0 4px 12px rgba(110, 130, 190, 0.1);
         }
 
         .contact-btn--copy:hover {
             transform: translateY(-1px);
-            background: #f2f6ff;
-            border-color: #7ea6ff;
+            border-color: var(--blue);
         }
 
         .contact-btn--github {
@@ -629,40 +628,10 @@
             box-shadow: 0 6px 18px rgba(140, 184, 255, 0.45);
         }
 
-        body.dark-theme .contact-mail-box {
-            background: linear-gradient(135deg, rgba(96, 138, 255, 0.08), rgba(168, 124, 255, 0.08));
-            border: 1px solid rgba(154, 178, 255, 0.34);
-            box-shadow: 0 6px 18px rgba(8, 12, 28, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-        }
-
-        body.dark-theme .contact-mail-label {
-            color: #b7c5ff;
-        }
-
-        body.dark-theme .contact-mail-value {
-            color: #f3f6ff;
-        }
-
-        body.dark-theme .contact-btn--copy {
-            background: rgba(34, 41, 74, 0.85);
-            color: #e2e8ff;
-            border: 1px solid rgba(145, 170, 255, 0.28);
-        }
-
-        body.dark-theme .contact-btn--copy:hover {
-            background: rgba(52, 62, 108, 0.92);
-            border-color: rgba(168, 190, 255, 0.5);
-        }
-
         body.dark-theme .contact-btn--github {
-            background: linear-gradient(135deg, rgba(118, 152, 255, 0.28), rgba(169, 122, 255, 0.28));
+            background: linear-gradient(135deg, rgba(118, 152, 255, 0.35), rgba(169, 122, 255, 0.35));
             color: #ffffff;
             border: 1px solid rgba(176, 156, 255, 0.45);
-        }
-
-        body.dark-theme .contact-btn--github:hover {
-            background: linear-gradient(135deg, rgba(118, 152, 255, 0.38), rgba(169, 122, 255, 0.38));
-            border-color: rgba(196, 180, 255, 0.7);
         }
 
         .hero-side {
@@ -685,7 +654,7 @@
         }
 
         .avatar-frame {
-            width: min(270px, 100%);
+            width: min(276px, 100%);
             aspect-ratio: 1 / 1;
             height: auto;
             border-radius: 36px;
@@ -732,8 +701,8 @@
             gap: 10px;
             padding: 6px 14px;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(145, 168, 255, 0.3);
+            background: var(--surface-strong);
+            border: 1px solid var(--border);
             box-shadow: 0 6px 18px rgba(126, 149, 235, 0.12);
         }
 
@@ -768,17 +737,6 @@
             white-space: nowrap;
         }
 
-        body.dark-theme .pet-charm-strip {
-            background: linear-gradient(135deg, rgba(35, 42, 74, 0.25), rgba(48, 39, 78, 0.25));
-            border: 1px solid rgba(154, 178, 255, 0.35);
-            box-shadow: 0 8px 22px rgba(10, 14, 32, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-        }
-
-        body.dark-theme .pet-charm-text {
-            color: #eef2ff;
-            text-shadow: 0 1px 6px rgba(154, 178, 255, 0.25);
-        }
-
         body.dark-theme .pet-badge--cat {
             background: rgba(196, 140, 255, 0.22);
             border: 1px solid rgba(216, 175, 255, 0.35);
@@ -791,12 +749,12 @@
 
         .fun-fact-box {
             width: 100%;
-            background: linear-gradient(135deg, rgba(210, 228, 255, 0.14), rgba(255, 214, 233, 0.14));
+            background: var(--surface-strong);
             border: 1px dashed var(--pink);
             border-radius: 15px;
-            padding: 10px 14px;
+            padding: 11px 14px;
             font-size: 0.84rem;
-            line-height: 1.5;
+            line-height: 1.55;
             color: var(--ink-main);
             font-weight: 700;
             cursor: pointer;
@@ -804,7 +762,6 @@
         }
 
         body.dark-theme .fun-fact-box {
-            background: linear-gradient(135deg, rgba(140, 184, 255, 0.12), rgba(194, 168, 255, 0.12));
             border: 1px dashed var(--purple);
         }
 
@@ -812,29 +769,6 @@
         .fun-fact-box:focus-visible {
             transform: scale(1.02);
             outline: none;
-        }
-
-        .vibe-pill-btn {
-            width: 100%;
-            border: 1px solid var(--border-strong);
-            background: var(--surface-strong);
-            color: var(--ink-main);
-            font-family: inherit;
-            font-size: 0.8rem;
-            font-weight: 800;
-            padding: 8px 12px;
-            border-radius: 13px;
-            cursor: pointer;
-            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-        }
-
-        .vibe-pill-btn:hover {
-            transform: translateY(-1px);
-            background: var(--pink-soft);
-        }
-
-        body.dark-theme .vibe-pill-btn:hover {
-            background: var(--purple-soft);
         }
 
         .mini-stats {
@@ -1357,20 +1291,20 @@
             }
 
             .container {
-                padding-top: 176px;
+                padding-top: 156px;
             }
 
             .nav-pill {
                 border-radius: 20px;
-                padding: 12px 16px;
+                padding: 10px 14px;
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 10px;
+                gap: 8px;
             }
 
             .nav-links a {
-                font-size: 0.82rem;
-                padding: 6px 10px;
+                font-size: 0.8rem;
+                padding: 5px 9px;
             }
 
             .hero-main {
@@ -1641,11 +1575,11 @@
                             醫療營隊與多項競賽，高一至高三皆擔任英文小老師，並於高三特殊選才錄取六個校系。現於輔仁大一修習 Java 與醫學資訊課程，並通過醫學資訊管理師證照考試。
                         </p>
                         <div class="identity-chips">
+                            <span class="id-chip">萬芳高中數位學習實驗班</span>
+                            <span class="id-chip pink-or-purple">管樂團長笛 ＆ 樂旗指揮</span>
+                            <span class="id-chip">高一–高三英文小老師</span>
+                            <span class="id-chip pink-or-purple">ESP32 物聯網 ＆ 機器人</span>
                             <span class="id-chip">醫學資訊管理師證照</span>
-                            <span class="id-chip pink-or-purple">萬芳高中數位學習實驗班</span>
-                            <span class="id-chip">ESP32 物聯網 ＆ 機器人</span>
-                            <span class="id-chip pink-or-purple">高一–高三英文小老師</span>
-                            <span class="id-chip">管樂團長笛 ＆ 樂旗指揮</span>
                         </div>
                     </div>
 
@@ -1708,12 +1642,8 @@
 
                     <div class="fun-fact-box" id="funFactBox" role="button" tabindex="0" aria-live="polite"
                         aria-label="切換下一則個人亮點" title="點擊切換下一則">
-                        通過醫學資訊管理師證照考試<br />(點我換一句)
+                        國中管樂團長笛手 ＆ 樂旗隊指揮<br />(點我換一句)
                     </div>
-
-                    <button type="button" class="vibe-pill-btn" id="vibeRollBtn">
-                        抽今日創客稱號：<span id="vibeTitleText">長笛指揮 × 程式碼玩家</span>
-                    </button>
 
                     <div class="mini-stats">
                         <div class="stat-box">
@@ -1778,7 +1708,7 @@
             <div class="section-header">
                 <span class="section-kicker">Journey</span>
                 <h2 class="section-title">學習與經歷時間軸</h2>
-                <p class="section-sub">從國中、萬芳高中數位學習實驗班到輔仁大一的學習軌跡。</p>
+                <p class="section-sub">依時間先後整理從國中、萬芳高中數位學習實驗班到輔仁大一的經歷。</p>
             </div>
 
             <div class="filter-bar" role="group" aria-label="求學階段篩選">
@@ -1807,7 +1737,7 @@
 
                 <article class="glass-card timeline-card reveal" data-stage="senior">
                     <div class="timeline-top">
-                        <span class="timeline-stage">高一時期｜萬芳高中數位學習實驗班</span>
+                        <span class="timeline-stage">高一｜萬芳高中數位學習實驗班</span>
                         <span class="timeline-year">2023 – 2024</span>
                     </div>
                     <h3 class="timeline-title">積木社幹部、仿生設計、生活科技 ＆ Bebras PR 94</h3>
@@ -1825,7 +1755,7 @@
 
                 <article class="glass-card timeline-card reveal" data-stage="senior">
                     <div class="timeline-top">
-                        <span class="timeline-stage">高二時期｜萬芳高中數位學習實驗班</span>
+                        <span class="timeline-stage">高二｜萬芳高中數位學習實驗班</span>
                         <span class="timeline-year">2024 – 2025</span>
                     </div>
                     <h3 class="timeline-title">機器人研究社、全國自走車競賽、GoSTEAM 優勝 ＆ 小論文</h3>
@@ -1844,7 +1774,7 @@
                 <article class="glass-card timeline-card reveal" data-stage="senior">
                     <div class="timeline-top">
                         <span class="timeline-stage">高二至高三｜營隊與自主學習</span>
-                        <span class="timeline-year">2024 – 2025</span>
+                        <span class="timeline-year">2024 – 2026</span>
                     </div>
                     <h3 class="timeline-title">AI 醫療實作營、APCS 精修營隊 ＆ 智慧醫療分流</h3>
                     <p class="timeline-body">
@@ -1859,8 +1789,8 @@
 
                 <article class="glass-card timeline-card reveal" data-stage="senior">
                     <div class="timeline-top">
-                        <span class="timeline-stage">高三時期｜特殊選才</span>
-                        <span class="timeline-year">2025</span>
+                        <span class="timeline-stage">高三｜特殊選才</span>
+                        <span class="timeline-year">2025 – 2026</span>
                     </div>
                     <h3 class="timeline-title">高三英文小老師 ＆ 特殊選才錄取六間校系</h3>
                     <p class="timeline-body">
@@ -1875,8 +1805,8 @@
 
                 <article class="glass-card timeline-card reveal" data-stage="college">
                     <div class="timeline-top">
-                        <span class="timeline-stage">大一時期｜輔仁大學</span>
-                        <span class="timeline-year">2026.09 – 至今</span>
+                        <span class="timeline-stage">大一｜輔仁大學</span>
+                        <span class="timeline-year">2026 – 2027</span>
                     </div>
                     <h3 class="timeline-title">醫學資訊與創新應用學士學位學程</h3>
                     <p class="timeline-body">
@@ -1895,7 +1825,7 @@
             <div class="section-header">
                 <span class="section-kicker">Selected Works</span>
                 <h2 class="section-title">專案作品集</h2>
-                <p class="section-sub">精選從早期手作到競賽與 AI 醫療專題的代表作品。</p>
+                <p class="section-sub">依時間先後排列代表專題與實作成果。</p>
             </div>
 
             <div class="filter-bar" role="group" aria-label="作品分類篩選">
@@ -1906,63 +1836,29 @@
             </div>
 
             <div class="projects-grid">
-                <article class="glass-card project-card reveal" data-category="medical">
+                <article class="glass-card project-card reveal" data-category="competition">
                     <div class="project-top-bar"></div>
                     <div>
                         <div class="project-meta">
-                            <span class="project-category">高中專題｜AI4kids 醫療實作營</span>
+                            <span class="project-category">早期創客起點｜結構與機構手作</span>
                             <span class="project-index">01</span>
                         </div>
-                        <h3 class="project-title">可攜式 X 光機 + AI 肺塌陷判讀系統</h3>
+                        <h3 class="project-title">手工輸送帶與扭蛋機機構製作</h3>
                         <p class="project-desc">
-                            針對偏鄉醫療資源限制發想，以 400 張 X 光影像訓練模型並透過資料增強與參數調整，模型 AUC 約達 0.83。
+                            早期自行規劃並製作輸送帶與扭蛋機，包含投幣口與內部滑道結構，奠定動手實作與除錯習慣。
                         </p>
                     </div>
                     <div class="project-role">
-                        <strong>負責內容：</strong>協助專題方向與時程規劃，參與模型調參、系統架構與簡報發表。
+                        <strong>負責內容：</strong>獨立完成設計、裁切組裝與測試，遇到卡關時拆解調整並重測。
                     </div>
                 </article>
 
-                <article class="glass-card project-card reveal" data-category="iot">
+                <article class="glass-card project-card reveal" data-category="competition">
                     <div class="project-top-bar"></div>
                     <div>
                         <div class="project-meta">
-                            <span class="project-category">高中專題｜物聯網軟硬體整合</span>
+                            <span class="project-category">高一（2023–2024）｜台灣仿生設計競賽</span>
                             <span class="project-index">02</span>
-                        </div>
-                        <h3 class="project-title">Neko 的智能管家</h3>
-                        <p class="project-desc">
-                            整合 ESP32-CAM、RFID RC522、HX711 重量感測與伺服馬達，實現分貓供食與定量投餵，並支援網頁操作介面。
-                        </p>
-                    </div>
-                    <div class="project-role">
-                        <strong>負責內容：</strong>負責機構組裝、電路接線、控制程式撰寫與互動網頁介面實作。
-                    </div>
-                </article>
-
-                <article class="glass-card project-card reveal" data-category="competition">
-                    <div class="project-top-bar"></div>
-                    <div>
-                        <div class="project-meta">
-                            <span class="project-category">高二競賽｜全國自走車競賽 全國第二名</span>
-                            <span class="project-index">03</span>
-                        </div>
-                        <h3 class="project-title">自主循跡與避障自走車</h3>
-                        <p class="project-desc">
-                            結合四路紅外線與超音波感測，依賽道彎道、光線與地面材質調整車速與轉向，完成循跡與避障任務。
-                        </p>
-                    </div>
-                    <div class="project-role">
-                        <strong>負責內容：</strong>撰寫 mBot2 控制程式，並反覆測試與校正紅外線感測參數。
-                    </div>
-                </article>
-
-                <article class="glass-card project-card reveal" data-category="competition">
-                    <div class="project-top-bar"></div>
-                    <div>
-                        <div class="project-meta">
-                            <span class="project-category">高一競賽｜台灣仿生設計競賽 全國第二名</span>
-                            <span class="project-index">04</span>
                         </div>
                         <h3 class="project-title">仿生水土石流攔截裝置</h3>
                         <p class="project-desc">
@@ -1979,10 +1875,10 @@
                     <div>
                         <div class="project-meta">
                             <div class="project-badges">
-                                <span class="project-category">高一競賽｜第 16 屆生活科技學藝競賽</span>
+                                <span class="project-category">高一（2023–2024）｜第 16 屆生活科技學藝競賽</span>
                                 <span class="favorite-tag">印象最深作品</span>
                             </div>
-                            <span class="project-index">05</span>
+                            <span class="project-index">03</span>
                         </div>
                         <h3 class="project-title">生活科技機構設計與限時任務實作裝置</h3>
                         <p class="project-desc">
@@ -1998,16 +1894,50 @@
                     <div class="project-top-bar"></div>
                     <div>
                         <div class="project-meta">
-                            <span class="project-category">早期創客起點｜結構與機構手作</span>
-                            <span class="project-index">06</span>
+                            <span class="project-category">高二（2024–2025）｜全國自走車競賽</span>
+                            <span class="project-index">04</span>
                         </div>
-                        <h3 class="project-title">手工輸送帶與扭蛋機機構製作</h3>
+                        <h3 class="project-title">自主循跡與避障自走車</h3>
                         <p class="project-desc">
-                            早期自行規劃並製作輸送帶與扭蛋機，包含投幣口與內部滑道結構，奠定動手實作與除錯習慣。
+                            結合四路紅外線與超音波感測，依賽道彎道、光線與地面材質調整車速與轉向，完成循跡與避障任務。
                         </p>
                     </div>
                     <div class="project-role">
-                        <strong>負責內容：</strong>獨立完成設計、裁切組裝與測試，遇到卡關時拆解調整並重測。
+                        <strong>負責內容：</strong>撰寫 mBot2 控制程式，並反覆測試與校正紅外線感測參數。
+                    </div>
+                </article>
+
+                <article class="glass-card project-card reveal" data-category="iot">
+                    <div class="project-top-bar"></div>
+                    <div>
+                        <div class="project-meta">
+                            <span class="project-category">高中專題｜物聯網軟硬體整合</span>
+                            <span class="project-index">05</span>
+                        </div>
+                        <h3 class="project-title">Neko 的智能管家</h3>
+                        <p class="project-desc">
+                            整合 ESP32-CAM、RFID RC522、HX711 重量感測與伺服馬達，實現分貓供食與定量投餵，並支援網頁操作介面。
+                        </p>
+                    </div>
+                    <div class="project-role">
+                        <strong>負責內容：</strong>負責機構組裝、電路接線、控制程式撰寫與互動網頁介面實作。
+                    </div>
+                </article>
+
+                <article class="glass-card project-card reveal" data-category="medical">
+                    <div class="project-top-bar"></div>
+                    <div>
+                        <div class="project-meta">
+                            <span class="project-category">高中專題｜AI4kids 醫療實作營</span>
+                            <span class="project-index">06</span>
+                        </div>
+                        <h3 class="project-title">可攜式 X 光機 + AI 肺塌陷判讀系統</h3>
+                        <p class="project-desc">
+                            針對偏鄉醫療資源限制發想，以 400 張 X 光影像訓練模型並透過資料增強與參數調整，模型 AUC 約達 0.83。
+                        </p>
+                    </div>
+                    <div class="project-role">
+                        <strong>負責內容：</strong>協助專題方向與時程規劃，參與模型調參、系統架構與簡報發表。
                     </div>
                 </article>
             </div>
@@ -2017,74 +1947,74 @@
             <div class="section-header">
                 <span class="section-kicker">Honors &amp; Credentials</span>
                 <h2 class="section-title">競賽獎項、專業證照與升學紀錄</h2>
-                <p class="section-sub">每張卡片獨立呈現單一項目。</p>
+                <p class="section-sub">依時間先後排列，每張卡片獨立呈現單一項目。</p>
             </div>
 
             <div class="honors-grid">
                 <article class="glass-card honor-card reveal">
-                    <span class="honor-badge">專業證照｜已通過</span>
-                    <h3 class="honor-title">醫學資訊管理師證照</h3>
-                    <p class="honor-sub">通過醫學資訊管理師考試</p>
+                    <span class="honor-badge">國中｜110 學年度</span>
+                    <h3 class="honor-title">110 學年度全國學生音樂比賽</h3>
+                    <p class="honor-sub">行進管樂國中團體組 71 人以上「特優」</p>
                 </article>
 
                 <article class="glass-card honor-card reveal">
-                    <span class="honor-badge">高一全國競賽｜第二名</span>
-                    <h3 class="honor-title">2024 台灣仿生設計競賽 高中職組</h3>
-                    <p class="honor-sub">全國第二名</p>
-                </article>
-
-                <article class="glass-card honor-card reveal">
-                    <span class="honor-badge pink-or-purple">高二全國競賽｜第二名</span>
-                    <h3 class="honor-title">2024 青年程式設計競賽 全國自走車競賽</h3>
-                    <p class="honor-sub">高中職開放車型組全國第二名</p>
-                </article>
-
-                <article class="glass-card honor-card reveal">
-                    <span class="honor-badge pink-or-purple">高二課程成績｜班排第一</span>
-                    <h3 class="honor-title">高二下自走車課程</h3>
-                    <p class="honor-sub">班排第一</p>
-                </article>
-
-                <article class="glass-card honor-card reveal">
-                    <span class="honor-badge pink-or-purple">高一生活科技｜精英銅獎</span>
-                    <h3 class="honor-title">第 16 屆生活科技學藝競賽 高中職組</h3>
-                    <p class="honor-sub">獲「佳作」與「精英銅獎」</p>
-                </article>
-
-                <article class="glass-card honor-card reveal">
-                    <span class="honor-badge pink-or-purple">高二競賽｜優勝</span>
-                    <h3 class="honor-title">GoSTEAM 自造之星競賽 高中組</h3>
-                    <p class="honor-sub">高中組優勝</p>
-                </article>
-
-                <article class="glass-card honor-card reveal">
-                    <span class="honor-badge pink-or-purple">高二小論文｜優等</span>
-                    <h3 class="honor-title">中學生網站小論文寫作比賽</h3>
-                    <p class="honor-sub">第 1140315 梯次優等</p>
-                </article>
-
-                <article class="glass-card honor-card reveal">
-                    <span class="honor-badge pink-or-purple">高二專題發表｜海報組</span>
-                    <h3 class="honor-title">第十二屆捷運盃高中校際小論文暨專題發表會</h3>
-                    <p class="honor-sub">海報組參與發表</p>
-                </article>
-
-                <article class="glass-card honor-card reveal">
-                    <span class="honor-badge">高三升學｜特殊選才</span>
-                    <h3 class="honor-title">特殊選才錄取 6 校系</h3>
-                    <p class="honor-sub">中教大資工、長庚資管、高醫醫管暨醫資、中山醫醫資、世新資管 AI 組、輔仁醫資</p>
-                </article>
-
-                <article class="glass-card honor-card reveal">
-                    <span class="honor-badge">高一競賽｜PR 94</span>
+                    <span class="honor-badge">高一｜2023–2024</span>
                     <h3 class="honor-title">Bebras 國際運算思維挑戰賽 Junior 組</h3>
                     <p class="honor-sub">全國 PR 94</p>
                 </article>
 
                 <article class="glass-card honor-card reveal">
-                    <span class="honor-badge">全國音樂賽｜特優</span>
-                    <h3 class="honor-title">110 學年度全國學生音樂比賽</h3>
-                    <p class="honor-sub">行進管樂國中團體組 71 人以上「特優」</p>
+                    <span class="honor-badge">高一｜2023–2024</span>
+                    <h3 class="honor-title">2024 台灣仿生設計競賽 高中職組</h3>
+                    <p class="honor-sub">全國第二名</p>
+                </article>
+
+                <article class="glass-card honor-card reveal">
+                    <span class="honor-badge pink-or-purple">高一｜2023–2024</span>
+                    <h3 class="honor-title">第 16 屆生活科技學藝競賽 高中職組</h3>
+                    <p class="honor-sub">獲「佳作」與「精英銅獎」</p>
+                </article>
+
+                <article class="glass-card honor-card reveal">
+                    <span class="honor-badge pink-or-purple">高二｜2024–2025</span>
+                    <h3 class="honor-title">2024 青年程式設計競賽 全國自走車競賽</h3>
+                    <p class="honor-sub">高中職開放車型組全國第二名</p>
+                </article>
+
+                <article class="glass-card honor-card reveal">
+                    <span class="honor-badge pink-or-purple">高二｜2024–2025</span>
+                    <h3 class="honor-title">高二下自走車課程</h3>
+                    <p class="honor-sub">班排第一</p>
+                </article>
+
+                <article class="glass-card honor-card reveal">
+                    <span class="honor-badge pink-or-purple">高二｜2024–2025</span>
+                    <h3 class="honor-title">GoSTEAM 自造之星競賽 高中組</h3>
+                    <p class="honor-sub">高中組優勝</p>
+                </article>
+
+                <article class="glass-card honor-card reveal">
+                    <span class="honor-badge pink-or-purple">高二｜2024–2025</span>
+                    <h3 class="honor-title">中學生網站小論文寫作比賽</h3>
+                    <p class="honor-sub">第 1140315 梯次優等</p>
+                </article>
+
+                <article class="glass-card honor-card reveal">
+                    <span class="honor-badge pink-or-purple">高二｜2024–2025</span>
+                    <h3 class="honor-title">第十二屆捷運盃高中校際小論文暨專題發表會</h3>
+                    <p class="honor-sub">海報組參與發表</p>
+                </article>
+
+                <article class="glass-card honor-card reveal">
+                    <span class="honor-badge">高三｜2025–2026</span>
+                    <h3 class="honor-title">特殊選才錄取 6 校系</h3>
+                    <p class="honor-sub">中教大資工、長庚資管、高醫醫管暨醫資、中山醫醫資、世新資管 AI 組、輔仁醫資</p>
+                </article>
+
+                <article class="glass-card honor-card reveal">
+                    <span class="honor-badge">大一｜2026–2027</span>
+                    <h3 class="honor-title">醫學資訊管理師證照</h3>
+                    <p class="honor-sub">通過醫學資訊管理師考試</p>
                 </article>
             </div>
         </section>
@@ -2243,32 +2173,21 @@
         setTimeout(runTypewriter, 2000);
 
         const funFacts = [
-            '通過醫學資訊管理師證照考試',
             '國中管樂團長笛手 ＆ 樂旗隊指揮',
             '高一至高三皆擔任英文小老師',
-            '喜歡貓與狗，也愛動手做',
             '高一 Bebras Junior 全國 PR 94',
+            '高一台灣仿生設計競賽全國第二名',
+            '高一第 16 屆生活科技學藝競賽精英銅獎',
+            '高二全國自走車競賽全國第二名',
             '高二下自走車課程班排第一',
+            '高二 GoSTEAM 自造之星高中組優勝',
             '高三特殊選才錄取 6 校系',
-            '2024 台灣仿生設計競賽全國第二名',
-            '2024 全國自走車競賽全國第二名',
-            'GoSTEAM 自造之星高中組優勝',
-            '第 16 屆生活科技學藝競賽精英銅獎'
+            '通過醫學資訊管理師證照考試',
+            '喜歡貓與狗，也愛動手做'
         ];
         let factIndex = 0;
         const funFactBox = document.getElementById('funFactBox');
         const avatarEgg = document.getElementById('avatarEasterEgg');
-
-        const vibeTitles = [
-            '長笛指揮 × 程式碼玩家',
-            '醫資管理師 × 創客少女',
-            '自走車調參師 × 貓狗派',
-            '高一到高三英文小老師',
-            '物聯網拼裝達人 × 樂譜解碼員'
-        ];
-        let vibeIndex = 0;
-        const vibeRollBtn = document.getElementById('vibeRollBtn');
-        const vibeTitleText = document.getElementById('vibeTitleText');
 
         function spawnConfetti(x, y) {
             const isDark = document.body.classList.contains('dark-theme');
@@ -2319,16 +2238,6 @@
 
         bindInteractiveClickAndKey(funFactBox, nextFunFact);
         bindInteractiveClickAndKey(avatarEgg, triggerAvatarConfetti);
-
-        vibeRollBtn?.addEventListener('click', (e) => {
-            vibeIndex = (vibeIndex + 1) % vibeTitles.length;
-            if (vibeTitleText) {
-                vibeTitleText.textContent = vibeTitles[vibeIndex];
-            }
-            if (e.clientX && e.clientY) {
-                spawnConfetti(e.clientX, e.clientY);
-            }
-        });
 
         const domainBtns = document.querySelectorAll('[data-skill-domain]');
         const skillPills = document.querySelectorAll('.skill-pill');
