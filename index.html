@@ -12,75 +12,67 @@
         rel="stylesheet" />
     <style>
         :root {
-            /* 淺色馬卡龍模式：馬卡龍藍粉為主色 */
             --bg-base: #f6f9ff;
-            --surface: rgba(255, 255, 255, 0.07);
-            --surface-strong: rgba(255, 255, 255, 0.05);
+            --surface: rgba(255, 255, 255, 0.14);
+            --surface-strong: rgba(255, 255, 255, 0.24);
             --ink-main: #23263d;
-            --ink-sub: #585e7c;
-            --ink-muted: #959bb8;
+            --ink-sub: #4f5675;
+            --ink-muted: #868dad;
 
             --blue: #5c98f2;
             --blue-dark: #437dd6;
-            --blue-soft: rgba(186, 216, 255, 0.06);
+            --blue-soft: rgba(186, 216, 255, 0.14);
 
             --pink: #f49bc0;
             --pink-dark: #d976a1;
-            --pink-soft: rgba(255, 206, 228, 0.06);
-
-            --accent-sub: #6fa6f7;
-            --accent-sub-soft: #eef5ff;
+            --pink-soft: rgba(255, 206, 228, 0.14);
 
             --main-grad: linear-gradient(135deg, var(--blue), var(--pink));
             --main-grad-h: linear-gradient(90deg, var(--blue), var(--pink));
 
-            --border: rgba(92, 152, 242, 0.2);
-            --border-strong: rgba(235, 122, 169, 0.36);
-            --shadow-sm: 0 8px 26px rgba(92, 152, 242, 0.08);
-            --shadow-lg: 0 20px 46px rgba(235, 122, 169, 0.16);
+            --border: rgba(92, 152, 242, 0.24);
+            --border-strong: rgba(235, 122, 169, 0.42);
+            --shadow-sm: 0 8px 26px rgba(92, 152, 242, 0.09);
+            --shadow-lg: 0 20px 46px rgba(235, 122, 169, 0.18);
             --radius-xl: 25px;
 
             --bg-layers:
-                radial-gradient(circle at 12% 14%, rgba(168, 208, 255, 0.55) 0%, transparent 38%),
-                radial-gradient(circle at 88% 16%, rgba(255, 212, 231, 0.48) 0%, transparent 40%),
-                radial-gradient(circle at 72% 84%, rgba(176, 215, 255, 0.48) 0%, transparent 42%),
-                radial-gradient(rgba(120, 155, 215, 0.17) 1px, transparent 1px),
+                radial-gradient(circle at 12% 14%, rgba(168, 208, 255, 0.6) 0%, transparent 38%),
+                radial-gradient(circle at 88% 16%, rgba(255, 212, 231, 0.54) 0%, transparent 40%),
+                radial-gradient(circle at 72% 84%, rgba(176, 215, 255, 0.52) 0%, transparent 42%),
+                radial-gradient(rgba(120, 155, 215, 0.2) 1px, transparent 1px),
                 linear-gradient(155deg, #f5f9ff 0%, #f9fbff 52%, #fff8fb 100%);
         }
 
-        /* 深色馬卡龍模式：馬卡龍藍紫為主色 */
         body.dark-theme {
             --bg-base: #0b1020;
-            --surface: rgba(18, 22, 44, 0.10);
-            --surface-strong: rgba(28, 34, 66, 0.06);
+            --surface: rgba(18, 22, 44, 0.24);
+            --surface-strong: rgba(28, 34, 66, 0.34);
             --ink-main: #f6f5ff;
             --ink-sub: #c6c9e8;
-            --ink-muted: #8288b2;
+            --ink-muted: #8c92bc;
 
             --blue: #8cb8ff;
             --blue-dark: #6b9ce8;
-            --blue-soft: rgba(140, 184, 255, 0.03);
+            --blue-soft: rgba(140, 184, 255, 0.1);
 
             --purple: #c2a8ff;
             --purple-dark: #a587f0;
-            --purple-soft: rgba(194, 168, 255, 0.03);
-
-            --accent-sub: #f49ec4;
-            --accent-sub-soft: rgba(244, 158, 196, 0.14);
+            --purple-soft: rgba(194, 168, 255, 0.1);
 
             --main-grad: linear-gradient(135deg, var(--blue), var(--purple));
             --main-grad-h: linear-gradient(90deg, var(--blue), var(--purple));
 
-            --border: rgba(140, 184, 255, 0.2);
-            --border-strong: rgba(194, 168, 255, 0.38);
-            --shadow-sm: 0 10px 28px rgba(0, 0, 0, 0.36);
-            --shadow-lg: 0 24px 52px rgba(0, 0, 0, 0.54);
+            --border: rgba(140, 184, 255, 0.24);
+            --border-strong: rgba(194, 168, 255, 0.44);
+            --shadow-sm: 0 10px 28px rgba(0, 0, 0, 0.38);
+            --shadow-lg: 0 24px 52px rgba(0, 0, 0, 0.56);
 
             --bg-layers:
-                radial-gradient(circle at 15% 15%, rgba(92, 138, 242, 0.26) 0%, transparent 42%),
-                radial-gradient(circle at 86% 20%, rgba(162, 112, 245, 0.22) 0%, transparent 44%),
-                radial-gradient(circle at 65% 85%, rgba(110, 175, 255, 0.16) 0%, transparent 45%),
-                radial-gradient(rgba(165, 190, 255, 0.11) 1px, transparent 1px),
+                radial-gradient(circle at 15% 15%, rgba(92, 138, 242, 0.28) 0%, transparent 42%),
+                radial-gradient(circle at 86% 20%, rgba(162, 112, 245, 0.24) 0%, transparent 44%),
+                radial-gradient(circle at 65% 85%, rgba(110, 175, 255, 0.18) 0%, transparent 45%),
+                radial-gradient(rgba(165, 190, 255, 0.13) 1px, transparent 1px),
                 linear-gradient(160deg, #0b1020 0%, #12182d 52%, #171429 100%);
         }
 
@@ -112,7 +104,6 @@
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        /* 背景輕柔浮動裝飾 */
         .bg-decor-layer {
             position: fixed;
             inset: 0;
@@ -123,7 +114,7 @@
 
         .decor-item {
             position: absolute;
-            opacity: 0.26;
+            opacity: 0.38;
             will-change: transform;
             animation: floatSlow 10s ease-in-out infinite;
         }
@@ -137,7 +128,7 @@
         }
 
         body.dark-theme .decor-item {
-            opacity: 0.2;
+            opacity: 0.32;
         }
 
         @keyframes floatSlow {
@@ -177,7 +168,7 @@
         }
 
         body:not(.dark-theme) .decor-feather-light {
-            filter: hue-rotate(-6deg) saturate(0.85);
+            filter: hue-rotate(-6deg) saturate(0.92);
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -190,7 +181,6 @@
             }
         }
 
-        /* 頂部閱讀進度條 */
         .scroll-progress {
             position: fixed;
             top: 0;
@@ -202,7 +192,6 @@
             transition: width 0.1s ease-out;
         }
 
-        /* 固定懸浮膠囊導覽列 */
         header.navbar {
             position: fixed;
             top: 14px;
@@ -216,9 +205,9 @@
         }
 
         .nav-pill {
-            background: var(--surface);
-            backdrop-filter: blur(1.5px);
-            -webkit-backdrop-filter: blur(1.5px);
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             border: 1px solid var(--border);
             box-shadow: var(--shadow-sm);
             border-radius: 999px;
@@ -227,6 +216,10 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
+        }
+
+        body.dark-theme .nav-pill {
+            background: rgba(18, 22, 44, 0.78);
         }
 
         .brand {
@@ -313,7 +306,6 @@
             color: var(--purple);
         }
 
-        /* 主容器 */
         .container {
             position: relative;
             z-index: 1;
@@ -368,12 +360,11 @@
             margin-top: 4px;
         }
 
-        /* 卡片基底 */
         .glass-card {
             position: relative;
             background: var(--surface);
-            backdrop-filter: blur(1px);
-            -webkit-backdrop-filter: blur(1px);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
             border: 1px solid var(--border);
             border-radius: var(--radius-xl);
             box-shadow: var(--shadow-sm);
@@ -387,7 +378,6 @@
             border-color: var(--border-strong);
         }
 
-        /* 1. 個人資訊區塊（Bento 雙欄設計） */
         .hero-bento {
             display: grid;
             grid-template-columns: minmax(0, 1.44fr) minmax(0, 1.02fr);
@@ -527,7 +517,7 @@
         .hero-bio {
             color: var(--ink-sub);
             font-size: 0.95rem;
-            line-height: 1.82;
+            line-height: 1.85;
             margin-bottom: 20px;
         }
 
@@ -560,7 +550,6 @@
             color: var(--purple);
         }
 
-        /* 聯絡資訊區塊 */
         .contact-panel {
             display: flex;
             flex-wrap: wrap;
@@ -574,7 +563,7 @@
             min-width: 0;
             padding: 12px 16px;
             border-radius: 16px;
-            background: linear-gradient(135deg, rgba(220, 236, 255, 0.06), rgba(255, 220, 236, 0.05));
+            background: linear-gradient(135deg, rgba(220, 236, 255, 0.14), rgba(255, 220, 236, 0.12));
             border: 1px solid rgba(154, 178, 255, 0.45);
             box-shadow: 0 6px 18px rgba(110, 130, 190, 0.12);
         }
@@ -641,7 +630,7 @@
         }
 
         body.dark-theme .contact-mail-box {
-            background: linear-gradient(135deg, rgba(96, 138, 255, 0.03), rgba(168, 124, 255, 0.03));
+            background: linear-gradient(135deg, rgba(96, 138, 255, 0.08), rgba(168, 124, 255, 0.08));
             border: 1px solid rgba(154, 178, 255, 0.34);
             box-shadow: 0 6px 18px rgba(8, 12, 28, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
@@ -676,9 +665,8 @@
             border-color: rgba(196, 180, 255, 0.7);
         }
 
-        /* 右側個人識別卡 */
         .hero-side {
-            padding: 20px 20px;
+            padding: 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -697,7 +685,7 @@
         }
 
         .avatar-frame {
-            width: min(286px, 100%);
+            width: min(270px, 100%);
             aspect-ratio: 1 / 1;
             height: auto;
             border-radius: 36px;
@@ -744,7 +732,7 @@
             gap: 10px;
             padding: 6px 14px;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.14);
             border: 1px solid rgba(145, 168, 255, 0.3);
             box-shadow: 0 6px 18px rgba(126, 149, 235, 0.12);
         }
@@ -772,11 +760,6 @@
             background: #e1eeff;
         }
 
-        .pet-badge--dog svg {
-            width: 24px;
-            height: 24px;
-        }
-
         .pet-charm-text {
             font-size: 0.9rem;
             font-weight: 700;
@@ -786,7 +769,7 @@
         }
 
         body.dark-theme .pet-charm-strip {
-            background: linear-gradient(135deg, rgba(35, 42, 74, 0.08), rgba(48, 39, 78, 0.08));
+            background: linear-gradient(135deg, rgba(35, 42, 74, 0.25), rgba(48, 39, 78, 0.25));
             border: 1px solid rgba(154, 178, 255, 0.35);
             box-shadow: 0 8px 22px rgba(10, 14, 32, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
@@ -808,11 +791,11 @@
 
         .fun-fact-box {
             width: 100%;
-            background: linear-gradient(135deg, rgba(210, 228, 255, 0.05), rgba(255, 214, 233, 0.05));
+            background: linear-gradient(135deg, rgba(210, 228, 255, 0.14), rgba(255, 214, 233, 0.14));
             border: 1px dashed var(--pink);
             border-radius: 15px;
-            padding: 9px 12px;
-            font-size: 0.8rem;
+            padding: 10px 14px;
+            font-size: 0.84rem;
             line-height: 1.5;
             color: var(--ink-main);
             font-weight: 700;
@@ -821,7 +804,7 @@
         }
 
         body.dark-theme .fun-fact-box {
-            background: linear-gradient(135deg, rgba(140, 184, 255, 0.06), rgba(194, 168, 255, 0.06));
+            background: linear-gradient(135deg, rgba(140, 184, 255, 0.12), rgba(194, 168, 255, 0.12));
             border: 1px dashed var(--purple);
         }
 
@@ -829,6 +812,29 @@
         .fun-fact-box:focus-visible {
             transform: scale(1.02);
             outline: none;
+        }
+
+        .vibe-pill-btn {
+            width: 100%;
+            border: 1px solid var(--border-strong);
+            background: var(--surface-strong);
+            color: var(--ink-main);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 8px 12px;
+            border-radius: 13px;
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .vibe-pill-btn:hover {
+            transform: translateY(-1px);
+            background: var(--pink-soft);
+        }
+
+        body.dark-theme .vibe-pill-btn:hover {
+            background: var(--purple-soft);
         }
 
         .mini-stats {
@@ -866,7 +872,6 @@
             margin-top: 2px;
         }
 
-        /* 共用篩選膠囊列 */
         .filter-bar {
             display: flex;
             flex-wrap: wrap;
@@ -899,7 +904,6 @@
             color: #111324;
         }
 
-        /* 2. 技能展示區 */
         .skills-wrap {
             padding: 30px;
         }
@@ -961,7 +965,6 @@
             color: var(--purple);
         }
 
-        /* 3. 學習與經歷時間軸 */
         .timeline-list {
             position: relative;
             display: flex;
@@ -1088,7 +1091,7 @@
         .timeline-body {
             color: var(--ink-sub);
             font-size: 0.93rem;
-            line-height: 1.8;
+            line-height: 1.82;
         }
 
         .timeline-tags {
@@ -1108,7 +1111,6 @@
             border: 1px solid var(--border);
         }
 
-        /* 4. 專案作品集卡片 */
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -1230,7 +1232,6 @@
             color: var(--purple);
         }
 
-        /* 5. 榮譽獎項與專業證照牆 */
         .honors-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -1283,7 +1284,6 @@
             color: var(--ink-sub);
         }
 
-        /* 點擊頭像馬卡龍粒子 */
         .confetti-piece {
             position: fixed;
             width: 8px;
@@ -1306,7 +1306,6 @@
             }
         }
 
-        /* 捲動淡入效果 */
         .reveal {
             opacity: 0;
             transform: translateY(16px);
@@ -1318,7 +1317,6 @@
             transform: translateY(0);
         }
 
-        /* 頁尾 */
         footer {
             position: relative;
             z-index: 1;
@@ -1347,14 +1345,12 @@
             line-height: 1.65;
         }
 
-        /* 平板／窄螢幕響應式 */
         @media (max-width: 860px) {
             .hero-bento {
                 grid-template-columns: 1fr;
             }
         }
 
-        /* 手機版響應式（寬度 <= 640px） */
         @media (max-width: 640px) {
             header.navbar {
                 top: 10px;
@@ -1433,15 +1429,15 @@
     <div class="bg-decor-layer" aria-hidden="true">
         <svg class="decor-item decor-feather-light decor-item--drift"
             style="top: 8%; left: 2.2%; width: 78px; animation-delay: 0s;" viewBox="0 0 84 84" fill="none">
-            <path d="M62 16C42 18 25 32 18 56C32 53 50 38 62 16Z" fill="#fbc7de" fill-opacity="0.68" stroke="#e586b1"
-                stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M62 16C42 18 25 32 18 56C32 53 50 38 62 16Z" fill="#fbc7de" fill-opacity="0.72" stroke="#e586b1"
+                stroke-width="1.6" stroke-linejoin="round" />
             <path d="M58 22C45 29 34 40 26 52" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"
                 opacity="0.85" />
             <path d="M14 64C31 48 47 32 61 17" stroke="#dc77a4" stroke-width="1.5" stroke-linecap="round" />
             <path d="M27 50L22 47M36 41L31 38M45 32L40 29" stroke="#e586b1" stroke-width="1.2" stroke-linecap="round" />
         </svg>
 
-        <svg class="decor-item" style="top: 19%; left: 6.5%; width: 46px; animation-delay: 1.4s;" viewBox="0 0 64 64"
+        <svg class="decor-item" style="top: 19%; left: 6.5%; width: 48px; animation-delay: 1.4s;" viewBox="0 0 64 64"
             fill="none">
             <path
                 d="M32 31C24.5 31 19 35.5 19 41.5C19 46.8 23.5 50.5 28.5 49.3C30.8 48.8 33.2 48.8 35.5 49.3C40.5 50.5 45 46.8 45 41.5C45 35.5 39.5 31 32 31Z"
@@ -1456,107 +1452,107 @@
                 stroke-width="1.6" />
         </svg>
 
-        <svg class="decor-item decor-item--twinkle" style="top: 27%; left: 2.5%; width: 28px; animation-delay: 0.7s;"
+        <svg class="decor-item decor-item--twinkle" style="top: 27%; left: 2.5%; width: 30px; animation-delay: 0.7s;"
             viewBox="0 0 32 32" fill="none">
             <path d="M16 3L18.8 13.2L29 16L18.8 18.8L16 29L13.2 18.8L3 16L13.2 13.2L16 3Z" fill="#f49bc0"
-                fill-opacity="0.8" />
+                fill-opacity="0.85" />
         </svg>
 
-        <svg class="decor-item decor-item--twinkle" style="top: 9%; right: 3.2%; width: 74px; animation-delay: 1.2s;"
+        <svg class="decor-item decor-item--twinkle" style="top: 9%; right: 3.2%; width: 76px; animation-delay: 1.2s;"
             viewBox="0 0 80 80" fill="none">
-            <path d="M14 58C24 44 40 36 58 34" stroke="#6ca2f2" stroke-width="1.4" stroke-dasharray="3 3"
+            <path d="M14 58C24 44 40 36 58 34" stroke="#6ca2f2" stroke-width="1.5" stroke-dasharray="3 3"
                 stroke-linecap="round" />
-            <path d="M34 48V24L56 20V44" stroke="#5c98f2" stroke-width="1.8" stroke-linecap="round"
+            <path d="M34 48V24L56 20V44" stroke="#5c98f2" stroke-width="1.9" stroke-linecap="round"
                 stroke-linejoin="round" />
             <path d="M34 30L56 26" stroke="#e586b1" stroke-width="2.2" stroke-linecap="round" />
             <circle cx="29.5" cy="48.5" r="4.5" fill="#fbc7de" stroke="#e586b1" stroke-width="1.6" />
             <circle cx="51.5" cy="44.5" r="4.5" fill="#b6d4ff" stroke="#5c98f2" stroke-width="1.6" />
         </svg>
 
-        <svg class="decor-item decor-item--twinkle" style="top: 21%; right: 7.5%; width: 32px; animation-delay: 2.1s;"
+        <svg class="decor-item decor-item--twinkle" style="top: 21%; right: 7.5%; width: 34px; animation-delay: 2.1s;"
             viewBox="0 0 32 32" fill="none">
             <path d="M16 3L18.8 13.2L29 16L18.8 18.8L16 29L13.2 18.8L3 16L13.2 13.2L16 3Z" fill="#9bc3ff"
-                fill-opacity="0.78" />
+                fill-opacity="0.85" />
         </svg>
 
         <svg class="decor-item decor-feather-light decor-item--drift"
-            style="top: 29%; right: 2.5%; width: 58px; animation-delay: 3.2s;" viewBox="0 0 72 72" fill="none">
-            <path d="M52 16C35 18 22 29 17 47C28 45 41 34 52 16Z" fill="#c7deff" fill-opacity="0.65" stroke="#6ca2f2"
-                stroke-width="1.5" stroke-linejoin="round" />
+            style="top: 29%; right: 2.5%; width: 60px; animation-delay: 3.2s;" viewBox="0 0 72 72" fill="none">
+            <path d="M52 16C35 18 22 29 17 47C28 45 41 34 52 16Z" fill="#c7deff" fill-opacity="0.7" stroke="#6ca2f2"
+                stroke-width="1.6" stroke-linejoin="round" />
             <path d="M13 54C26 41 39 28 51 17" stroke="#5c98f2" stroke-width="1.5" stroke-linecap="round" />
         </svg>
 
-        <svg class="decor-item decor-item--drift" style="top: 41%; left: 2.2%; width: 76px; animation-delay: 2.6s;"
+        <svg class="decor-item decor-item--drift" style="top: 41%; left: 2.2%; width: 78px; animation-delay: 2.6s;"
             viewBox="0 0 80 80" fill="none">
             <path
                 d="M18 30L15 16L27 23C30 22 33 21.5 36 21.5C39 21.5 42 22 45 23L57 16L54 30C57.5 33.5 59 38 59 43C59 52 50 57 36 57C22 57 13 52 13 43C13 38 14.5 33.5 18 30Z"
-                fill="#ffe5f0" fill-opacity="0.74" stroke="#e586b1" stroke-width="1.6" stroke-linejoin="round" />
-            <circle cx="56" cy="58" r="7.5" fill="#c7deff" fill-opacity="0.78" stroke="#5c98f2" stroke-width="1.5" />
+                fill="#ffe5f0" fill-opacity="0.78" stroke="#e586b1" stroke-width="1.7" stroke-linejoin="round" />
+            <circle cx="56" cy="58" r="7.5" fill="#c7deff" fill-opacity="0.82" stroke="#5c98f2" stroke-width="1.6" />
             <path d="M50.5 55.5C54 58 58.5 57.5 62.5 55M52 63.5C56 61.5 60 62 63 63.5" stroke="#5c98f2"
-                stroke-width="1.2" stroke-linecap="round" />
+                stroke-width="1.3" stroke-linecap="round" />
         </svg>
 
-        <svg class="decor-item decor-item--twinkle" style="top: 56%; left: 5.2%; width: 52px; animation-delay: 1.5s;"
+        <svg class="decor-item decor-item--twinkle" style="top: 56%; left: 5.2%; width: 54px; animation-delay: 1.5s;"
             viewBox="0 0 64 64" fill="none">
-            <circle cx="32" cy="32" r="14" fill="#fbc7de" fill-opacity="0.55" stroke="#e586b1" stroke-width="1.5" />
-            <path d="M20 26C27 32 37 31 44 26M22 39C29 35 35 35 42 39M32 18V46" stroke="#dc77a4" stroke-width="1.3"
+            <circle cx="32" cy="32" r="14" fill="#fbc7de" fill-opacity="0.62" stroke="#e586b1" stroke-width="1.6" />
+            <path d="M20 26C27 32 37 31 44 26M22 39C29 35 35 35 42 39M32 18V46" stroke="#dc77a4" stroke-width="1.4"
                 stroke-linecap="round" />
         </svg>
 
-        <svg class="decor-item decor-item--twinkle" style="top: 66%; left: 2.2%; width: 26px; animation-delay: 2.9s;"
+        <svg class="decor-item decor-item--twinkle" style="top: 66%; left: 2.2%; width: 28px; animation-delay: 2.9s;"
             viewBox="0 0 32 32" fill="none">
             <path d="M16 4L18.2 13.8L28 16L18.2 18.2L16 28L13.8 18.2L4 16L13.8 13.8L16 4Z" fill="#9bc3ff"
-                fill-opacity="0.75" />
+                fill-opacity="0.82" />
         </svg>
 
-        <svg class="decor-item decor-item--twinkle" style="top: 45%; right: 2.4%; width: 76px; animation-delay: 1.9s;"
+        <svg class="decor-item decor-item--twinkle" style="top: 45%; right: 2.4%; width: 78px; animation-delay: 1.9s;"
             viewBox="0 0 78 78" fill="none">
-            <path d="M16 32L27 21L40 23L55 17L59 29L46 37L29 37Z" stroke="#e586b1" stroke-width="1.4"
-                stroke-linejoin="round" opacity="0.85" />
-            <circle cx="16" cy="32" r="2.4" fill="#e586b1" />
-            <circle cx="27" cy="21" r="2.4" fill="#e586b1" />
-            <circle cx="40" cy="23" r="2.4" fill="#e586b1" />
-            <circle cx="55" cy="17" r="2.8" fill="#6ca2f2" />
-            <circle cx="59" cy="29" r="2.3" fill="#e586b1" />
-            <circle cx="46" cy="37" r="2.3" fill="#e586b1" />
-            <circle cx="29" cy="37" r="2.3" fill="#e586b1" />
-            <circle cx="32" cy="57" r="4.2" stroke="#6ca2f2" stroke-width="1.75" />
+            <path d="M16 32L27 21L40 23L55 17L59 29L46 37L29 37Z" stroke="#e586b1" stroke-width="1.5"
+                stroke-linejoin="round" opacity="0.9" />
+            <circle cx="16" cy="32" r="2.5" fill="#e586b1" />
+            <circle cx="27" cy="21" r="2.5" fill="#e586b1" />
+            <circle cx="40" cy="23" r="2.5" fill="#e586b1" />
+            <circle cx="55" cy="17" r="2.9" fill="#6ca2f2" />
+            <circle cx="59" cy="29" r="2.4" fill="#e586b1" />
+            <circle cx="46" cy="37" r="2.4" fill="#e586b1" />
+            <circle cx="29" cy="37" r="2.4" fill="#e586b1" />
+            <circle cx="32" cy="57" r="4.2" stroke="#6ca2f2" stroke-width="1.8" />
             <path d="M36.2 57C36.2 50 43 48.5 44.6 53.2C45.8 56.8 42 60.4 44.8 62.8C46.5 64.2 48.6 63.2 49.4 61.4"
-                stroke="#6ca2f2" stroke-width="1.75" stroke-linecap="round" />
+                stroke="#6ca2f2" stroke-width="1.8" stroke-linecap="round" />
         </svg>
 
-        <svg class="decor-item" style="top: 62%; right: 6.2%; width: 48px; animation-delay: 0.9s;" viewBox="0 0 64 64"
+        <svg class="decor-item" style="top: 62%; right: 6.2%; width: 50px; animation-delay: 0.9s;" viewBox="0 0 64 64"
             fill="none">
             <path
                 d="M32 31C24.5 31 19 35.5 19 41.5C19 46.8 23.5 50.5 28.5 49.3C30.8 48.8 33.2 48.8 35.5 49.3C40.5 50.5 45 46.8 45 41.5C45 35.5 39.5 31 32 31Z"
-                fill="#fbc7de" stroke="#e586b1" stroke-width="1.7" />
+                fill="#fbc7de" stroke="#e586b1" stroke-width="1.8" />
             <ellipse cx="17.5" cy="25" rx="5" ry="6.5" transform="rotate(-18 17.5 25)" fill="#fbc7de" stroke="#e586b1"
-                stroke-width="1.5" />
+                stroke-width="1.6" />
             <ellipse cx="27" cy="18.5" rx="5" ry="6.5" transform="rotate(-6 27 18.5)" fill="#fbc7de" stroke="#e586b1"
-                stroke-width="1.5" />
+                stroke-width="1.6" />
             <ellipse cx="37" cy="18.5" rx="5" ry="6.5" transform="rotate(6 37 18.5)" fill="#fbc7de" stroke="#e586b1"
-                stroke-width="1.5" />
+                stroke-width="1.6" />
             <ellipse cx="46.5" cy="25" rx="5" ry="6.5" transform="rotate(18 46.5 25)" fill="#fbc7de" stroke="#e586b1"
-                stroke-width="1.5" />
+                stroke-width="1.6" />
         </svg>
 
-        <svg class="decor-item decor-feather-light" style="bottom: 14%; left: 2.5%; width: 74px; animation-delay: 3.4s;"
+        <svg class="decor-item decor-feather-light" style="bottom: 14%; left: 2.5%; width: 76px; animation-delay: 3.4s;"
             viewBox="0 0 78 78" fill="none">
-            <path d="M56 16C39 18 25 30 19 49C31 47 45 35 56 16Z" fill="#fbc7de" fill-opacity="0.64" stroke="#e586b1"
-                stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M56 16C39 18 25 30 19 49C31 47 45 35 56 16Z" fill="#fbc7de" fill-opacity="0.7" stroke="#e586b1"
+                stroke-width="1.6" stroke-linejoin="round" />
             <path d="M15 56C29 42 42 29 55 17" stroke="#dc77a4" stroke-width="1.5" stroke-linecap="round" />
             <path d="M44 58C42 55 46 52 49 54L57 48C56 45 60 42 62 45C64 48 61 51 58 50L50 56C51 59 47 61 44 58Z"
-                fill="#c7deff" fill-opacity="0.75" stroke="#5c98f2" stroke-width="1.45" stroke-linejoin="round" />
+                fill="#c7deff" fill-opacity="0.78" stroke="#5c98f2" stroke-width="1.5" stroke-linejoin="round" />
         </svg>
 
-        <svg class="decor-item decor-item--twinkle" style="bottom: 6%; left: 8.2%; width: 42px; animation-delay: 1.7s;"
+        <svg class="decor-item decor-item--twinkle" style="bottom: 6%; left: 8.2%; width: 44px; animation-delay: 1.7s;"
             viewBox="0 0 64 64" fill="none">
-            <path d="M24 22V44M40 18V40M24 26L40 22" stroke="#5c98f2" stroke-width="2" stroke-linecap="round" />
-            <circle cx="19.5" cy="44.5" r="5" fill="#b6d4ff" stroke="#5c98f2" stroke-width="1.6" />
-            <circle cx="35.5" cy="40.5" r="5" fill="#fbc7de" stroke="#e586b1" stroke-width="1.6" />
+            <path d="M24 22V44M40 18V40M24 26L40 22" stroke="#5c98f2" stroke-width="2.1" stroke-linecap="round" />
+            <circle cx="19.5" cy="44.5" r="5" fill="#b6d4ff" stroke="#5c98f2" stroke-width="1.7" />
+            <circle cx="35.5" cy="40.5" r="5" fill="#fbc7de" stroke="#e586b1" stroke-width="1.7" />
         </svg>
 
-        <svg class="decor-item" style="bottom: 9%; right: 3.2%; width: 66px; animation-delay: 2.2s;" viewBox="0 0 64 64"
+        <svg class="decor-item" style="bottom: 9%; right: 3.2%; width: 68px; animation-delay: 2.2s;" viewBox="0 0 64 64"
             fill="none">
             <path
                 d="M32 31C24.5 31 19 35.5 19 41.5C19 46.8 23.5 50.5 28.5 49.3C30.8 48.8 33.2 48.8 35.5 49.3C40.5 50.5 45 46.8 45 41.5C45 35.5 39.5 31 32 31Z"
@@ -1572,9 +1568,9 @@
         </svg>
 
         <svg class="decor-item decor-item--twinkle"
-            style="bottom: 22%; right: 2.8%; width: 30px; animation-delay: 0.4s;" viewBox="0 0 32 32" fill="none">
+            style="bottom: 22%; right: 2.8%; width: 32px; animation-delay: 0.4s;" viewBox="0 0 32 32" fill="none">
             <path d="M16 3L18.8 13.2L29 16L18.8 18.8L16 29L13.2 18.8L3 16L13.2 13.2L16 3Z" fill="#f49bc0"
-                fill-opacity="0.78" />
+                fill-opacity="0.85" />
         </svg>
     </div>
 
@@ -1602,7 +1598,6 @@
     </header>
 
     <main class="container">
-        <!-- 1. 個人資訊區塊 -->
         <section id="profile" style="margin-top: 0;">
             <div class="hero-bento">
                 <div class="glass-card hero-main">
@@ -1634,7 +1629,7 @@
                     <div>
                         <div class="status-pill">
                             <span class="status-dot"></span>
-                            <span>輔仁大學 醫學資訊與創新應用學士學位學程｜大一學生</span>
+                            <span>輔仁大學 醫學資訊與創新應用學士學位學程｜大一</span>
                         </div>
                         <h1 class="hero-name">劉羽軒</h1>
                         <div class="typewriter-row" aria-live="polite">
@@ -1642,21 +1637,14 @@
                             <span class="cursor-blink" aria-hidden="true"></span>
                         </div>
                         <p class="hero-bio">
-                            從小對寫程式與動手做很有興趣，早期做過輸送帶與扭蛋機。<br />
-                            國中在管樂團吹長笛、擔任隊長兼樂旗隊指揮，<br />
-                            曾獲全國行進管樂特優。<br />
-                            高中就讀萬芳數位學習實驗班，參與積木社、機器人研究社，<br />
-                            也投入 AI 醫療營隊、生活科技、仿生設計、自走車競賽，<br />
-                            以及高二小論文與捷運盃，累積不少實作與比賽經驗。<br />
-                            高三透過特殊選才錄取六個校系，<br />
-                            目前在輔仁大一修習 Java 與醫學資訊相關課程，<br />
-                            並通過醫學資訊管理師證照考試，持續學習程式開發與醫療應用的結合。
+                            從小喜歡動手做與寫程式，曾手作輸送帶與扭蛋機；國中在管樂團吹長笛、擔任隊長兼樂旗隊指揮，獲全國行進管樂特優。高中就讀萬芳數位學習實驗班，參與積木社、機器人研究社、AI
+                            醫療營隊與多項競賽，高一至高三皆擔任英文小老師，並於高三特殊選才錄取六個校系。現於輔仁大一修習 Java 與醫學資訊課程，並通過醫學資訊管理師證照考試。
                         </p>
                         <div class="identity-chips">
                             <span class="id-chip">醫學資訊管理師證照</span>
                             <span class="id-chip pink-or-purple">萬芳高中數位學習實驗班</span>
                             <span class="id-chip">ESP32 物聯網 ＆ 機器人</span>
-                            <span class="id-chip pink-or-purple">Java ＆ 網頁版本控制</span>
+                            <span class="id-chip pink-or-purple">高一–高三英文小老師</span>
                             <span class="id-chip">管樂團長笛 ＆ 樂旗指揮</span>
                         </div>
                     </div>
@@ -1720,8 +1708,12 @@
 
                     <div class="fun-fact-box" id="funFactBox" role="button" tabindex="0" aria-live="polite"
                         aria-label="切換下一則個人亮點" title="點擊切換下一則">
-                        通過醫學資訊管理師證照考試<br />結合程式開發與醫療應用<br />(點我換一句)
+                        通過醫學資訊管理師證照考試<br />(點我換一句)
                     </div>
+
+                    <button type="button" class="vibe-pill-btn" id="vibeRollBtn">
+                        抽今日創客稱號：<span id="vibeTitleText">長笛指揮 × 程式碼玩家</span>
+                    </button>
 
                     <div class="mini-stats">
                         <div class="stat-box">
@@ -1745,12 +1737,11 @@
             </div>
         </section>
 
-        <!-- 2. 技能展示區 -->
         <section id="skills" class="reveal">
             <div class="section-header">
                 <span class="section-kicker">Capabilities</span>
                 <h2 class="section-title">技能展示</h2>
-                <p class="section-sub">可依類別篩選查看，<br />涵蓋程式開發、硬體實作、團隊帶領與專題研究。</p>
+                <p class="section-sub">可依領域高亮篩選，涵蓋程式開發、硬體實作與團隊研究。</p>
             </div>
 
             <div class="filter-bar" role="group" aria-label="技能領域高亮">
@@ -1783,12 +1774,11 @@
             </div>
         </section>
 
-        <!-- 3. 學習與經歷時間軸 -->
         <section id="timeline" class="reveal">
             <div class="section-header">
                 <span class="section-kicker">Journey</span>
                 <h2 class="section-title">學習與經歷時間軸</h2>
-                <p class="section-sub">整理從國中、萬芳高中數位學習實驗班<br />到目前大一階段的學習與經歷。</p>
+                <p class="section-sub">從國中、萬芳高中數位學習實驗班到輔仁大一的學習軌跡。</p>
             </div>
 
             <div class="filter-bar" role="group" aria-label="求學階段篩選">
@@ -1804,13 +1794,9 @@
                         <span class="timeline-stage">國中與國前時期</span>
                         <span class="timeline-year">109 – 110 學年度</span>
                     </div>
-                    <h3 class="timeline-title">管樂團（長笛）隊長兼樂旗隊指揮<br />＆ 早期創客程式啟蒙</h3>
+                    <h3 class="timeline-title">管樂團（長笛）隊長兼樂旗隊指揮 ＆ 創客啟蒙</h3>
                     <p class="timeline-body">
-                        國中全程參與管樂團吹奏長笛，<br />
-                        擔任管樂團隊長兼樂旗隊指揮，<br />
-                        獲臺北市東區優等第 1 名及全國學生音樂比賽行進管樂國中團體組「特優」；<br />
-                        國前參加 Python 核心能力－MTA 國際認證營（檢定 97 分），<br />
-                        並動手製作輸送帶與扭蛋機。
+                        擔任管樂團隊長笛手、隊長兼樂旗隊指揮，獲全國學生音樂比賽行進管樂國中團體組「特優」；國前取得 Python MTA 認證（97 分），並手作輸送帶與扭蛋機。
                     </p>
                     <div class="timeline-tags">
                         <span class="t-tag">全國行進管樂特優</span>
@@ -1824,19 +1810,16 @@
                         <span class="timeline-stage">高一時期｜萬芳高中數位學習實驗班</span>
                         <span class="timeline-year">2023 – 2024</span>
                     </div>
-                    <h3 class="timeline-title">積木社幹部、生活科技、仿生設計競賽<br />＆ Bebras PR 94</h3>
+                    <h3 class="timeline-title">積木社幹部、仿生設計、生活科技 ＆ Bebras PR 94</h3>
                     <p class="timeline-body">
-                        擔任積木社活動股長（高一上）、場務股長（高一下）及英文小老師；<br />
-                        獲 2024 台灣仿生設計競賽高中職組全國第二名、<br />
-                        第 16 屆生活科技學藝競賽高中職組佳作／精英銅獎、<br />
-                        Bebras 國際運算思維挑戰賽 Junior 組全國 PR 94，<br />
-                        高一程式設計與資訊科技成績班上前五。
+                        擔任積木社活動股長、場務股長與高一英文小老師；獲 2024 台灣仿生設計競賽全國第二名、第 16 屆生活科技學藝競賽佳作／精英銅獎及 Bebras Junior 全國 PR
+                        94，程式與資科成績班上前五。
                     </p>
                     <div class="timeline-tags">
+                        <span class="t-tag">高一英文小老師</span>
                         <span class="t-tag">仿生設計全國第二</span>
                         <span class="t-tag">生活科技精英銅獎</span>
                         <span class="t-tag">Bebras PR 94</span>
-                        <span class="t-tag">程式／資科班上前五</span>
                     </div>
                 </article>
 
@@ -1845,41 +1828,32 @@
                         <span class="timeline-stage">高二時期｜萬芳高中數位學習實驗班</span>
                         <span class="timeline-year">2024 – 2025</span>
                     </div>
-                    <h3 class="timeline-title">機器人研究社、全國自走車競賽、GoSTEAM 優勝<br />＆ 小論文／捷運盃</h3>
+                    <h3 class="timeline-title">機器人研究社、全國自走車競賽、GoSTEAM 優勝 ＆ 小論文</h3>
                     <p class="timeline-body">
-                        投入機器人研究社與自走車實作，<br />
-                        獲 2024 青年程式設計競賽－全國自走車競賽高中職開放車型組全國第二名、<br />
-                        GoSTEAM 自造之星競賽高中組優勝、<br />
-                        臺北市 STEAM 跨域競賽高中組－智慧滾珠類參與；<br />
-                        並參與中學生網站第 1140315 梯次小論文寫作比賽（優等）<br />
-                        及第十二屆捷運盃高中校際小論文暨專題發表會海報組，<br />
-                        擔任班級圖書股長與英文小老師，<br />
-                        高二下自走車課程班排第一。
+                        獲 2024 全國自走車競賽高中職開放車型組第二名與 GoSTEAM
+                        自造之星高中組優勝；完成高二小論文（優等）與第十二屆捷運盃海報發表，擔任圖書股長與高二英文小老師，高二下自走車課程班排第一。
                     </p>
                     <div class="timeline-tags">
+                        <span class="t-tag">高二英文小老師</span>
                         <span class="t-tag">全國自走車第二名</span>
                         <span class="t-tag">GoSTEAM 優勝</span>
-                        <span class="t-tag">高二小論文優等 ＆ 捷運盃</span>
-                        <span class="t-tag">自走車課程班排第一</span>
+                        <span class="t-tag">小論文優等 ＆ 捷運盃</span>
                     </div>
                 </article>
 
                 <article class="glass-card timeline-card reveal" data-stage="senior">
                     <div class="timeline-top">
-                        <span class="timeline-stage">高二至高三時期｜營隊與自主學習</span>
+                        <span class="timeline-stage">高二至高三｜營隊與自主學習</span>
                         <span class="timeline-year">2024 – 2025</span>
                     </div>
-                    <h3 class="timeline-title">AI 醫療實作營、APCS 精修營隊<br />＆ 智慧醫療分流自主學習</h3>
+                    <h3 class="timeline-title">AI 醫療實作營、APCS 精修營隊 ＆ 智慧醫療分流</h3>
                     <p class="timeline-body">
-                        參與 AI4kids 2025 暑假 AI 醫療專題實作營與黑客松，<br />
-                        完成「可攜式 X 光機 + AI 肺塌陷判讀系統」；<br />
-                        完成「CASe407 智慧醫療分流系統」自主學習，<br />
-                        並參與 2025 APCSS × APCS Guide Camp 與 APCS 程式精修班＋實作班。
+                        參與 AI4kids AI 醫療專題實作營完成「可攜式 X 光機 + AI 肺塌陷判讀系統」，並進行「CASe407 智慧醫療分流系統」自主學習與 APCS 精修／實作營訓練。
                     </p>
                     <div class="timeline-tags">
                         <span class="t-tag">AI 肺塌陷判讀系統</span>
                         <span class="t-tag">CASe407 醫療分流</span>
-                        <span class="t-tag">APCS 精修與實作營</span>
+                        <span class="t-tag">APCS 精修與實作</span>
                     </div>
                 </article>
 
@@ -1888,20 +1862,13 @@
                         <span class="timeline-stage">高三時期｜特殊選才</span>
                         <span class="timeline-year">2025</span>
                     </div>
-                    <h3 class="timeline-title">特殊選才錄取六間校系</h3>
+                    <h3 class="timeline-title">高三英文小老師 ＆ 特殊選才錄取六間校系</h3>
                     <p class="timeline-body">
-                        高三參與特殊選才，錄取六間校系：<br />
-                        台中教育大學資訊工程學系、長庚大學資訊管理學系、<br />
-                        高雄醫學大學醫務管理暨醫療資訊學系、中山醫學大學醫學資訊學系、<br />
-                        世新大學資訊管理學系人工智慧暨科技傳播組、<br />
-                        輔仁大學醫學資訊與創新應用學士學位學程（資安外加）。
+                        高三擔任英文小老師，並透過特殊選才錄取中教大資工、長庚資管、高醫醫管暨醫資、中山醫醫資、世新資管人工智慧暨科技傳播組，以及輔仁大學醫學資訊與創新應用學士學位學程（資安外加）。
                     </p>
                     <div class="timeline-tags">
-                        <span class="t-tag">中教大資工</span>
-                        <span class="t-tag">長庚資管</span>
-                        <span class="t-tag">高醫醫管暨醫資</span>
-                        <span class="t-tag">中山醫醫資</span>
-                        <span class="t-tag">世新資管 AI 組</span>
+                        <span class="t-tag">高三英文小老師</span>
+                        <span class="t-tag">六校系錄取</span>
                         <span class="t-tag">輔仁醫資（資安外加）</span>
                     </div>
                 </article>
@@ -1911,29 +1878,24 @@
                         <span class="timeline-stage">大一時期｜輔仁大學</span>
                         <span class="timeline-year">2026.09 – 至今</span>
                     </div>
-                    <h3 class="timeline-title">醫學資訊與創新應用學士學位學程<br />大一學生</h3>
+                    <h3 class="timeline-title">醫學資訊與創新應用學士學位學程</h3>
                     <p class="timeline-body">
-                        修習 Java 程式設計、計算機概論、人工智慧概論、<br />
-                        醫學資訊概論與醫療標準及術語等課程，<br />
-                        通過醫學資訊管理師證照考試，<br />
-                        並建立個人履歷網站、運用 Git / GitHub 實作分支、PR 與部署流程。
+                        修習 Java 程式設計、計算機概論、人工智慧概論與醫學資訊等課程，通過醫學資訊管理師證照考試，並以 Git / GitHub 實作版本控制與網頁部署。
                     </p>
                     <div class="timeline-tags">
                         <span class="t-tag">醫學資訊管理師證照</span>
                         <span class="t-tag">Java 程式設計</span>
-                        <span class="t-tag">醫學資訊 ＆ 醫療標準</span>
                         <span class="t-tag">Git / GitHub 工作流</span>
                     </div>
                 </article>
             </div>
         </section>
 
-        <!-- 4. 專案作品集展示 -->
         <section id="projects" class="reveal">
             <div class="section-header">
                 <span class="section-kicker">Selected Works</span>
                 <h2 class="section-title">專案作品集</h2>
-                <p class="section-sub">精選從早期機構手作到高中競賽<br />與 AI 醫療專題的實作紀錄。</p>
+                <p class="section-sub">精選從早期手作到競賽與 AI 醫療專題的代表作品。</p>
             </div>
 
             <div class="filter-bar" role="group" aria-label="作品分類篩選">
@@ -1953,15 +1915,11 @@
                         </div>
                         <h3 class="project-title">可攜式 X 光機 + AI 肺塌陷判讀系統</h3>
                         <p class="project-desc">
-                            考量偏鄉醫療資源與醫師人力有限，<br />
-                            嘗試將可攜式 X 光機構想結合 AI 肺塌陷判讀。<br />
-                            使用 400 張 X 光影像訓練模型，<br />
-                            透過資料增強與參數調整，AUC 約達 0.83。
+                            針對偏鄉醫療資源限制發想，以 400 張 X 光影像訓練模型並透過資料增強與參數調整，模型 AUC 約達 0.83。
                         </p>
                     </div>
                     <div class="project-role">
-                        <strong>負責內容：</strong>協助整合專題方向與時程規劃，<br />
-                        並參與模型參數調整、系統架構與簡報發表。
+                        <strong>負責內容：</strong>協助專題方向與時程規劃，參與模型調參、系統架構與簡報發表。
                     </div>
                 </article>
 
@@ -1974,15 +1932,11 @@
                         </div>
                         <h3 class="project-title">Neko 的智能管家</h3>
                         <p class="project-desc">
-                            整合 ESP32-CAM 影像監控、RFID RC522 卡片感應、<br />
-                            HX711 重量感測與伺服馬達於 ESP32 PLUS 開發版，<br />
-                            實現定量投餵、分貓供食避免誤食處方飼料，<br />
-                            並搭配可跨裝置操作的互動網頁介面。
+                            整合 ESP32-CAM、RFID RC522、HX711 重量感測與伺服馬達，實現分貓供食與定量投餵，並支援網頁操作介面。
                         </p>
                     </div>
                     <div class="project-role">
-                        <strong>負責內容：</strong>完成機構組裝、電路接線與控制程式，<br />
-                        並實作互動網頁操作介面。
+                        <strong>負責內容：</strong>負責機構組裝、電路接線、控制程式撰寫與互動網頁介面實作。
                     </div>
                 </article>
 
@@ -1995,14 +1949,11 @@
                         </div>
                         <h3 class="project-title">自主循跡與避障自走車</h3>
                         <p class="project-desc">
-                            針對賽道彎道與障礙物設計循跡與避障邏輯，<br />
-                            以四路紅外線辨識路線、超音波偵測前方障礙，<br />
-                            並依現場光線、地面材質與距離調整車速與轉向。
+                            結合四路紅外線與超音波感測，依賽道彎道、光線與地面材質調整車速與轉向，完成循跡與避障任務。
                         </p>
                     </div>
                     <div class="project-role">
-                        <strong>負責內容：</strong>撰寫 mBot2 循跡與避障程式，<br />
-                        並反覆測試與校正紅外線感測器參數。
+                        <strong>負責內容：</strong>撰寫 mBot2 控制程式，並反覆測試與校正紅外線感測參數。
                     </div>
                 </article>
 
@@ -2015,14 +1966,11 @@
                         </div>
                         <h3 class="project-title">仿生水土石流攔截裝置</h3>
                         <p class="project-desc">
-                            借鏡海狸水壩蓄流、熱帶樹木螺旋抗衝擊與紅樹林根莖穩固結構，<br />
-                            以榫卯方式製作土石流攔截模型，<br />
-                            兼顧減緩水流衝擊與保留水生生物通道。
+                            參考海狸水壩、熱帶樹木螺旋抗衝擊與紅樹林根莖結構，以榫卯製作模型，兼顧減緩水流與保留生物通道。
                         </p>
                     </div>
                     <div class="project-role">
-                        <strong>負責內容：</strong>參與資料蒐集與結構設計，<br />
-                        負責球體與螺旋木棒元件製作及模型測試。
+                        <strong>負責內容：</strong>參與資料蒐集與結構設計，製作球體與螺旋木棒元件並測試模型。
                     </div>
                 </article>
 
@@ -2038,14 +1986,11 @@
                         </div>
                         <h3 class="project-title">生活科技機構設計與限時任務實作裝置</h3>
                         <p class="project-desc">
-                            獲高中職組「佳作」與「精英銅獎」。<br />
-                            在限時內依題目設計機構、加工材料、組裝並測試，<br />
-                            完成度與現場應變都很有收穫。
+                            獲高中職組「佳作」與「精英銅獎」，在限時內完成機構規劃、材料加工、組裝與現場測試。
                         </p>
                     </div>
                     <div class="project-role">
-                        <strong>負責內容：</strong>負責機構設計、實作組裝與現場試跑調整，<br />
-                        確保裝置穩定完成任務。
+                        <strong>負責內容：</strong>負責機構設計、實作組裝與現場試跑調整，確保任務穩定完成。
                     </div>
                 </article>
 
@@ -2058,73 +2003,88 @@
                         </div>
                         <h3 class="project-title">手工輸送帶與扭蛋機機構製作</h3>
                         <p class="project-desc">
-                            在接觸機器人與 3D 列印前，<br />
-                            自己規劃並製作輸送帶與扭蛋機，<br />
-                            包含投幣口與內部滑道設計，培養動手實作習慣。
+                            早期自行規劃並製作輸送帶與扭蛋機，包含投幣口與內部滑道結構，奠定動手實作與除錯習慣。
                         </p>
                     </div>
                     <div class="project-role">
-                        <strong>負責內容：</strong>獨立完成設計、裁切組裝與測試，<br />
-                        遇到卡關便拆解調整並重新測試。
+                        <strong>負責內容：</strong>獨立完成設計、裁切組裝與測試，遇到卡關時拆解調整並重測。
                     </div>
                 </article>
             </div>
         </section>
 
-        <!-- 5. 榮譽獎項與專業證照牆 -->
         <section id="honors" class="reveal">
             <div class="section-header">
                 <span class="section-kicker">Honors &amp; Credentials</span>
                 <h2 class="section-title">競賽獎項、專業證照與升學紀錄</h2>
-                <p class="section-sub">彙整專業證照、競賽名次、高二小論文與捷運盃、特殊選才錄取，<br />以及運算思維與音樂比賽紀錄。</p>
+                <p class="section-sub">每張卡片獨立呈現單一項目。</p>
             </div>
 
             <div class="honors-grid">
                 <article class="glass-card honor-card reveal">
                     <span class="honor-badge">專業證照｜已通過</span>
                     <h3 class="honor-title">醫學資訊管理師證照</h3>
-                    <p class="honor-sub">通過醫學資訊管理師考試<br />結合醫學資訊與醫療應用專業</p>
+                    <p class="honor-sub">通過醫學資訊管理師考試</p>
                 </article>
 
                 <article class="glass-card honor-card reveal">
                     <span class="honor-badge">高一全國競賽｜第二名</span>
-                    <h3 class="honor-title">2024 台灣仿生設計競賽<br />高中職組</h3>
-                    <p class="honor-sub">全國第二名<br />仿生水土石流攔截裝置</p>
+                    <h3 class="honor-title">2024 台灣仿生設計競賽 高中職組</h3>
+                    <p class="honor-sub">全國第二名</p>
                 </article>
 
                 <article class="glass-card honor-card reveal">
                     <span class="honor-badge pink-or-purple">高二全國競賽｜第二名</span>
-                    <h3 class="honor-title">2024 青年程式設計競賽<br />全國自走車競賽</h3>
-                    <p class="honor-sub">高中職開放車型組全國第二名<br />高二下自走車課程班排第一</p>
+                    <h3 class="honor-title">2024 青年程式設計競賽 全國自走車競賽</h3>
+                    <p class="honor-sub">高中職開放車型組全國第二名</p>
+                </article>
+
+                <article class="glass-card honor-card reveal">
+                    <span class="honor-badge pink-or-purple">高二課程成績｜班排第一</span>
+                    <h3 class="honor-title">高二下自走車課程</h3>
+                    <p class="honor-sub">班排第一</p>
                 </article>
 
                 <article class="glass-card honor-card reveal">
                     <span class="honor-badge pink-or-purple">高一生活科技｜精英銅獎</span>
-                    <h3 class="honor-title">第 16 屆生活科技學藝競賽<br />高中職組</h3>
-                    <p class="honor-sub">獲「佳作」與「精英銅獎」<br />印象最深代表作</p>
+                    <h3 class="honor-title">第 16 屆生活科技學藝競賽 高中職組</h3>
+                    <p class="honor-sub">獲「佳作」與「精英銅獎」</p>
                 </article>
 
                 <article class="glass-card honor-card reveal">
-                    <span class="honor-badge pink-or-purple">高二競賽與小論文</span>
-                    <h3 class="honor-title">GoSTEAM 優勝、高二小論文優等<br />＆ 捷運盃</h3>
-                    <p class="honor-sub">GoSTEAM 自造之星高中組優勝（高二）<br />高二小論文優等 ＆ 第十二屆捷運盃海報組</p>
+                    <span class="honor-badge pink-or-purple">高二競賽｜優勝</span>
+                    <h3 class="honor-title">GoSTEAM 自造之星競賽 高中組</h3>
+                    <p class="honor-sub">高中組優勝</p>
                 </article>
 
                 <article class="glass-card honor-card reveal">
-                    <span class="honor-badge">高三特殊選才 ＆ 高一競賽</span>
-                    <h3 class="honor-title">特殊選才錄取 6 校系<br />＆ Bebras PR 94</h3>
-                    <p class="honor-sub">
-                        中教大資工、長庚資管<br />
-                        高醫醫管暨醫資、中山醫醫資<br />
-                        世新資管智慧媒體組、輔大醫資<br />
-                        Bebras Junior 全國 PR 94（高一）
-                    </p>
+                    <span class="honor-badge pink-or-purple">高二小論文｜優等</span>
+                    <h3 class="honor-title">中學生網站小論文寫作比賽</h3>
+                    <p class="honor-sub">第 1140315 梯次優等</p>
+                </article>
+
+                <article class="glass-card honor-card reveal">
+                    <span class="honor-badge pink-or-purple">高二專題發表｜海報組</span>
+                    <h3 class="honor-title">第十二屆捷運盃高中校際小論文暨專題發表會</h3>
+                    <p class="honor-sub">海報組參與發表</p>
+                </article>
+
+                <article class="glass-card honor-card reveal">
+                    <span class="honor-badge">高三升學｜特殊選才</span>
+                    <h3 class="honor-title">特殊選才錄取 6 校系</h3>
+                    <p class="honor-sub">中教大資工、長庚資管、高醫醫管暨醫資、中山醫醫資、世新資管 AI 組、輔仁醫資</p>
+                </article>
+
+                <article class="glass-card honor-card reveal">
+                    <span class="honor-badge">高一競賽｜PR 94</span>
+                    <h3 class="honor-title">Bebras 國際運算思維挑戰賽 Junior 組</h3>
+                    <p class="honor-sub">全國 PR 94</p>
                 </article>
 
                 <article class="glass-card honor-card reveal">
                     <span class="honor-badge">全國音樂賽｜特優</span>
                     <h3 class="honor-title">110 學年度全國學生音樂比賽</h3>
-                    <p class="honor-sub">行進管樂國中團體組 71 人以上「特優」<br />管樂團長笛手 ＆ 樂旗隊指揮</p>
+                    <p class="honor-sub">行進管樂國中團體組 71 人以上「特優」</p>
                 </article>
             </div>
         </section>
@@ -2164,7 +2124,6 @@
         const scrollProgress = document.getElementById('scrollProgress');
         const themeToggle = document.getElementById('themeToggle');
 
-        // 0. 載入儲存的主題設定
         function applyTheme(isDark) {
             document.body.classList.toggle('dark-theme', isDark);
             if (themeToggle) {
@@ -2191,7 +2150,6 @@
             }
         });
 
-        // 1. 錨點平滑捲動
         navLinks.forEach((link) => {
             link.addEventListener('click', (e) => {
                 const targetId = link.getAttribute('href');
@@ -2205,7 +2163,6 @@
             });
         });
 
-        // 2. 閱讀進度條與導覽列高亮（Scroll Spy）
         function updateScrollState() {
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
             const scrolled = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
@@ -2235,7 +2192,6 @@
         window.addEventListener('scroll', updateScrollState, { passive: true });
         updateScrollState();
 
-        // 3. 捲動進場動畫
         const observer = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
@@ -2248,7 +2204,6 @@
         );
         document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-        // 4. 英雄區打字機輪播副標
         const roles = [
             'Medical Informatics · Maker · Developer',
             'Certified Medical Informatics Manager',
@@ -2287,19 +2242,33 @@
         }
         setTimeout(runTypewriter, 2000);
 
-        // 5. 小檔案亮點切換 ＋ 點擊頭像馬卡龍粒子驚喜
         const funFacts = [
-            '通過醫學資訊管理師證照考試<br />結合程式開發與醫療應用',
-            '國中管樂團長笛手 ＆ 樂旗隊指揮<br />全國賽特優',
-            '喜歡貓與狗，<br />遇到有興趣的題目會想動手試試看',
-            '高一 Bebras Junior 全國 PR 94<br />高二下自走車課程班排第一',
-            '高三特殊選才錄取 6 間校系<br />（含輔仁醫資資安外加）',
-            '高一仿生設計 ＆ 高二自走車<br />雙料全國第二',
-            '高二 GoSTEAM 自造之星高中組優勝<br />高一第 16 屆生活科技精英銅獎'
+            '通過醫學資訊管理師證照考試',
+            '國中管樂團長笛手 ＆ 樂旗隊指揮',
+            '高一至高三皆擔任英文小老師',
+            '喜歡貓與狗，也愛動手做',
+            '高一 Bebras Junior 全國 PR 94',
+            '高二下自走車課程班排第一',
+            '高三特殊選才錄取 6 校系',
+            '2024 台灣仿生設計競賽全國第二名',
+            '2024 全國自走車競賽全國第二名',
+            'GoSTEAM 自造之星高中組優勝',
+            '第 16 屆生活科技學藝競賽精英銅獎'
         ];
         let factIndex = 0;
         const funFactBox = document.getElementById('funFactBox');
         const avatarEgg = document.getElementById('avatarEasterEgg');
+
+        const vibeTitles = [
+            '長笛指揮 × 程式碼玩家',
+            '醫資管理師 × 創客少女',
+            '自走車調參師 × 貓狗派',
+            '高一到高三英文小老師',
+            '物聯網拼裝達人 × 樂譜解碼員'
+        ];
+        let vibeIndex = 0;
+        const vibeRollBtn = document.getElementById('vibeRollBtn');
+        const vibeTitleText = document.getElementById('vibeTitleText');
 
         function spawnConfetti(x, y) {
             const isDark = document.body.classList.contains('dark-theme');
@@ -2321,16 +2290,10 @@
             }
         }
 
-        function nextFunFact(e) {
+        function nextFunFact() {
             factIndex = (factIndex + 1) % funFacts.length;
             if (funFactBox) {
                 funFactBox.innerHTML = `${funFacts[factIndex]}<br />(點我換一句)`;
-            }
-            if (e && e.clientX && e.clientY) {
-                spawnConfetti(e.clientX, e.clientY);
-            } else if (avatarEgg) {
-                const rect = avatarEgg.getBoundingClientRect();
-                spawnConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
             }
         }
 
@@ -2357,7 +2320,16 @@
         bindInteractiveClickAndKey(funFactBox, nextFunFact);
         bindInteractiveClickAndKey(avatarEgg, triggerAvatarConfetti);
 
-        // 6. 技能領域高亮切換
+        vibeRollBtn?.addEventListener('click', (e) => {
+            vibeIndex = (vibeIndex + 1) % vibeTitles.length;
+            if (vibeTitleText) {
+                vibeTitleText.textContent = vibeTitles[vibeIndex];
+            }
+            if (e.clientX && e.clientY) {
+                spawnConfetti(e.clientX, e.clientY);
+            }
+        });
+
         const domainBtns = document.querySelectorAll('[data-skill-domain]');
         const skillPills = document.querySelectorAll('.skill-pill');
 
@@ -2374,7 +2346,6 @@
             });
         });
 
-        // 7. 時間軸階段篩選
         const stageBtns = document.querySelectorAll('[data-stage-filter]');
         const timelineCards = document.querySelectorAll('.timeline-card');
 
@@ -2395,7 +2366,6 @@
             });
         });
 
-        // 8. 作品集分類篩選
         const projectBtns = document.querySelectorAll('[data-project-filter]');
         const projectCards = document.querySelectorAll('.project-card');
 
@@ -2416,7 +2386,6 @@
             });
         });
 
-        // 9. 一鍵複製信箱
         const copyBtn = document.getElementById('copyEmailBtn');
         copyBtn?.addEventListener('click', async () => {
             const email = copyBtn.dataset.email;
