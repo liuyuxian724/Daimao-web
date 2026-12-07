@@ -552,75 +552,64 @@
 
         .contact-panel {
             display: flex;
-            flex-wrap: wrap;
-            align-items: center;
+            align-items: stretch;
             gap: 10px;
-            max-width: 100%;
+            width: 100%;
         }
 
         .contact-mail-box {
-            flex: 1 1 210px;
+            flex: 1 1 auto;
             min-width: 0;
-            padding: 12px 16px;
+            text-align: left;
+            font-family: inherit;
+            padding: 11px 16px;
             border-radius: 16px;
             background: var(--surface-strong);
             border: 1px solid var(--border);
             box-shadow: 0 6px 18px rgba(110, 130, 190, 0.1);
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .contact-mail-box:hover {
+            transform: translateY(-1px);
+            border-color: var(--blue);
+            box-shadow: 0 8px 20px rgba(92, 152, 242, 0.18);
         }
 
         .contact-mail-label {
             display: block;
-            font-size: 12px;
+            font-size: 11.5px;
             letter-spacing: 0.04em;
             color: var(--ink-muted);
             margin-bottom: 3px;
         }
 
         .contact-mail-value {
-            font-size: 14px;
-            font-weight: 600;
+            display: block;
+            font-size: clamp(12.5px, 1.3vw, 14px);
+            font-weight: 700;
             color: var(--ink-main);
-            word-break: break-all;
+            white-space: nowrap;
         }
 
-        .contact-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .contact-btn {
+        .contact-btn--github {
+            flex: 0 0 auto;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            padding: 11px 16px;
-            border-radius: 14px;
+            padding: 0 18px;
+            border-radius: 16px;
             font-family: inherit;
             font-size: 13.5px;
             font-weight: 700;
             text-decoration: none;
-            cursor: pointer;
-            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .contact-btn--copy {
-            background: var(--surface-strong);
-            color: var(--ink-main);
-            border: 1px solid var(--border);
-            box-shadow: 0 4px 12px rgba(110, 130, 190, 0.1);
-        }
-
-        .contact-btn--copy:hover {
-            transform: translateY(-1px);
-            border-color: var(--blue);
-        }
-
-        .contact-btn--github {
+            white-space: nowrap;
             background: linear-gradient(135deg, #7eb2ff, #f7a8c8);
             color: #ffffff;
             border: none;
             box-shadow: 0 4px 14px rgba(126, 178, 255, 0.32);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         .contact-btn--github:hover {
@@ -632,6 +621,16 @@
             background: linear-gradient(135deg, rgba(118, 152, 255, 0.35), rgba(169, 122, 255, 0.35));
             color: #ffffff;
             border: 1px solid rgba(176, 156, 255, 0.45);
+        }
+
+        @media (max-width: 460px) {
+            .contact-panel {
+                flex-direction: column;
+            }
+
+            .contact-btn--github {
+                padding: 12px 16px;
+            }
         }
 
         .hero-side {
@@ -1355,42 +1354,6 @@
             .section-title {
                 font-size: 1.48rem;
             }
-
-            .contact-panel {
-                display: flex !important;
-                flex-direction: column !important;
-                gap: 10px !important;
-                width: 100% !important;
-            }
-
-            .contact-mail-box {
-                width: 100% !important;
-                max-width: 100% !important;
-                padding: 12px 16px !important;
-                border-radius: 16px;
-                background: var(--surface-strong);
-                border: 1px solid var(--border);
-                box-shadow: 0 6px 18px rgba(110, 130, 190, 0.1);
-            }
-
-            .contact-mail-value {
-                display: block !important;
-                font-size: clamp(11.5px, 1.25vw, 14px) !important;
-                font-weight: 700;
-                color: var(--ink-main);
-                white-space: nowrap !important;
-                word-break: normal !important;
-                overflow-wrap: normal !important;
-                overflow: hidden;
-                text-overflow: ellipsis;
-            }
-
-            .contact-actions {
-                display: grid !important;
-                grid-template-columns: 1fr 1fr !important;
-                gap: 10px !important;
-                width: 100% !important;
-            }
         }
     </style>
 </head>
@@ -1620,17 +1583,14 @@
                     </div>
 
                     <div class="contact-panel">
-                        <div class="contact-mail-box">
-                            <span class="contact-mail-label">聯絡信箱</span>
-                            <span class="contact-mail-value">415570432@cloud.fju.edu.tw</span>
-                        </div>
+                        <button type="button" class="contact-mail-box" id="copyEmailBtn"
+                            data-email="415570432@cloud.fju.edu.tw" title="點擊複製信箱">
+                            <span class="contact-mail-label">聯絡信箱（點擊複製）</span>
+                            <span class="contact-mail-value" id="emailValueText">415570432@cloud.fju.edu.tw</span>
+                        </button>
 
-                        <div class="contact-actions">
-                            <button type="button" class="contact-btn contact-btn--copy" id="copyEmailBtn"
-                                data-email="415570432@cloud.fju.edu.tw">複製信箱</button>
-                            <a href="https://github.com/liuyuxian724" target="_blank" rel="noopener noreferrer"
-                                class="contact-btn contact-btn--github">GitHub 主頁</a>
-                        </div>
+                        <a href="https://github.com/liuyuxian724" target="_blank" rel="noopener noreferrer"
+                            class="contact-btn--github">GitHub 主頁</a>
                     </div>
                 </div>
 
@@ -2332,18 +2292,19 @@
         });
 
         const copyBtn = document.getElementById('copyEmailBtn');
+        const emailValueText = document.getElementById('emailValueText');
         copyBtn?.addEventListener('click', async () => {
             const email = copyBtn.dataset.email;
-            const originalText = copyBtn.textContent;
+            if (!emailValueText) return;
             try {
                 await navigator.clipboard.writeText(email);
-                copyBtn.textContent = '已複製信箱';
+                emailValueText.textContent = '已複製信箱 ✓';
             } catch {
-                copyBtn.textContent = email;
+                emailValueText.textContent = email;
             }
             setTimeout(() => {
-                copyBtn.textContent = originalText;
-            }, 1800);
+                emailValueText.textContent = email;
+            }, 1600);
         });
     </script>
 </body>
