@@ -22,6 +22,7 @@
         }
 
         :root {
+            --sidebar-w: 224px;
             --bg-base: #f6f9ff;
             --bg-photo: url("374443.jpg");
             --bg-tint: linear-gradient(155deg, rgba(245, 249, 255, 0.34) 0%, rgba(255, 248, 251, 0.34) 100%);
@@ -131,7 +132,7 @@
         .brand,
         .sidebar-kicker,
         .sidebar-footer-note,
-        .nav-links a,
+        .nav-links>li>.nav-item-row>a,
         .theme-toggle,
         .contact-btn--github,
         .pet-charm-text,
@@ -156,7 +157,8 @@
         .timeline-title,
         .project-title,
         .honor-title,
-        .section-sub-inline {
+        .section-sub-inline,
+        .sub-nav-link {
             font-family: var(--font-body);
             font-weight: 700;
         }
@@ -390,7 +392,10 @@
 
         .bg-decor-layer {
             position: fixed;
-            inset: 0;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: var(--sidebar-w);
             z-index: 0;
             pointer-events: none;
             overflow: hidden;
@@ -473,8 +478,8 @@
             bottom: 0;
             left: 0;
             z-index: 120;
-            width: 204px;
-            background: rgba(255, 255, 255, 0.56);
+            width: var(--sidebar-w);
+            background: rgba(255, 255, 255, 0.58);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             border-right: 1px solid var(--border);
@@ -482,18 +487,19 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 28px 16px 24px;
+            padding: 24px 14px 20px;
+            overflow-y: auto;
         }
 
         body.dark-theme aside.sidebar-nav {
-            background: rgba(18, 22, 44, 0.62);
+            background: rgba(18, 22, 44, 0.64);
             box-shadow: 4px 0 28px rgba(0, 0, 0, 0.35);
         }
 
         .sidebar-top {
             display: flex;
             flex-direction: column;
-            gap: 22px;
+            gap: 18px;
         }
 
         /* 標準線位置與樣式維持不動 */
@@ -518,8 +524,8 @@
         /* SELINA LIU 單行不換行，移除右邊方點並保持左右平衡 */
         .brand {
             width: 100%;
-            font-size: 1.14rem;
-            letter-spacing: 0.04em;
+            font-size: 1.12rem;
+            letter-spacing: 0.03em;
             line-height: 1.3;
             white-space: nowrap;
             background: var(--main-grad);
@@ -553,53 +559,167 @@
         .nav-links {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 6px;
             list-style: none;
         }
 
-        .nav-links a {
+        .nav-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-item-row {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            border-radius: 14px;
+            transition: background 0.22s ease;
+        }
+
+        .nav-item-row>a {
+            flex: 1;
+            min-width: 0;
             text-decoration: none;
             color: var(--ink-sub);
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             letter-spacing: 0.03em;
-            padding: 10px 12px;
-            border-radius: 14px;
+            padding: 9px 8px 9px 11px;
+            border-radius: 13px;
             transition: all 0.22s ease;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
         }
 
-        .nav-links a::before {
+        .nav-item-row>a::before {
             content: "▸";
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             opacity: 0.55;
             transition: transform 0.2s ease, opacity 0.2s ease;
         }
 
-        .nav-links a:hover,
-        .nav-links a.active {
+        .nav-item-row>a:hover,
+        .nav-item-row>a.active {
             background: var(--main-grad);
             color: #ffffff;
-            transform: translateX(3px);
+            transform: translateX(2px);
         }
 
-        .nav-links a:hover::before,
-        .nav-links a.active::before {
+        .nav-item-row>a:hover::before,
+        .nav-item-row>a.active::before {
             opacity: 1;
             transform: translateX(2px);
         }
 
-        body.dark-theme .nav-links a:hover,
-        body.dark-theme .nav-links a.active {
+        body.dark-theme .nav-item-row>a:hover,
+        body.dark-theme .nav-item-row>a.active {
             color: #111324;
+        }
+
+        .branch-toggle {
+            width: 24px;
+            height: 24px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--ink-muted);
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .branch-toggle:hover {
+            background: var(--surface-strong);
+            border-color: var(--border);
+            color: var(--pink-dark);
+        }
+
+        body.dark-theme .branch-toggle:hover {
+            color: var(--purple);
+        }
+
+        .branch-toggle .chevron {
+            display: inline-block;
+            transition: transform 0.22s ease;
+        }
+
+        .nav-group.is-open .branch-toggle .chevron {
+            transform: rotate(90deg);
+        }
+
+        /* 側欄分支子選單 */
+        .sub-nav-list {
+            display: none;
+            flex-direction: column;
+            gap: 3px;
+            margin: 4px 0 6px 14px;
+            padding-left: 11px;
+            border-left: 1.5px dashed var(--border-strong);
+            list-style: none;
+        }
+
+        .nav-group.is-open .sub-nav-list {
+            display: flex;
+            animation: subFadeIn 0.2s ease;
+        }
+
+        @keyframes subFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-4px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .sub-nav-link {
+            position: relative;
+            text-decoration: none;
+            color: var(--ink-sub);
+            font-size: 0.78rem;
+            line-height: 1.45;
+            padding: 5px 9px;
+            border-radius: 9px;
+            transition: all 0.18s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sub-nav-link::before {
+            content: "";
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--blue);
+            flex-shrink: 0;
+            opacity: 0.75;
+        }
+
+        .sub-nav-link:hover,
+        .sub-nav-link.is-selected {
+            background: var(--surface-strong);
+            color: var(--pink-dark);
+            transform: translateX(2px);
+        }
+
+        body.dark-theme .sub-nav-link:hover,
+        body.dark-theme .sub-nav-link.is-selected {
+            color: var(--purple);
         }
 
         .sidebar-bottom {
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            padding-top: 14px;
+            gap: 10px;
+            padding-top: 12px;
             border-top: 1px dashed var(--border);
         }
 
@@ -633,12 +753,14 @@
             text-align: center;
         }
 
-        /* 主內容區版面與置中比例 */
+        /* 主內容區在側欄右側剩餘空間內置中，不再偏左造成右側空曠 */
         .container {
             position: relative;
             z-index: 1;
-            max-width: 1000px;
-            margin: 0 auto;
+            width: calc(100% - var(--sidebar-w));
+            max-width: 1040px;
+            margin-left: calc(var(--sidebar-w) + max(24px, (100% - var(--sidebar-w) - 1040px) / 2));
+            margin-right: auto;
             padding: 36px 24px 64px;
         }
 
@@ -1721,9 +1843,11 @@
             z-index: 1;
             text-align: center;
             color: var(--ink-sub);
+            width: calc(100% - var(--sidebar-w) - 48px);
+            max-width: 992px;
             margin: 28px auto 0;
+            margin-left: calc(var(--sidebar-w) + max(24px, (100% - var(--sidebar-w) - 992px) / 2));
             padding: 20px 24px 32px;
-            max-width: 1000px;
             background: var(--surface);
             backdrop-filter: blur(7px);
             -webkit-backdrop-filter: blur(7px);
@@ -1749,8 +1873,12 @@
             color: var(--ink-muted);
         }
 
-        /* 較窄視窗（平板／手機）改回上方列 */
-        @media (max-width: 1360px) {
+        /* 較窄視窗（平板／手機）改回上方列，主區塊與頁尾回到全寬置中 */
+        @media (max-width: 1180px) {
+            .bg-decor-layer {
+                left: 0;
+            }
+
             aside.sidebar-nav {
                 top: 12px;
                 bottom: auto;
@@ -1767,6 +1895,7 @@
                 border-radius: 999px;
                 padding: 8px 18px;
                 gap: 12px;
+                overflow-y: visible;
             }
 
             .sidebar-top {
@@ -1785,8 +1914,10 @@
             }
 
             .sidebar-kicker,
-            .sidebar-footer-note {
-                display: none;
+            .sidebar-footer-note,
+            .branch-toggle,
+            .sub-nav-list {
+                display: none !important;
             }
 
             .brand {
@@ -1806,13 +1937,13 @@
                 gap: 4px;
             }
 
-            .nav-links a {
+            .nav-item-row>a {
                 padding: 6px 11px;
                 border-radius: 999px;
                 font-size: 0.82rem;
             }
 
-            .nav-links a::before {
+            .nav-item-row>a::before {
                 display: none;
             }
 
@@ -1830,7 +1961,15 @@
             }
 
             .container {
+                width: 100%;
+                margin-left: 0;
                 padding: 86px 20px 64px;
+            }
+
+            footer {
+                width: calc(100% - 40px);
+                margin-left: auto;
+                margin-right: auto;
             }
         }
 
@@ -1855,11 +1994,15 @@
                 padding: 158px 18px 64px;
             }
 
+            footer {
+                width: calc(100% - 36px);
+            }
+
             .brand {
                 font-size: 1.02rem;
             }
 
-            .nav-links a {
+            .nav-item-row>a {
                 font-size: 0.78rem;
                 padding: 5px 9px;
             }
@@ -1991,7 +2134,7 @@
 
     <div class="bg-decor-layer" aria-hidden="true">
         <svg class="decor-item decor-feather-light decor-item--drift"
-            style="top: 8%; left: 13.5%; width: 78px; animation-delay: 0s;" viewBox="0 0 84 84" fill="none">
+            style="top: 8%; left: 3%; width: 78px; animation-delay: 0s;" viewBox="0 0 84 84" fill="none">
             <path d="M62 16C42 18 25 32 18 56C32 53 50 38 62 16Z" fill="#fbc7de" fill-opacity="0.72" stroke="#e586b1"
                 stroke-width="1.6" stroke-linejoin="round" />
             <path d="M58 22C45 29 34 40 26 52" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"
@@ -2000,7 +2143,7 @@
             <path d="M27 50L22 47M36 41L31 38M45 32L40 29" stroke="#e586b1" stroke-width="1.2" stroke-linecap="round" />
         </svg>
 
-        <svg class="decor-item" style="top: 19%; left: 15.5%; width: 48px; animation-delay: 1.4s;" viewBox="0 0 64 64"
+        <svg class="decor-item" style="top: 19%; left: 5%; width: 48px; animation-delay: 1.4s;" viewBox="0 0 64 64"
             fill="none">
             <path
                 d="M32 31C24.5 31 19 35.5 19 41.5C19 46.8 23.5 50.5 28.5 49.3C30.8 48.8 33.2 48.8 35.5 49.3C40.5 50.5 45 46.8 45 41.5C45 35.5 39.5 31 32 31Z"
@@ -2015,7 +2158,7 @@
                 stroke-width="1.6" />
         </svg>
 
-        <svg class="decor-item decor-item--twinkle" style="top: 27%; left: 13.8%; width: 30px; animation-delay: 0.7s;"
+        <svg class="decor-item decor-item--twinkle" style="top: 27%; left: 3.5%; width: 30px; animation-delay: 0.7s;"
             viewBox="0 0 32 32" fill="none">
             <path d="M16 3L18.8 13.2L29 16L18.8 18.8L16 29L13.2 18.8L3 16L13.2 13.2L16 3Z" fill="#f49bc0"
                 fill-opacity="0.85" />
@@ -2046,7 +2189,7 @@
         </svg>
 
         <!-- 背景左側漂浮虎斑小貓 -->
-        <svg class="decor-item decor-item--drift" style="top: 41%; left: 13.5%; width: 82px; animation-delay: 2.6s;"
+        <svg class="decor-item decor-item--drift" style="top: 41%; left: 3%; width: 82px; animation-delay: 2.6s;"
             viewBox="0 0 84 84" fill="none">
             <path
                 d="M18 31L14 14L27 22.5C30 21.5 33 21 36 21C39 21 42 21.5 45 22.5L58 14L54 31C57.5 34.5 59.5 39 59.5 44C59.5 53.5 50 58.5 36 58.5C22 58.5 12.5 53.5 12.5 44C12.5 39 14.5 34.5 18 31Z"
@@ -2062,14 +2205,14 @@
                 stroke-width="1.3" stroke-linecap="round" />
         </svg>
 
-        <svg class="decor-item decor-item--twinkle" style="top: 56%; left: 15%; width: 54px; animation-delay: 1.5s;"
+        <svg class="decor-item decor-item--twinkle" style="top: 56%; left: 4.5%; width: 54px; animation-delay: 1.5s;"
             viewBox="0 0 64 64" fill="none">
             <circle cx="32" cy="32" r="14" fill="#fbc7de" fill-opacity="0.62" stroke="#e586b1" stroke-width="1.6" />
             <path d="M20 26C27 32 37 31 44 26M22 39C29 35 35 35 42 39M32 18V46" stroke="#dc77a4" stroke-width="1.4"
                 stroke-linecap="round" />
         </svg>
 
-        <svg class="decor-item decor-item--twinkle" style="top: 66%; left: 13.6%; width: 28px; animation-delay: 2.9s;"
+        <svg class="decor-item decor-item--twinkle" style="top: 66%; left: 3.2%; width: 28px; animation-delay: 2.9s;"
             viewBox="0 0 32 32" fill="none">
             <path d="M16 4L18.2 13.8L28 16L18.2 18.2L16 28L13.8 18.2L4 16L13.8 13.8L16 4Z" fill="#9bc3ff"
                 fill-opacity="0.82" />
@@ -2106,8 +2249,8 @@
                 stroke-width="1.6" />
         </svg>
 
-        <svg class="decor-item decor-feather-light"
-            style="bottom: 14%; left: 13.8%; width: 76px; animation-delay: 3.4s;" viewBox="0 0 78 78" fill="none">
+        <svg class="decor-item decor-feather-light" style="bottom: 14%; left: 3.5%; width: 76px; animation-delay: 3.4s;"
+            viewBox="0 0 78 78" fill="none">
             <path d="M56 16C39 18 25 30 19 49C31 47 45 35 56 16Z" fill="#fbc7de" fill-opacity="0.7" stroke="#e586b1"
                 stroke-width="1.6" stroke-linejoin="round" />
             <path d="M15 56C29 42 42 29 55 17" stroke="#dc77a4" stroke-width="1.5" stroke-linecap="round" />
@@ -2115,7 +2258,7 @@
                 fill="#c7deff" fill-opacity="0.78" stroke="#5c98f2" stroke-width="1.5" stroke-linejoin="round" />
         </svg>
 
-        <svg class="decor-item decor-item--twinkle" style="bottom: 6%; left: 16%; width: 44px; animation-delay: 1.7s;"
+        <svg class="decor-item decor-item--twinkle" style="bottom: 6%; left: 5.5%; width: 44px; animation-delay: 1.7s;"
             viewBox="0 0 64 64" fill="none">
             <path d="M24 22V44M40 18V40M24 26L40 22" stroke="#5c98f2" stroke-width="2.1" stroke-linecap="round" />
             <circle cx="19.5" cy="44.5" r="5" fill="#b6d4ff" stroke="#5c98f2" stroke-width="1.7" />
@@ -2158,11 +2301,76 @@
             </div>
             <nav aria-label="主要區塊">
                 <ul class="nav-links">
-                    <li><a href="#profile" class="active">關於我</a></li>
-                    <li><a href="#skills">技能</a></li>
-                    <li><a href="#timeline">經歷</a></li>
-                    <li><a href="#projects">作品集</a></li>
-                    <li><a href="#honors">獎項證照</a></li>
+                    <li class="nav-group is-open">
+                        <div class="nav-item-row">
+                            <a href="#profile" class="active">關於我</a>
+                            <button type="button" class="branch-toggle" aria-expanded="true" aria-label="展開或收合關於我分支">
+                                <span class="chevron">▸</span>
+                            </button>
+                        </div>
+                        <ul class="sub-nav-list">
+                            <li><a href="#profile" class="sub-nav-link" data-sub-target="#profile">基本簡介</a></li>
+                            <li><a href="#profile" class="sub-nav-link" data-sub-target=".hero-side">聯絡與亮點</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-group">
+                        <div class="nav-item-row">
+                            <a href="#skills">技能</a>
+                            <button type="button" class="branch-toggle" aria-expanded="false" aria-label="展開或收合技能分支">
+                                <span class="chevron">▸</span>
+                            </button>
+                        </div>
+                        <ul class="sub-nav-list">
+                            <li><a href="#skills" class="sub-nav-link" data-skill-jump="code">程式與 AI 開發</a></li>
+                            <li><a href="#skills" class="sub-nav-link" data-skill-jump="maker">硬體感測與數位製造</a></li>
+                            <li><a href="#skills" class="sub-nav-link" data-skill-jump="leadership">音樂領導與研究企劃</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-group">
+                        <div class="nav-item-row">
+                            <a href="#timeline">經歷</a>
+                            <button type="button" class="branch-toggle" aria-expanded="false" aria-label="展開或收合經歷分支">
+                                <span class="chevron">▸</span>
+                            </button>
+                        </div>
+                        <ul class="sub-nav-list">
+                            <li><a href="#timeline" class="sub-nav-link" data-stage-jump="junior">國中時期</a></li>
+                            <li><a href="#timeline" class="sub-nav-link" data-stage-jump="senior">高中時期</a></li>
+                            <li><a href="#timeline" class="sub-nav-link" data-stage-jump="college">大學時期</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-group">
+                        <div class="nav-item-row">
+                            <a href="#projects">作品集</a>
+                            <button type="button" class="branch-toggle" aria-expanded="false" aria-label="展開或收合作品集分支">
+                                <span class="chevron">▸</span>
+                            </button>
+                        </div>
+                        <ul class="sub-nav-list">
+                            <li><a href="#projects" class="sub-nav-link" data-project-jump="medical">醫療資訊與 AI 專題</a>
+                            </li>
+                            <li><a href="#projects" class="sub-nav-link" data-project-jump="iot">物聯網整合</a></li>
+                            <li><a href="#projects" class="sub-nav-link" data-project-jump="competition">競賽與創客實作</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-group">
+                        <div class="nav-item-row">
+                            <a href="#honors">獎項證照</a>
+                            <button type="button" class="branch-toggle" aria-expanded="false" aria-label="展開或收合獎項證照分支">
+                                <span class="chevron">▸</span>
+                            </button>
+                        </div>
+                        <ul class="sub-nav-list">
+                            <li><a href="#honors" class="sub-nav-link" data-sub-target="#honors">競賽獎項</a></li>
+                            <li><a href="#honors" class="sub-nav-link" data-sub-target="#honors">專業證照</a></li>
+                            <li><a href="#honors" class="sub-nav-link" data-sub-target="#honors">特殊選才</a></li>
+                        </ul>
+                    </li>
                 </ul>
             </nav>
         </div>
@@ -2793,7 +3001,7 @@
     </footer>
 
     <script>
-        const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+        const navLinks = document.querySelectorAll('.nav-item-row > a[href^="#"]');
         const sections = document.querySelectorAll('main section[id]');
         const scrollProgress = document.getElementById('scrollProgress');
         const themeToggle = document.getElementById('themeToggle');
@@ -2869,15 +3077,38 @@
             }
         });
 
+        function scrollToTarget(selector) {
+            const targetEl = document.querySelector(selector);
+            if (targetEl) {
+                const topPos = targetEl.getBoundingClientRect().top + window.scrollY - 24;
+                window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+            }
+        }
+
         navLinks.forEach((link) => {
             link.addEventListener('click', (e) => {
                 const targetId = link.getAttribute('href');
-                const targetEl = document.querySelector(targetId);
-                if (targetEl) {
-                    e.preventDefault();
-                    const topPos = targetEl.getBoundingClientRect().top + window.scrollY - 24;
-                    window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+                const group = link.closest('.nav-group');
+                if (group) {
+                    group.classList.add('is-open');
+                    const toggleBtn = group.querySelector('.branch-toggle');
+                    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
                 }
+                if (targetId && document.querySelector(targetId)) {
+                    e.preventDefault();
+                    scrollToTarget(targetId);
+                }
+            });
+        });
+
+        document.querySelectorAll('.branch-toggle').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const group = btn.closest('.nav-group');
+                if (!group) return;
+                const willOpen = !group.classList.contains('is-open');
+                group.classList.toggle('is-open', willOpen);
+                btn.setAttribute('aria-expanded', String(willOpen));
             });
         });
 
@@ -3030,56 +3261,75 @@
         const domainBtns = document.querySelectorAll('[data-skill-domain]');
         const skillPills = document.querySelectorAll('.skill-pill');
 
-        domainBtns.forEach((btn) => {
-            btn.addEventListener('click', () => {
-                domainBtns.forEach((b) => b.classList.remove('active'));
-                btn.classList.add('active');
-                const domain = btn.dataset.skillDomain;
-
-                skillPills.forEach((pill) => {
-                    const match = domain === 'all' || pill.dataset.domain === domain;
-                    pill.classList.toggle('dimmed', !match);
-                });
+        function setSkillDomain(domain) {
+            domainBtns.forEach((b) => b.classList.toggle('active', b.dataset.skillDomain === domain));
+            skillPills.forEach((pill) => {
+                const match = domain === 'all' || pill.dataset.domain === domain;
+                pill.classList.toggle('dimmed', !match);
             });
+        }
+
+        domainBtns.forEach((btn) => {
+            btn.addEventListener('click', () => setSkillDomain(btn.dataset.skillDomain));
         });
 
         const stageBtns = document.querySelectorAll('[data-stage-filter]');
         const timelineCards = document.querySelectorAll('.timeline-card');
 
-        stageBtns.forEach((btn) => {
-            btn.addEventListener('click', () => {
-                stageBtns.forEach((b) => b.classList.remove('active'));
-                btn.classList.add('active');
-                const targetStage = btn.dataset.stageFilter;
-
-                timelineCards.forEach((card) => {
-                    const match = targetStage === 'all' || card.dataset.stage === targetStage;
-                    card.classList.toggle('hidden', !match);
-                    if (match) {
-                        card.classList.add('visible');
-                    }
-                });
-                updateScrollState();
+        function setStageFilter(targetStage) {
+            stageBtns.forEach((b) => b.classList.toggle('active', b.dataset.stageFilter === targetStage));
+            timelineCards.forEach((card) => {
+                const match = targetStage === 'all' || card.dataset.stage === targetStage;
+                card.classList.toggle('hidden', !match);
+                if (match) {
+                    card.classList.add('visible');
+                }
             });
+            updateScrollState();
+        }
+
+        stageBtns.forEach((btn) => {
+            btn.addEventListener('click', () => setStageFilter(btn.dataset.stageFilter));
         });
 
         const projectBtns = document.querySelectorAll('[data-project-filter]');
         const projectCards = document.querySelectorAll('.project-card');
 
-        projectBtns.forEach((btn) => {
-            btn.addEventListener('click', () => {
-                projectBtns.forEach((b) => b.classList.remove('active'));
-                btn.classList.add('active');
-                const category = btn.dataset.projectFilter;
+        function setProjectFilter(category) {
+            projectBtns.forEach((b) => b.classList.toggle('active', b.dataset.projectFilter === category));
+            projectCards.forEach((card) => {
+                const match = category === 'all' || card.dataset.category === category;
+                card.classList.toggle('hidden', !match);
+                if (match) {
+                    card.classList.add('visible');
+                }
+            });
+            updateScrollState();
+        }
 
-                projectCards.forEach((card) => {
-                    const match = category === 'all' || card.dataset.category === category;
-                    card.classList.toggle('hidden', !match);
-                    if (match) {
-                        card.classList.add('visible');
-                    }
-                });
-                updateScrollState();
+        projectBtns.forEach((btn) => {
+            btn.addEventListener('click', () => setProjectFilter(btn.dataset.projectFilter));
+        });
+
+        const subNavLinks = document.querySelectorAll('.sub-nav-link');
+        subNavLinks.forEach((link) => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                subNavLinks.forEach((l) => l.classList.remove('is-selected'));
+                link.classList.add('is-selected');
+
+                if (link.dataset.skillJump) {
+                    setSkillDomain(link.dataset.skillJump);
+                    scrollToTarget('#skills');
+                } else if (link.dataset.stageJump) {
+                    setStageFilter(link.dataset.stageJump);
+                    scrollToTarget('#timeline');
+                } else if (link.dataset.projectJump) {
+                    setProjectFilter(link.dataset.projectJump);
+                    scrollToTarget('#projects');
+                } else if (link.dataset.subTarget) {
+                    scrollToTarget(link.dataset.subTarget);
+                }
             });
         });
 
