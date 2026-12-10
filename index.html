@@ -24,9 +24,9 @@
         :root {
             --bg-base: #f6f9ff;
             --bg-photo: url("374443.jpg");
-            --bg-tint: linear-gradient(155deg, rgba(245, 249, 255, 0.56) 0%, rgba(255, 248, 251, 0.56) 100%);
-            --surface: rgba(255, 255, 255, 0.72);
-            --surface-strong: rgba(255, 255, 255, 0.88);
+            --bg-tint: linear-gradient(155deg, rgba(245, 249, 255, 0.34) 0%, rgba(255, 248, 251, 0.34) 100%);
+            --surface: rgba(255, 255, 255, 0.44);
+            --surface-strong: rgba(255, 255, 255, 0.62);
             --ink-main: #23263d;
             --ink-sub: #4f5675;
             --ink-muted: #7c84a6;
@@ -60,9 +60,9 @@
 
         body.dark-theme {
             --bg-base: #0b1020;
-            --bg-tint: linear-gradient(160deg, rgba(11, 16, 32, 0.64) 0%, rgba(23, 20, 41, 0.68) 100%);
-            --surface: rgba(18, 22, 44, 0.68);
-            --surface-strong: rgba(28, 34, 66, 0.84);
+            --bg-tint: linear-gradient(160deg, rgba(11, 16, 32, 0.42) 0%, rgba(23, 20, 41, 0.46) 100%);
+            --surface: rgba(18, 22, 44, 0.44);
+            --surface-strong: rgba(28, 34, 66, 0.62);
             --ink-main: #f6f5ff;
             --ink-sub: #c6c9e8;
             --ink-muted: #8c92bc;
@@ -141,6 +141,7 @@
         .hero-name,
         .typewriter-row,
         .stat-num,
+        .timeline-year,
         .project-index,
         .footer-friends {
             font-family: var(--font-pixel);
@@ -188,13 +189,17 @@
             width: min(430px, 92vw);
             padding: 34px 28px;
             border-radius: 26px;
-            background: var(--surface-strong);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             border: 2px solid var(--border-strong);
             box-shadow: var(--shadow-lg);
             text-align: center;
             animation: introCardPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        body.dark-theme .intro-card {
+            background: rgba(24, 29, 56, 0.78);
         }
 
         @keyframes introCardPop {
@@ -471,9 +476,9 @@
         }
 
         .nav-pill {
-            background: rgba(255, 255, 255, 0.86);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.58);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             border: 1px solid var(--border);
             box-shadow: var(--shadow-sm);
             border-radius: 999px;
@@ -485,10 +490,9 @@
         }
 
         body.dark-theme .nav-pill {
-            background: rgba(18, 22, 44, 0.86);
+            background: rgba(18, 22, 44, 0.58);
         }
 
-        /* 放大 SELINA LIU 品牌字樣 */
         .brand {
             font-size: 1.25rem;
             letter-spacing: 0.05em;
@@ -634,8 +638,8 @@
             line-height: 1.75;
             margin-top: 8px;
             background: var(--surface);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             display: inline-block;
             padding: 4px 12px;
             border-radius: 10px;
@@ -645,8 +649,8 @@
         .glass-card {
             position: relative;
             background: var(--surface);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(7px);
+            -webkit-backdrop-filter: blur(7px);
             border: 1px solid var(--border);
             border-radius: var(--radius-xl);
             box-shadow: var(--shadow-sm);
@@ -715,7 +719,7 @@
         }
 
         body.dark-theme .status-pill {
-            background: rgba(35, 42, 74, 0.88);
+            background: rgba(35, 42, 74, 0.68);
             color: var(--purple);
         }
 
@@ -1323,8 +1327,8 @@
         }
 
         .timeline-year {
-            font-size: 0.84rem;
-            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 0.04em;
             color: var(--ink-muted);
         }
 
@@ -1633,8 +1637,8 @@
             padding: 20px 24px 32px;
             max-width: 1000px;
             background: var(--surface);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(7px);
+            -webkit-backdrop-filter: blur(7px);
             border: 1px solid var(--border);
             border-radius: var(--radius-xl);
         }
