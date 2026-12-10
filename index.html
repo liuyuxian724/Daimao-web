@@ -1254,6 +1254,27 @@
             color: var(--purple);
         }
 
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 12px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            text-decoration: none;
+            color: var(--blue-dark);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        body.dark-theme .project-link {
+            color: var(--blue);
+        }
+
+        .project-link:hover {
+            transform: translateX(3px);
+            opacity: 0.85;
+        }
+
         /* ========== 4. 獎項證照配色 ========== */
         .honors-grid {
             display: grid;
@@ -1733,7 +1754,7 @@
 
                     <div class="mini-stats">
                         <div class="stat-box">
-                            <div class="stat-num">6 件</div>
+                            <div class="stat-num">7 件</div>
                             <div class="stat-label">代表專題與實作</div>
                         </div>
                         <div class="stat-box">
@@ -1915,10 +1936,10 @@
             </div>
 
             <div class="filter-bar" role="group" aria-label="作品分類篩選">
-                <button type="button" class="filter-btn active" data-project-filter="all">全部作品 (6)</button>
-                <button type="button" class="filter-btn" data-project-filter="medical">AI 醫療專題</button>
-                <button type="button" class="filter-btn" data-project-filter="iot">物聯網整合</button>
-                <button type="button" class="filter-btn" data-project-filter="competition">競賽與創客實作</button>
+                <button type="button" class="filter-btn active" data-project-filter="all">全部作品 (7)</button>
+                <button type="button" class="filter-btn" data-project-filter="medical">醫療資訊與 AI 專題 (2)</button>
+                <button type="button" class="filter-btn" data-project-filter="iot">物聯網整合 (1)</button>
+                <button type="button" class="filter-btn" data-project-filter="competition">競賽與創客實作 (4)</button>
             </div>
 
             <div class="projects-grid">
@@ -2019,11 +2040,33 @@
                         </div>
                         <h3 class="project-title">可攜式 X 光機 + AI 肺塌陷判讀系統</h3>
                         <p class="project-desc">
-                            針對偏鄉醫療資源限制發想，以 400 張 X 光影像訓練模型並透過資料增強與參數調整，模型 AUC 約達 0.83。
+                            針對偏鄉醫療資源限制發想，以 400 張 X 光影像訓練模型並透過資料增強與參數調整，模型 AUC 約達 0.83[cite: 7]。
                         </p>
                     </div>
                     <div class="project-role">
-                        <strong>負責內容：</strong>協助專題方向與時程規劃，參與模型調參、系統架構與簡報發表。
+                        <strong>負責內容：</strong>協助專題方向與時程規劃，參與模型調參、系統架構與簡報發表[cite: 7]。
+                    </div>
+                </article>
+
+                <article class="glass-card project-card reveal" data-category="medical">
+                    <div class="project-top-bar"></div>
+                    <div>
+                        <div class="project-meta">
+                            <span class="project-category">大一專題｜醫療資安與危機管理</span>
+                            <span class="project-index">07</span>
+                        </div>
+                        <h3 class="project-title">醫療資安與危機管理戰情模擬器</h3>
+                        <p class="project-desc">
+                            以單頁式戰情室介面呈現 20 題醫療資安情境（隨機抽 5 題、60 秒限時決策），結合五大指標、預算與人力限制、五科室狀態、攻擊擴散路徑、Canvas 動態波形與 Web Audio
+                            音效合成，並依 NIST SP 800-61 輸出 S/A/B/C 評級與檢討報告[cite: 7]。
+                        </p>
+                    </div>
+                    <div>
+                        <div class="project-role">
+                            <strong>負責內容：</strong>自主規劃系統架構與醫療資安情境，協作完成隨機抽題、連鎖效應與評分公式調校、防呆互動與實測檢討[cite: 7]。
+                        </div>
+                        <a href="https://liuyuxian724.github.io/Medical-Cyber-Crisis-Simulator/" target="_blank"
+                            rel="noopener noreferrer" class="project-link">開啟戰情模擬器 →</a>
                     </div>
                 </article>
             </div>
