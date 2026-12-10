@@ -130,6 +130,7 @@
         /* ================= 像素風指定區塊 ================= */
         .brand,
         .sidebar-kicker,
+        .sidebar-footer-note,
         .nav-links a,
         .theme-toggle,
         .contact-btn--github,
@@ -464,43 +465,47 @@
             transition: width 0.1s ease-out;
         }
 
-        /* ================= 左側固定側標導覽 (Sidebar Tag) ================= */
+        /* ================= 左側滿版側標欄 (Full-height Left Sidebar) ================= */
         aside.sidebar-nav {
             position: fixed;
-            top: 28px;
-            left: 20px;
+            top: 0;
+            bottom: 0;
+            left: 0;
             z-index: 120;
-            width: 196px;
-        }
-
-        .sidebar-card {
+            width: 204px;
             background: rgba(255, 255, 255, 0.56);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow-sm);
-            border-radius: 22px;
-            padding: 18px 14px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-right: 1px solid var(--border);
+            box-shadow: 4px 0 24px rgba(92, 152, 242, 0.08);
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            justify-content: space-between;
+            padding: 28px 16px 24px;
         }
 
-        body.dark-theme .sidebar-card {
-            background: rgba(18, 22, 44, 0.58);
+        body.dark-theme aside.sidebar-nav {
+            background: rgba(18, 22, 44, 0.62);
+            box-shadow: 4px 0 28px rgba(0, 0, 0, 0.35);
+        }
+
+        .sidebar-top {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
         }
 
         .sidebar-header {
-            padding: 0 4px 10px;
+            padding: 0 6px 16px;
             border-bottom: 1px dashed var(--border);
         }
 
         .sidebar-kicker {
             display: block;
             font-size: 0.68rem;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.12em;
             color: var(--pink-dark);
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
 
         body.dark-theme .sidebar-kicker {
@@ -508,7 +513,7 @@
         }
 
         .brand {
-            font-size: 1.05rem;
+            font-size: 1.08rem;
             letter-spacing: 0.04em;
             line-height: 1.35;
             background: var(--main-grad);
@@ -536,17 +541,17 @@
         .nav-links {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
             list-style: none;
         }
 
         .nav-links a {
             text-decoration: none;
             color: var(--ink-sub);
-            font-size: 0.82rem;
+            font-size: 0.85rem;
             letter-spacing: 0.03em;
-            padding: 9px 12px;
-            border-radius: 13px;
+            padding: 10px 12px;
+            border-radius: 14px;
             transition: all 0.22s ease;
             display: flex;
             align-items: center;
@@ -555,7 +560,7 @@
 
         .nav-links a::before {
             content: "▸";
-            font-size: 0.72rem;
+            font-size: 0.74rem;
             opacity: 0.55;
             transition: transform 0.2s ease, opacity 0.2s ease;
         }
@@ -578,15 +583,23 @@
             color: #111324;
         }
 
+        .sidebar-bottom {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--border);
+        }
+
         .theme-toggle {
             width: 100%;
             border: 1px solid var(--border);
             background: var(--surface-strong);
             color: var(--ink-main);
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             letter-spacing: 0.02em;
-            padding: 8px 12px;
-            border-radius: 13px;
+            padding: 9px 12px;
+            border-radius: 14px;
             cursor: pointer;
             transition: all 0.22s ease;
         }
@@ -601,13 +614,20 @@
             color: var(--purple);
         }
 
-        /* 桌機版主內容區預留左側側標空間，橫版左右平衡更好看 */
+        .sidebar-footer-note {
+            font-size: 0.68rem;
+            letter-spacing: 0.06em;
+            color: var(--ink-muted);
+            text-align: center;
+        }
+
+        /* 還原原本的主內容區版面與置中比例 */
         .container {
             position: relative;
             z-index: 1;
             max-width: 1000px;
             margin: 0 auto;
-            padding: 28px 24px 64px 236px;
+            padding: 36px 24px 64px;
         }
 
         section {
@@ -1694,24 +1714,31 @@
             color: var(--ink-muted);
         }
 
-        /* 中等螢幕（如平板或較窄視窗）改為上方緊湊列 */
-        @media (max-width: 1120px) {
+        /* 較窄視窗（平板／手機）改回原本上方列，不擋住中間版面 */
+        @media (max-width: 1360px) {
             aside.sidebar-nav {
-                position: fixed;
                 top: 12px;
+                bottom: auto;
                 left: 16px;
                 right: 16px;
                 width: auto;
-            }
-
-            .sidebar-card {
+                height: auto;
                 flex-direction: row;
                 align-items: center;
                 justify-content: space-between;
                 flex-wrap: wrap;
+                border-right: none;
+                border: 1px solid var(--border);
                 border-radius: 999px;
-                padding: 9px 18px;
+                padding: 8px 18px;
                 gap: 12px;
+            }
+
+            .sidebar-top {
+                flex-direction: row;
+                align-items: center;
+                gap: 14px;
+                flex-wrap: wrap;
             }
 
             .sidebar-header {
@@ -1722,7 +1749,8 @@
                 gap: 8px;
             }
 
-            .sidebar-kicker {
+            .sidebar-kicker,
+            .sidebar-footer-note {
                 display: none;
             }
 
@@ -1735,16 +1763,24 @@
             .nav-links a {
                 padding: 6px 11px;
                 border-radius: 999px;
+                font-size: 0.82rem;
             }
 
             .nav-links a::before {
                 display: none;
             }
 
+            .sidebar-bottom {
+                border-top: none;
+                padding-top: 0;
+                gap: 0;
+            }
+
             .theme-toggle {
                 width: auto;
                 padding: 6px 13px;
                 border-radius: 999px;
+                font-size: 0.78rem;
             }
 
             .container {
@@ -1763,9 +1799,6 @@
                 top: 10px;
                 left: 12px;
                 right: 12px;
-            }
-
-            .sidebar-card {
                 border-radius: 20px;
                 padding: 10px 14px;
                 align-items: flex-start;
@@ -2058,11 +2091,11 @@
 
     <div class="scroll-progress" id="scrollProgress"></div>
 
-    <!-- 左側側標導覽 -->
+    <!-- 左側滿版側標欄 -->
     <aside class="sidebar-nav" aria-label="側邊導覽列">
-        <div class="sidebar-card">
+        <div class="sidebar-top">
             <div class="sidebar-header">
-                <span class="sidebar-kicker">PORTFOLIO INDEX</span>
+                <span class="sidebar-kicker">SIDEBAR INDEX</span>
                 <a href="#profile" class="brand">
                     <span class="brand-dot"></span>
                     <span>SELINA LIU</span>
@@ -2077,7 +2110,11 @@
                     <li><a href="#honors">獎項證照</a></li>
                 </ul>
             </nav>
+        </div>
+
+        <div class="sidebar-bottom">
             <button type="button" class="theme-toggle" id="themeToggle" aria-label="切換深淺色主題">深色模式</button>
+            <div class="sidebar-footer-note">2026 PORTFOLIO</div>
         </div>
     </aside>
 
