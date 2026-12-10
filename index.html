@@ -7,9 +7,11 @@
     <title>劉羽軒｜Portfolio &amp; Resume</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Silkscreen:wght@400;700&display=swap"
         rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fontpkg/cubic-11/index.css" rel="stylesheet" />
     <style>
         :root {
             --bg-base: #f6f9ff;
@@ -39,6 +41,10 @@
             --shadow-sm: 0 8px 26px rgba(92, 152, 242, 0.09);
             --shadow-lg: 0 20px 46px rgba(235, 122, 169, 0.16);
             --radius-xl: 25px;
+
+            --font-pixel: "Silkscreen", "Cubic 11", "Chakra Petch", "Noto Sans TC", monospace;
+            --font-cyber: "Chakra Petch", "Cubic 11", "Noto Sans TC", sans-serif;
+            --font-body: "Noto Sans TC", "Chakra Petch", sans-serif;
 
             --bg-layers:
                 radial-gradient(circle at 12% 14%, rgba(168, 208, 255, 0.6) 0%, transparent 38%),
@@ -96,7 +102,7 @@
             scroll-behavior: smooth;
             max-width: 100%;
             overflow-x: hidden;
-            font-family: "Plus Jakarta Sans", "LXGW WenKai TC", "Noto Sans TC", sans-serif;
+            font-family: var(--font-body);
         }
 
         body {
@@ -231,8 +237,9 @@
         }
 
         .brand {
-            font-weight: 800;
-            font-size: 0.95rem;
+            font-family: var(--font-pixel);
+            font-weight: 700;
+            font-size: 0.9rem;
             letter-spacing: 0.04em;
             color: var(--ink-main);
             text-decoration: none;
@@ -245,7 +252,7 @@
         .brand-dot {
             width: 11px;
             height: 11px;
-            border-radius: 50%;
+            border-radius: 3px;
             background: var(--main-grad);
             box-shadow: 0 0 0 3px var(--blue-soft);
         }
@@ -271,8 +278,9 @@
         .nav-links a {
             text-decoration: none;
             color: var(--ink-sub);
+            font-family: var(--font-cyber);
             font-weight: 700;
-            font-size: 0.85rem;
+            font-size: 0.86rem;
             padding: 6px 12px;
             border-radius: 999px;
             transition: all 0.22s ease;
@@ -295,7 +303,7 @@
             border: 1px solid var(--border);
             background: var(--surface-strong);
             color: var(--ink-main);
-            font-family: inherit;
+            font-family: var(--font-cyber);
             font-size: 0.81rem;
             font-weight: 700;
             padding: 6px 13px;
@@ -331,12 +339,13 @@
         }
 
         .section-kicker {
-            font-size: 0.75rem;
-            font-weight: 800;
-            letter-spacing: 0.16em;
+            font-family: var(--font-pixel);
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
             color: var(--pink-dark);
-            margin-bottom: 6px;
+            margin-bottom: 8px;
             display: inline-flex;
             align-items: center;
             gap: 8px;
@@ -348,16 +357,17 @@
 
         .section-kicker::before {
             content: "";
-            width: 18px;
-            height: 3px;
+            width: 16px;
+            height: 4px;
             background: var(--main-grad-h);
-            border-radius: 3px;
+            border-radius: 1px;
         }
 
         .section-title {
-            font-size: 1.82rem;
+            font-family: var(--font-cyber);
+            font-size: 1.88rem;
             font-weight: 700;
-            letter-spacing: 0.01em;
+            letter-spacing: 0.02em;
             color: var(--ink-main);
         }
 
@@ -365,7 +375,7 @@
             color: var(--ink-sub);
             font-size: 0.96rem;
             line-height: 1.7;
-            margin-top: 4px;
+            margin-top: 6px;
         }
 
         .glass-card {
@@ -432,6 +442,7 @@
             max-width: calc(100% - 88px);
             background: var(--surface-strong);
             color: var(--blue-dark);
+            font-family: var(--font-cyber);
             font-size: 0.8rem;
             font-weight: 700;
             padding: 6px 14px;
@@ -448,7 +459,7 @@
         .status-dot {
             width: 8px;
             height: 8px;
-            border-radius: 50%;
+            border-radius: 2px;
             background: var(--blue);
             flex-shrink: 0;
             box-shadow: 0 0 8px rgba(92, 152, 242, 0.7);
@@ -475,11 +486,12 @@
         }
 
         .hero-name {
-            font-size: 2.55rem;
+            font-family: var(--font-cyber);
+            font-size: 2.6rem;
             font-weight: 700;
-            letter-spacing: 0.02em;
+            letter-spacing: 0.03em;
             line-height: 1.2;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
             background: var(--main-grad);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -489,10 +501,12 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            font-size: 0.98rem;
+            font-family: var(--font-pixel);
+            font-size: 0.84rem;
             font-weight: 700;
             color: var(--pink-dark);
             letter-spacing: 0.02em;
+            line-height: 1.5;
             margin-bottom: 14px;
             min-height: 1.6em;
         }
@@ -503,8 +517,8 @@
 
         .cursor-blink {
             display: inline-block;
-            width: 2px;
-            height: 1.1em;
+            width: 8px;
+            height: 1.05em;
             background: var(--blue);
             animation: blink 0.9s infinite;
         }
@@ -536,6 +550,7 @@
         }
 
         .id-chip {
+            font-family: var(--font-cyber);
             font-size: 0.82rem;
             font-weight: 700;
             padding: 5px 12px;
@@ -587,6 +602,7 @@
 
         .contact-mail-label {
             display: block;
+            font-family: var(--font-cyber);
             font-size: 11.5px;
             letter-spacing: 0.04em;
             color: var(--ink-muted);
@@ -595,7 +611,8 @@
 
         .contact-mail-value {
             display: block;
-            font-size: clamp(12.5px, 1.3vw, 14px);
+            font-family: "JetBrains Mono", monospace;
+            font-size: clamp(12.2px, 1.25vw, 13.8px);
             font-weight: 700;
             color: var(--ink-main);
             white-space: nowrap;
@@ -608,8 +625,8 @@
             justify-content: center;
             padding: 0 18px;
             border-radius: 16px;
-            font-family: inherit;
-            font-size: 13.5px;
+            font-family: var(--font-pixel);
+            font-size: 12px;
             font-weight: 700;
             text-decoration: none;
             white-space: nowrap;
@@ -737,6 +754,7 @@
         }
 
         .pet-charm-text {
+            font-family: var(--font-cyber);
             font-size: 0.92rem;
             font-weight: 700;
             letter-spacing: 0.02em;
@@ -760,8 +778,9 @@
             border: 1px dashed var(--pink);
             border-radius: 15px;
             padding: 11px 14px;
-            font-size: 0.86rem;
-            line-height: 1.6;
+            font-family: var(--font-cyber);
+            font-size: 0.88rem;
+            line-height: 1.65;
             color: var(--ink-main);
             font-weight: 700;
             cursor: pointer;
@@ -793,8 +812,9 @@
         }
 
         .stat-num {
-            font-size: 1.12rem;
-            font-weight: 800;
+            font-family: var(--font-pixel);
+            font-size: 1.02rem;
+            font-weight: 700;
             color: var(--blue-dark);
         }
 
@@ -811,10 +831,11 @@
         }
 
         .stat-label {
+            font-family: var(--font-cyber);
             font-size: 0.76rem;
             color: var(--ink-sub);
             font-weight: 700;
-            margin-top: 2px;
+            margin-top: 4px;
         }
 
         .filter-bar {
@@ -828,7 +849,7 @@
             border: 1px solid var(--border);
             background: var(--surface-strong);
             color: var(--ink-sub);
-            font-family: inherit;
+            font-family: var(--font-cyber);
             font-size: 0.86rem;
             font-weight: 700;
             padding: 8px 16px;
@@ -867,6 +888,7 @@
             border-radius: 14px;
             background: var(--surface-strong);
             color: var(--ink-main);
+            font-family: var(--font-cyber);
             font-weight: 700;
             font-size: 0.93rem;
             border: 1px solid var(--border);
@@ -877,7 +899,7 @@
         .skill-dot {
             width: 8px;
             height: 8px;
-            border-radius: 50%;
+            border-radius: 2px;
         }
 
         .skill-pill[data-domain="code"] .skill-dot {
@@ -977,7 +999,7 @@
             top: 28px;
             width: 13px;
             height: 13px;
-            border-radius: 50%;
+            border-radius: 3px;
             background: var(--surface-strong);
             border: 3px solid var(--blue);
             box-shadow: 0 0 0 4px var(--bg-base);
@@ -1023,6 +1045,7 @@
         .timeline-stage {
             display: inline-flex;
             align-items: center;
+            font-family: var(--font-cyber);
             font-size: 0.8rem;
             font-weight: 700;
             padding: 4px 12px;
@@ -1055,13 +1078,15 @@
         }
 
         .timeline-year {
+            font-family: "JetBrains Mono", monospace;
             font-size: 0.8rem;
             font-weight: 700;
             color: var(--ink-muted);
         }
 
         .timeline-title {
-            font-size: 1.16rem;
+            font-family: var(--font-cyber);
+            font-size: 1.18rem;
             font-weight: 700;
             color: var(--ink-main);
             margin-bottom: 10px;
@@ -1082,6 +1107,7 @@
         }
 
         .t-tag {
+            font-family: var(--font-cyber);
             font-size: 0.79rem;
             font-weight: 700;
             padding: 3px 10px;
@@ -1142,6 +1168,7 @@
         }
 
         .project-category {
+            font-family: var(--font-cyber);
             font-size: 0.8rem;
             font-weight: 700;
             padding: 4px 11px;
@@ -1178,6 +1205,7 @@
         }
 
         .favorite-tag {
+            font-family: var(--font-cyber);
             font-size: 0.78rem;
             font-weight: 700;
             padding: 4px 10px;
@@ -1191,13 +1219,15 @@
         }
 
         .project-index {
-            font-size: 0.84rem;
-            font-weight: 800;
+            font-family: var(--font-pixel);
+            font-size: 0.8rem;
+            font-weight: 700;
             color: var(--ink-muted);
         }
 
         .project-title {
-            font-size: 1.18rem;
+            font-family: var(--font-cyber);
+            font-size: 1.2rem;
             font-weight: 700;
             color: var(--ink-main);
             margin-bottom: 10px;
@@ -1232,6 +1262,7 @@
         }
 
         .project-role strong {
+            font-family: var(--font-cyber);
             color: var(--blue-dark);
         }
 
@@ -1256,7 +1287,8 @@
             align-items: center;
             gap: 5px;
             margin-top: 12px;
-            font-size: 0.86rem;
+            font-family: var(--font-cyber);
+            font-size: 0.88rem;
             font-weight: 700;
             text-decoration: none;
             color: var(--blue-dark);
@@ -1289,6 +1321,7 @@
         .honor-badge {
             display: inline-block;
             width: fit-content;
+            font-family: var(--font-cyber);
             font-size: 0.77rem;
             font-weight: 700;
             padding: 4px 10px;
@@ -1312,7 +1345,8 @@
         }
 
         .honor-title {
-            font-size: 1.04rem;
+            font-family: var(--font-cyber);
+            font-size: 1.06rem;
             font-weight: 700;
             color: var(--ink-main);
             line-height: 1.45;
@@ -1375,12 +1409,14 @@
             gap: 10px;
             margin-bottom: 10px;
             flex-wrap: wrap;
-            font-size: 1.08rem;
+            font-family: var(--font-pixel);
+            font-size: 0.92rem;
             font-weight: 700;
             color: var(--ink-sub);
         }
 
         footer p {
+            font-family: "JetBrains Mono", monospace;
             font-size: 0.8rem;
             line-height: 1.65;
         }
@@ -1437,7 +1473,7 @@
             }
 
             .hero-name {
-                font-size: 1.95rem;
+                font-size: 2rem;
             }
 
             .avatar-frame {
@@ -1459,7 +1495,7 @@
             }
 
             .section-title {
-                font-size: 1.48rem;
+                font-size: 1.5rem;
             }
         }
     </style>
