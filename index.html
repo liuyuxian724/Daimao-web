@@ -129,6 +129,7 @@
 
         /* ================= 像素風指定區塊 ================= */
         .brand,
+        .sidebar-kicker,
         .nav-links a,
         .theme-toggle,
         .contact-btn--github,
@@ -330,14 +331,14 @@
             transform: translateY(-1px);
         }
 
-        body.is-loading header.navbar,
+        body.is-loading aside.sidebar-nav,
         body.is-loading .hero-main,
         body.is-loading .hero-side {
             opacity: 0;
         }
 
-        body.is-entered header.navbar {
-            animation: enterSlideDown 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+        body.is-entered aside.sidebar-nav {
+            animation: enterSlideLeft 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
         }
 
         body.is-entered .hero-main {
@@ -348,15 +349,15 @@
             animation: enterRiseUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
         }
 
-        @keyframes enterSlideDown {
+        @keyframes enterSlideLeft {
             0% {
                 opacity: 0;
-                transform: translate(-50%, -18px);
+                transform: translateX(-20px);
             }
 
             100% {
                 opacity: 1;
-                transform: translate(-50%, 0);
+                transform: translateX(0);
             }
         }
 
@@ -463,52 +464,65 @@
             transition: width 0.1s ease-out;
         }
 
-        header.navbar {
+        /* ================= 左側固定側標導覽 (Sidebar Tag) ================= */
+        aside.sidebar-nav {
             position: fixed;
-            top: 14px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
+            top: 28px;
+            left: 20px;
             z-index: 120;
-            max-width: 1040px;
-            margin: 0;
-            padding: 0 18px;
+            width: 196px;
         }
 
-        .nav-pill {
-            background: rgba(255, 255, 255, 0.58);
+        .sidebar-card {
+            background: rgba(255, 255, 255, 0.56);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             border: 1px solid var(--border);
             box-shadow: var(--shadow-sm);
-            border-radius: 999px;
-            padding: 10px 22px;
+            border-radius: 22px;
+            padding: 18px 14px;
             display: flex;
-            align-items: center;
-            justify-content: space-between;
+            flex-direction: column;
             gap: 14px;
         }
 
-        body.dark-theme .nav-pill {
+        body.dark-theme .sidebar-card {
             background: rgba(18, 22, 44, 0.58);
         }
 
+        .sidebar-header {
+            padding: 0 4px 10px;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .sidebar-kicker {
+            display: block;
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            color: var(--pink-dark);
+            margin-bottom: 6px;
+        }
+
+        body.dark-theme .sidebar-kicker {
+            color: var(--purple);
+        }
+
         .brand {
-            font-size: 1.25rem;
-            letter-spacing: 0.05em;
+            font-size: 1.05rem;
+            letter-spacing: 0.04em;
+            line-height: 1.35;
             background: var(--main-grad);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            flex-shrink: 0;
+            gap: 8px;
         }
 
         .brand-dot {
-            width: 12px;
-            height: 12px;
+            width: 10px;
+            height: 10px;
             border-radius: 2px;
             background: var(--main-grad);
             box-shadow: 0 0 0 3px var(--blue-soft);
@@ -519,17 +533,10 @@
             box-shadow: 0 0 0 3px var(--purple-soft);
         }
 
-        .nav-right {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
         .nav-links {
             display: flex;
-            flex-wrap: wrap;
-            gap: 4px;
+            flex-direction: column;
+            gap: 6px;
             list-style: none;
         }
 
@@ -537,18 +544,33 @@
             text-decoration: none;
             color: var(--ink-sub);
             font-size: 0.82rem;
-            letter-spacing: 0.02em;
-            padding: 6px 12px;
-            border-radius: 999px;
+            letter-spacing: 0.03em;
+            padding: 9px 12px;
+            border-radius: 13px;
             transition: all 0.22s ease;
-            display: inline-block;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a::before {
+            content: "▸";
+            font-size: 0.72rem;
+            opacity: 0.55;
+            transition: transform 0.2s ease, opacity 0.2s ease;
         }
 
         .nav-links a:hover,
         .nav-links a.active {
             background: var(--main-grad);
             color: #ffffff;
-            transform: translateY(-1px);
+            transform: translateX(3px);
+        }
+
+        .nav-links a:hover::before,
+        .nav-links a.active::before {
+            opacity: 1;
+            transform: translateX(2px);
         }
 
         body.dark-theme .nav-links a:hover,
@@ -557,13 +579,14 @@
         }
 
         .theme-toggle {
+            width: 100%;
             border: 1px solid var(--border);
             background: var(--surface-strong);
             color: var(--ink-main);
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             letter-spacing: 0.02em;
-            padding: 6px 13px;
-            border-radius: 999px;
+            padding: 8px 12px;
+            border-radius: 13px;
             cursor: pointer;
             transition: all 0.22s ease;
         }
@@ -578,12 +601,13 @@
             color: var(--purple);
         }
 
+        /* 桌機版主內容區預留左側側標空間，橫版左右平衡更好看 */
         .container {
             position: relative;
             z-index: 1;
             max-width: 1000px;
             margin: 0 auto;
-            padding: 90px 20px 64px;
+            padding: 28px 24px 64px 236px;
         }
 
         section {
@@ -1218,15 +1242,15 @@
             display: flex;
             flex-direction: column;
             gap: 18px;
-            padding-left: 32px;
+            padding-left: 36px;
         }
 
         .timeline-list::before {
             content: "";
             position: absolute;
-            left: 9px;
-            top: 18px;
-            bottom: 18px;
+            left: 11px;
+            top: 22px;
+            bottom: 22px;
             width: 3px;
             background: var(--main-grad);
             border-radius: 999px;
@@ -1242,45 +1266,54 @@
             display: none;
         }
 
+        /* 時間軸左側節點：可愛小爪印 */
         .timeline-card::after {
             content: "";
             position: absolute;
-            left: -28px;
-            top: 28px;
-            width: 13px;
-            height: 13px;
-            border-radius: 3px;
-            background: var(--surface-strong);
-            border: 3px solid var(--blue);
-            box-shadow: 0 0 0 4px var(--bg-base);
-            transition: transform 0.2s ease, background-color 0.2s ease;
+            left: -34px;
+            top: 24px;
+            width: 22px;
+            height: 22px;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            background-color: transparent;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+            filter: drop-shadow(0 2px 5px rgba(255, 255, 255, 0.92));
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-image 0.2s ease, filter 0.25s ease;
+        }
+
+        body.dark-theme .timeline-card::after {
+            filter: drop-shadow(0 2px 6px rgba(11, 16, 32, 0.95));
         }
 
         .timeline-card[data-stage="junior"]::after {
-            border-color: var(--pink);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12.2C9.3 12.2 7.2 14.3 7.2 16.9C7.2 18.8 8.9 20 10.7 19.5C11.5 19.3 12.5 19.3 13.3 19.5C15.1 20 16.8 18.8 16.8 16.9C16.8 14.3 14.7 12.2 12 12.2Z' fill='%23ffffff' stroke='%23f49bc0' stroke-width='2.1'/%3E%3Cellipse cx='6.3' cy='9.9' rx='1.8' ry='2.4' transform='rotate(-18 6.3 9.9)' fill='%23ffffff' stroke='%23f49bc0' stroke-width='1.8'/%3E%3Cellipse cx='10.1' cy='7.5' rx='1.75' ry='2.5' transform='rotate(-6 10.1 7.5)' fill='%23ffffff' stroke='%23f49bc0' stroke-width='1.8'/%3E%3Cellipse cx='13.9' cy='7.5' rx='1.75' ry='2.5' transform='rotate(6 13.9 7.5)' fill='%23ffffff' stroke='%23f49bc0' stroke-width='1.8'/%3E%3Cellipse cx='17.7' cy='9.9' rx='1.8' ry='2.4' transform='rotate(18 17.7 9.9)' fill='%23ffffff' stroke='%23f49bc0' stroke-width='1.8'/%3E%3C/svg%3E");
         }
 
         .timeline-card[data-stage="senior"]::after {
-            border-color: var(--purple);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12.2C9.3 12.2 7.2 14.3 7.2 16.9C7.2 18.8 8.9 20 10.7 19.5C11.5 19.3 12.5 19.3 13.3 19.5C15.1 20 16.8 18.8 16.8 16.9C16.8 14.3 14.7 12.2 12 12.2Z' fill='%23ffffff' stroke='%239d82f5' stroke-width='2.1'/%3E%3Cellipse cx='6.3' cy='9.9' rx='1.8' ry='2.4' transform='rotate(-18 6.3 9.9)' fill='%23ffffff' stroke='%239d82f5' stroke-width='1.8'/%3E%3Cellipse cx='10.1' cy='7.5' rx='1.75' ry='2.5' transform='rotate(-6 10.1 7.5)' fill='%23ffffff' stroke='%239d82f5' stroke-width='1.8'/%3E%3Cellipse cx='13.9' cy='7.5' rx='1.75' ry='2.5' transform='rotate(6 13.9 7.5)' fill='%23ffffff' stroke='%239d82f5' stroke-width='1.8'/%3E%3Cellipse cx='17.7' cy='9.9' rx='1.8' ry='2.4' transform='rotate(18 17.7 9.9)' fill='%23ffffff' stroke='%239d82f5' stroke-width='1.8'/%3E%3C/svg%3E");
         }
 
         .timeline-card[data-stage="college"]::after {
-            border-color: var(--blue);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12.2C9.3 12.2 7.2 14.3 7.2 16.9C7.2 18.8 8.9 20 10.7 19.5C11.5 19.3 12.5 19.3 13.3 19.5C15.1 20 16.8 18.8 16.8 16.9C16.8 14.3 14.7 12.2 12 12.2Z' fill='%23ffffff' stroke='%235c98f2' stroke-width='2.1'/%3E%3Cellipse cx='6.3' cy='9.9' rx='1.8' ry='2.4' transform='rotate(-18 6.3 9.9)' fill='%23ffffff' stroke='%235c98f2' stroke-width='1.8'/%3E%3Cellipse cx='10.1' cy='7.5' rx='1.75' ry='2.5' transform='rotate(-6 10.1 7.5)' fill='%23ffffff' stroke='%235c98f2' stroke-width='1.8'/%3E%3Cellipse cx='13.9' cy='7.5' rx='1.75' ry='2.5' transform='rotate(6 13.9 7.5)' fill='%23ffffff' stroke='%235c98f2' stroke-width='1.8'/%3E%3Cellipse cx='17.7' cy='9.9' rx='1.8' ry='2.4' transform='rotate(18 17.7 9.9)' fill='%23ffffff' stroke='%235c98f2' stroke-width='1.8'/%3E%3C/svg%3E");
         }
 
         .timeline-card[data-stage="junior"]:hover::after {
-            transform: scale(1.25);
-            background: var(--pink);
+            transform: scale(1.22) rotate(-8deg);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12.2C9.3 12.2 7.2 14.3 7.2 16.9C7.2 18.8 8.9 20 10.7 19.5C11.5 19.3 12.5 19.3 13.3 19.5C15.1 20 16.8 18.8 16.8 16.9C16.8 14.3 14.7 12.2 12 12.2Z' fill='%23f49bc0' stroke='%23ffffff' stroke-width='1.6'/%3E%3Cellipse cx='6.3' cy='9.9' rx='1.8' ry='2.4' transform='rotate(-18 6.3 9.9)' fill='%23f49bc0' stroke='%23ffffff' stroke-width='1.4'/%3E%3Cellipse cx='10.1' cy='7.5' rx='1.75' ry='2.5' transform='rotate(-6 10.1 7.5)' fill='%23f49bc0' stroke='%23ffffff' stroke-width='1.4'/%3E%3Cellipse cx='13.9' cy='7.5' rx='1.75' ry='2.5' transform='rotate(6 13.9 7.5)' fill='%23f49bc0' stroke='%23ffffff' stroke-width='1.4'/%3E%3Cellipse cx='17.7' cy='9.9' rx='1.8' ry='2.4' transform='rotate(18 17.7 9.9)' fill='%23f49bc0' stroke='%23ffffff' stroke-width='1.4'/%3E%3C/svg%3E");
         }
 
         .timeline-card[data-stage="senior"]:hover::after {
-            transform: scale(1.25);
-            background: var(--purple);
+            transform: scale(1.22) rotate(-8deg);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12.2C9.3 12.2 7.2 14.3 7.2 16.9C7.2 18.8 8.9 20 10.7 19.5C11.5 19.3 12.5 19.3 13.3 19.5C15.1 20 16.8 18.8 16.8 16.9C16.8 14.3 14.7 12.2 12 12.2Z' fill='%239d82f5' stroke='%23ffffff' stroke-width='1.6'/%3E%3Cellipse cx='6.3' cy='9.9' rx='1.8' ry='2.4' transform='rotate(-18 6.3 9.9)' fill='%239d82f5' stroke='%23ffffff' stroke-width='1.4'/%3E%3Cellipse cx='10.1' cy='7.5' rx='1.75' ry='2.5' transform='rotate(-6 10.1 7.5)' fill='%239d82f5' stroke='%23ffffff' stroke-width='1.4'/%3E%3Cellipse cx='13.9' cy='7.5' rx='1.75' ry='2.5' transform='rotate(6 13.9 7.5)' fill='%239d82f5' stroke='%23ffffff' stroke-width='1.4'/%3E%3Cellipse cx='17.7' cy='9.9' rx='1.8' ry='2.4' transform='rotate(18 17.7 9.9)' fill='%239d82f5' stroke='%23ffffff' stroke-width='1.4'/%3E%3C/svg%3E");
         }
 
         .timeline-card[data-stage="college"]:hover::after {
-            transform: scale(1.25);
-            background: var(--blue);
+            transform: scale(1.22) rotate(-8deg);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12.2C9.3 12.2 7.2 14.3 7.2 16.9C7.2 18.8 8.9 20 10.7 19.5C11.5 19.3 12.5 19.3 13.3 19.5C15.1 20 16.8 18.8 16.8 16.9C16.8 14.3 14.7 12.2 12 12.2Z' fill='%235c98f2' stroke='%23ffffff' stroke-width='1.6'/%3E%3Cellipse cx='6.3' cy='9.9' rx='1.8' ry='2.4' transform='rotate(-18 6.3 9.9)' fill='%235c98f2' stroke='%23ffffff' stroke-width='1.4'/%3E%3Cellipse cx='10.1' cy='7.5' rx='1.75' ry='2.5' transform='rotate(-6 10.1 7.5)' fill='%235c98f2' stroke='%23ffffff' stroke-width='1.4'/%3E%3Cellipse cx='13.9' cy='7.5' rx='1.75' ry='2.5' transform='rotate(6 13.9 7.5)' fill='%235c98f2' stroke='%23ffffff' stroke-width='1.4'/%3E%3Cellipse cx='17.7' cy='9.9' rx='1.8' ry='2.4' transform='rotate(18 17.7 9.9)' fill='%235c98f2' stroke='%23ffffff' stroke-width='1.4'/%3E%3C/svg%3E");
         }
 
         .timeline-top {
@@ -1661,6 +1694,64 @@
             color: var(--ink-muted);
         }
 
+        /* 中等螢幕（如平板或較窄視窗）改為上方緊湊列 */
+        @media (max-width: 1120px) {
+            aside.sidebar-nav {
+                position: fixed;
+                top: 12px;
+                left: 16px;
+                right: 16px;
+                width: auto;
+            }
+
+            .sidebar-card {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                border-radius: 999px;
+                padding: 9px 18px;
+                gap: 12px;
+            }
+
+            .sidebar-header {
+                border-bottom: none;
+                padding: 0;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .sidebar-kicker {
+                display: none;
+            }
+
+            .nav-links {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+
+            .nav-links a {
+                padding: 6px 11px;
+                border-radius: 999px;
+            }
+
+            .nav-links a::before {
+                display: none;
+            }
+
+            .theme-toggle {
+                width: auto;
+                padding: 6px 13px;
+                border-radius: 999px;
+            }
+
+            .container {
+                padding: 86px 20px 64px;
+            }
+        }
+
         @media (max-width: 860px) {
             .hero-bento {
                 grid-template-columns: 1fr;
@@ -1668,24 +1759,25 @@
         }
 
         @media (max-width: 640px) {
-            header.navbar {
+            aside.sidebar-nav {
                 top: 10px;
+                left: 12px;
+                right: 12px;
             }
 
-            .container {
-                padding-top: 162px;
-            }
-
-            .nav-pill {
+            .sidebar-card {
                 border-radius: 20px;
                 padding: 10px 14px;
-                flex-direction: column;
                 align-items: flex-start;
                 gap: 8px;
             }
 
+            .container {
+                padding: 158px 18px 64px;
+            }
+
             .brand {
-                font-size: 1.08rem;
+                font-size: 1.02rem;
             }
 
             .nav-links a {
@@ -1811,7 +1903,7 @@
 
     <div class="bg-decor-layer" aria-hidden="true">
         <svg class="decor-item decor-feather-light decor-item--drift"
-            style="top: 8%; left: 2.2%; width: 78px; animation-delay: 0s;" viewBox="0 0 84 84" fill="none">
+            style="top: 8%; left: 13.5%; width: 78px; animation-delay: 0s;" viewBox="0 0 84 84" fill="none">
             <path d="M62 16C42 18 25 32 18 56C32 53 50 38 62 16Z" fill="#fbc7de" fill-opacity="0.72" stroke="#e586b1"
                 stroke-width="1.6" stroke-linejoin="round" />
             <path d="M58 22C45 29 34 40 26 52" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"
@@ -1820,7 +1912,7 @@
             <path d="M27 50L22 47M36 41L31 38M45 32L40 29" stroke="#e586b1" stroke-width="1.2" stroke-linecap="round" />
         </svg>
 
-        <svg class="decor-item" style="top: 19%; left: 6.5%; width: 48px; animation-delay: 1.4s;" viewBox="0 0 64 64"
+        <svg class="decor-item" style="top: 19%; left: 15.5%; width: 48px; animation-delay: 1.4s;" viewBox="0 0 64 64"
             fill="none">
             <path
                 d="M32 31C24.5 31 19 35.5 19 41.5C19 46.8 23.5 50.5 28.5 49.3C30.8 48.8 33.2 48.8 35.5 49.3C40.5 50.5 45 46.8 45 41.5C45 35.5 39.5 31 32 31Z"
@@ -1835,7 +1927,7 @@
                 stroke-width="1.6" />
         </svg>
 
-        <svg class="decor-item decor-item--twinkle" style="top: 27%; left: 2.5%; width: 30px; animation-delay: 0.7s;"
+        <svg class="decor-item decor-item--twinkle" style="top: 27%; left: 13.8%; width: 30px; animation-delay: 0.7s;"
             viewBox="0 0 32 32" fill="none">
             <path d="M16 3L18.8 13.2L29 16L18.8 18.8L16 29L13.2 18.8L3 16L13.2 13.2L16 3Z" fill="#f49bc0"
                 fill-opacity="0.85" />
@@ -1866,7 +1958,7 @@
         </svg>
 
         <!-- 背景左側漂浮虎斑小貓 -->
-        <svg class="decor-item decor-item--drift" style="top: 41%; left: 2.2%; width: 82px; animation-delay: 2.6s;"
+        <svg class="decor-item decor-item--drift" style="top: 41%; left: 13.5%; width: 82px; animation-delay: 2.6s;"
             viewBox="0 0 84 84" fill="none">
             <path
                 d="M18 31L14 14L27 22.5C30 21.5 33 21 36 21C39 21 42 21.5 45 22.5L58 14L54 31C57.5 34.5 59.5 39 59.5 44C59.5 53.5 50 58.5 36 58.5C22 58.5 12.5 53.5 12.5 44C12.5 39 14.5 34.5 18 31Z"
@@ -1882,14 +1974,14 @@
                 stroke-width="1.3" stroke-linecap="round" />
         </svg>
 
-        <svg class="decor-item decor-item--twinkle" style="top: 56%; left: 5.2%; width: 54px; animation-delay: 1.5s;"
+        <svg class="decor-item decor-item--twinkle" style="top: 56%; left: 15%; width: 54px; animation-delay: 1.5s;"
             viewBox="0 0 64 64" fill="none">
             <circle cx="32" cy="32" r="14" fill="#fbc7de" fill-opacity="0.62" stroke="#e586b1" stroke-width="1.6" />
             <path d="M20 26C27 32 37 31 44 26M22 39C29 35 35 35 42 39M32 18V46" stroke="#dc77a4" stroke-width="1.4"
                 stroke-linecap="round" />
         </svg>
 
-        <svg class="decor-item decor-item--twinkle" style="top: 66%; left: 2.2%; width: 28px; animation-delay: 2.9s;"
+        <svg class="decor-item decor-item--twinkle" style="top: 66%; left: 13.6%; width: 28px; animation-delay: 2.9s;"
             viewBox="0 0 32 32" fill="none">
             <path d="M16 4L18.2 13.8L28 16L18.2 18.2L16 28L13.8 18.2L4 16L13.8 13.8L16 4Z" fill="#9bc3ff"
                 fill-opacity="0.82" />
@@ -1926,8 +2018,8 @@
                 stroke-width="1.6" />
         </svg>
 
-        <svg class="decor-item decor-feather-light" style="bottom: 14%; left: 2.5%; width: 76px; animation-delay: 3.4s;"
-            viewBox="0 0 78 78" fill="none">
+        <svg class="decor-item decor-feather-light"
+            style="bottom: 14%; left: 13.8%; width: 76px; animation-delay: 3.4s;" viewBox="0 0 78 78" fill="none">
             <path d="M56 16C39 18 25 30 19 49C31 47 45 35 56 16Z" fill="#fbc7de" fill-opacity="0.7" stroke="#e586b1"
                 stroke-width="1.6" stroke-linejoin="round" />
             <path d="M15 56C29 42 42 29 55 17" stroke="#dc77a4" stroke-width="1.5" stroke-linecap="round" />
@@ -1935,7 +2027,7 @@
                 fill="#c7deff" fill-opacity="0.78" stroke="#5c98f2" stroke-width="1.5" stroke-linejoin="round" />
         </svg>
 
-        <svg class="decor-item decor-item--twinkle" style="bottom: 6%; left: 8.2%; width: 44px; animation-delay: 1.7s;"
+        <svg class="decor-item decor-item--twinkle" style="bottom: 6%; left: 16%; width: 44px; animation-delay: 1.7s;"
             viewBox="0 0 64 64" fill="none">
             <path d="M24 22V44M40 18V40M24 26L40 22" stroke="#5c98f2" stroke-width="2.1" stroke-linecap="round" />
             <circle cx="19.5" cy="44.5" r="5" fill="#b6d4ff" stroke="#5c98f2" stroke-width="1.7" />
@@ -1966,26 +2058,28 @@
 
     <div class="scroll-progress" id="scrollProgress"></div>
 
-    <header class="navbar">
-        <div class="nav-pill">
-            <a href="#profile" class="brand">
-                <span class="brand-dot"></span>
-                <span>SELINA LIU</span>
-            </a>
-            <div class="nav-right">
-                <nav aria-label="主要導覽列">
-                    <ul class="nav-links">
-                        <li><a href="#profile" class="active">關於我</a></li>
-                        <li><a href="#skills">技能</a></li>
-                        <li><a href="#timeline">經歷</a></li>
-                        <li><a href="#projects">作品集</a></li>
-                        <li><a href="#honors">獎項證照</a></li>
-                    </ul>
-                </nav>
-                <button type="button" class="theme-toggle" id="themeToggle" aria-label="切換深淺色主題">深色模式</button>
+    <!-- 左側側標導覽 -->
+    <aside class="sidebar-nav" aria-label="側邊導覽列">
+        <div class="sidebar-card">
+            <div class="sidebar-header">
+                <span class="sidebar-kicker">PORTFOLIO INDEX</span>
+                <a href="#profile" class="brand">
+                    <span class="brand-dot"></span>
+                    <span>SELINA LIU</span>
+                </a>
             </div>
+            <nav aria-label="主要區塊">
+                <ul class="nav-links">
+                    <li><a href="#profile" class="active">關於我</a></li>
+                    <li><a href="#skills">技能</a></li>
+                    <li><a href="#timeline">經歷</a></li>
+                    <li><a href="#projects">作品集</a></li>
+                    <li><a href="#honors">獎項證照</a></li>
+                </ul>
+            </nav>
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="切換深淺色主題">深色模式</button>
         </div>
-    </header>
+    </aside>
 
     <main class="container">
         <section id="profile" style="margin-top: 0;">
@@ -2617,8 +2711,7 @@
                 const targetEl = document.querySelector(targetId);
                 if (targetEl) {
                     e.preventDefault();
-                    const headerHeight = document.querySelector('header.navbar')?.offsetHeight || 72;
-                    const topPos = targetEl.getBoundingClientRect().top + window.scrollY - headerHeight - 20;
+                    const topPos = targetEl.getBoundingClientRect().top + window.scrollY - 24;
                     window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
                 }
             });
