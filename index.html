@@ -13,19 +13,23 @@
     <style>
         :root {
             --bg-base: #f6f9ff;
-            --surface: rgba(255, 255, 255, 0.58);
-            --surface-strong: rgba(255, 255, 255, 0.76);
+            --surface: rgba(255, 255, 255, 0.62);
+            --surface-strong: rgba(255, 255, 255, 0.84);
             --ink-main: #23263d;
             --ink-sub: #4f5675;
             --ink-muted: #7c84a6;
 
             --blue: #5c98f2;
-            --blue-dark: #437dd6;
-            --blue-soft: rgba(140, 190, 255, 0.22);
+            --blue-dark: #3b76cf;
+            --blue-soft: rgba(140, 190, 255, 0.24);
 
             --pink: #f49bc0;
-            --pink-dark: #d976a1;
-            --pink-soft: rgba(244, 155, 192, 0.22);
+            --pink-dark: #c95f8d;
+            --pink-soft: rgba(244, 155, 192, 0.24);
+
+            --purple: #9d82f5;
+            --purple-dark: #6e4fd6;
+            --purple-soft: rgba(157, 130, 245, 0.18);
 
             --main-grad: linear-gradient(135deg, var(--blue), var(--pink));
             --main-grad-h: linear-gradient(90deg, var(--blue), var(--pink));
@@ -46,19 +50,23 @@
 
         body.dark-theme {
             --bg-base: #0b1020;
-            --surface: rgba(18, 22, 44, 0.44);
-            --surface-strong: rgba(28, 34, 66, 0.62);
+            --surface: rgba(18, 22, 44, 0.52);
+            --surface-strong: rgba(28, 34, 66, 0.72);
             --ink-main: #f6f5ff;
             --ink-sub: #c6c9e8;
             --ink-muted: #8c92bc;
 
             --blue: #8cb8ff;
             --blue-dark: #6b9ce8;
-            --blue-soft: rgba(140, 184, 255, 0.14);
+            --blue-soft: rgba(140, 184, 255, 0.16);
+
+            --pink: #f4a4c7;
+            --pink-dark: #f7b8d4;
+            --pink-soft: rgba(244, 164, 199, 0.16);
 
             --purple: #c2a8ff;
-            --purple-dark: #a587f0;
-            --purple-soft: rgba(194, 168, 255, 0.14);
+            --purple-dark: #d2beff;
+            --purple-soft: rgba(194, 168, 255, 0.16);
 
             --main-grad: linear-gradient(135deg, var(--blue), var(--purple));
             --main-grad-h: linear-gradient(90deg, var(--blue), var(--purple));
@@ -205,7 +213,7 @@
         }
 
         .nav-pill {
-            background: rgba(255, 255, 255, 0.82);
+            background: rgba(255, 255, 255, 0.84);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             border: 1px solid var(--border);
@@ -219,7 +227,7 @@
         }
 
         body.dark-theme .nav-pill {
-            background: rgba(18, 22, 44, 0.82);
+            background: rgba(18, 22, 44, 0.84);
         }
 
         .brand {
@@ -298,7 +306,7 @@
 
         .theme-toggle:hover {
             border-color: var(--pink);
-            color: var(--pink);
+            color: var(--pink-dark);
         }
 
         body.dark-theme .theme-toggle:hover {
@@ -327,7 +335,7 @@
             font-weight: 800;
             letter-spacing: 0.16em;
             text-transform: uppercase;
-            color: var(--pink);
+            color: var(--pink-dark);
             margin-bottom: 6px;
             display: inline-flex;
             align-items: center;
@@ -787,11 +795,15 @@
         .stat-num {
             font-size: 1.12rem;
             font-weight: 900;
+            color: var(--blue-dark);
+        }
+
+        body.dark-theme .stat-num {
             color: var(--blue);
         }
 
         .stat-box:nth-child(even) .stat-num {
-            color: var(--pink);
+            color: var(--pink-dark);
         }
 
         body.dark-theme .stat-box:nth-child(even) .stat-num {
@@ -837,6 +849,7 @@
             color: #111324;
         }
 
+        /* ========== 1. 技能區配色 ========== */
         .skills-wrap {
             padding: 30px;
         }
@@ -866,38 +879,70 @@
             width: 8px;
             height: 8px;
             border-radius: 50%;
+        }
+
+        .skill-pill[data-domain="code"] .skill-dot {
             background: var(--blue);
+        }
+
+        .skill-pill[data-domain="code"]:hover {
+            transform: translateY(-3px);
+            border-color: var(--blue);
+            background: var(--blue-soft);
+            color: var(--blue-dark);
+        }
+
+        body.dark-theme .skill-pill[data-domain="code"]:hover {
+            color: var(--blue);
         }
 
         .skill-pill[data-domain="maker"] .skill-dot {
             background: var(--pink);
         }
 
-        body.dark-theme .skill-pill[data-domain="maker"] .skill-dot {
-            background: var(--purple);
-        }
-
-        .skill-pill[data-domain="leadership"] .skill-dot {
-            background: var(--pink);
-        }
-
-        .skill-pill.dimmed {
-            opacity: 0.28;
-        }
-
-        .skill-pill:hover {
+        .skill-pill[data-domain="maker"]:hover {
             transform: translateY(-3px);
             border-color: var(--pink);
             background: var(--pink-soft);
             color: var(--pink-dark);
         }
 
-        body.dark-theme .skill-pill:hover {
+        body.dark-theme .skill-pill[data-domain="maker"] .skill-dot {
+            background: var(--pink);
+        }
+
+        body.dark-theme .skill-pill[data-domain="maker"]:hover {
+            border-color: var(--pink);
+            background: var(--pink-soft);
+            color: var(--pink-dark);
+        }
+
+        .skill-pill[data-domain="leadership"] .skill-dot {
+            background: var(--purple);
+        }
+
+        .skill-pill[data-domain="leadership"]:hover {
+            transform: translateY(-3px);
+            border-color: var(--purple);
+            background: var(--purple-soft);
+            color: var(--purple-dark);
+        }
+
+        body.dark-theme .skill-pill[data-domain="leadership"] .skill-dot {
+            background: var(--purple);
+        }
+
+        body.dark-theme .skill-pill[data-domain="leadership"]:hover {
             border-color: var(--purple);
             background: var(--purple-soft);
             color: var(--purple);
         }
 
+        .skill-pill.dimmed {
+            opacity: 0.26;
+        }
+
+        /* ========== 2. 經歷時間軸配色 ========== */
         .timeline-list {
             position: relative;
             display: flex;
@@ -945,21 +990,27 @@
             border-color: var(--pink);
         }
 
-        body.dark-theme .timeline-card::after {
+        .timeline-card[data-stage="senior"]::after {
             border-color: var(--purple);
         }
 
-        body.dark-theme .timeline-card[data-stage="college"]::after {
+        .timeline-card[data-stage="college"]::after {
             border-color: var(--blue);
         }
 
-        .timeline-card:hover::after {
+        .timeline-card[data-stage="junior"]:hover::after {
             transform: scale(1.25);
             background: var(--pink);
         }
 
-        body.dark-theme .timeline-card:hover::after {
+        .timeline-card[data-stage="senior"]:hover::after {
+            transform: scale(1.25);
             background: var(--purple);
+        }
+
+        .timeline-card[data-stage="college"]:hover::after {
+            transform: scale(1.25);
+            background: var(--blue);
         }
 
         .timeline-top {
@@ -982,18 +1033,17 @@
             color: var(--blue-dark);
         }
 
-        body.dark-theme .timeline-stage {
-            background: var(--purple-soft);
-            color: var(--purple);
-        }
-
         .timeline-card[data-stage="junior"] .timeline-stage {
             background: var(--pink-soft);
             color: var(--pink-dark);
         }
 
-        body.dark-theme .timeline-card[data-stage="junior"] .timeline-stage {
+        .timeline-card[data-stage="senior"] .timeline-stage {
             background: var(--purple-soft);
+            color: var(--purple-dark);
+        }
+
+        body.dark-theme .timeline-card[data-stage="senior"] .timeline-stage {
             color: var(--purple);
         }
 
@@ -1003,7 +1053,6 @@
         }
 
         body.dark-theme .timeline-card[data-stage="college"] .timeline-stage {
-            background: var(--blue-soft);
             color: var(--blue);
         }
 
@@ -1044,6 +1093,7 @@
             border: 1px solid var(--border);
         }
 
+        /* ========== 3. 專案作品集配色 ========== */
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -1068,6 +1118,14 @@
             right: 0;
             height: 4px;
             background: var(--main-grad-h);
+        }
+
+        .project-card[data-category="iot"] .project-top-bar {
+            background: linear-gradient(90deg, var(--pink), var(--purple));
+        }
+
+        .project-card[data-category="medical"] .project-top-bar {
+            background: linear-gradient(90deg, var(--blue), var(--purple));
         }
 
         .project-meta {
@@ -1104,9 +1162,22 @@
             color: var(--pink-dark);
         }
 
-        body.dark-theme .project-card[data-category="competition"] .project-category {
+        .project-card[data-category="iot"] .project-category {
             background: var(--purple-soft);
+            color: var(--purple-dark);
+        }
+
+        body.dark-theme .project-card[data-category="iot"] .project-category {
             color: var(--purple);
+        }
+
+        .project-card[data-category="medical"] .project-category {
+            background: var(--blue-soft);
+            color: var(--blue-dark);
+        }
+
+        body.dark-theme .project-card[data-category="medical"] .project-category {
+            color: var(--blue);
         }
 
         .favorite-tag {
@@ -1153,18 +1224,37 @@
             border: 1px solid var(--border);
         }
 
-        body.dark-theme .project-role {
+        .project-card[data-category="competition"] .project-role {
+            background: var(--pink-soft);
+            border-color: rgba(235, 122, 169, 0.28);
+        }
+
+        .project-card[data-category="iot"] .project-role {
             background: var(--purple-soft);
+            border-color: rgba(157, 130, 245, 0.28);
         }
 
         .project-role strong {
-            color: var(--pink-dark);
+            color: var(--blue-dark);
         }
 
         body.dark-theme .project-role strong {
+            color: var(--blue);
+        }
+
+        .project-card[data-category="competition"] .project-role strong {
+            color: var(--pink-dark);
+        }
+
+        .project-card[data-category="iot"] .project-role strong {
+            color: var(--purple-dark);
+        }
+
+        body.dark-theme .project-card[data-category="iot"] .project-role strong {
             color: var(--purple);
         }
 
+        /* ========== 4. 獎項證照配色 ========== */
         .honors-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -1854,7 +1944,7 @@
                     <div>
                         <div class="project-meta">
                             <div class="project-badges">
-                                <span class="project-category">高一（2023–2024）｜第 16 屆生活科技學藝競賽</span>
+                                <span class="project-category">高一｜第 16 屆生活科技學藝競賽</span>
                                 <span class="favorite-tag">印象最深作品</span>
                             </div>
                             <span class="project-index">02</span>
@@ -1873,7 +1963,7 @@
                     <div class="project-top-bar"></div>
                     <div>
                         <div class="project-meta">
-                            <span class="project-category">高一（2023–2024）｜台灣仿生設計競賽</span>
+                            <span class="project-category">高一｜台灣仿生設計競賽</span>
                             <span class="project-index">03</span>
                         </div>
                         <h3 class="project-title">仿生水土石流攔截裝置</h3>
@@ -1890,7 +1980,7 @@
                     <div class="project-top-bar"></div>
                     <div>
                         <div class="project-meta">
-                            <span class="project-category">高二（2024–2025）｜全國自走車競賽</span>
+                            <span class="project-category">高二｜全國自走車競賽</span>
                             <span class="project-index">04</span>
                         </div>
                         <h3 class="project-title">自主循跡與避障自走車</h3>
@@ -1948,67 +2038,67 @@
 
             <div class="honors-grid">
                 <article class="glass-card honor-card reveal">
-                    <span class="honor-badge">國中｜110 學年度</span>
+                    <span class="honor-badge pink-or-purple">國中</span>
                     <h3 class="honor-title">110 學年度全國學生音樂比賽</h3>
                     <p class="honor-sub">行進管樂國中團體組 71 人以上「特優」</p>
                 </article>
 
                 <article class="glass-card honor-card reveal">
-                    <span class="honor-badge">高一｜2023–2024</span>
+                    <span class="honor-badge">高一</span>
                     <h3 class="honor-title">Bebras 國際運算思維挑戰賽 Junior 組</h3>
                     <p class="honor-sub">全國 PR 94</p>
                 </article>
 
                 <article class="glass-card honor-card reveal">
-                    <span class="honor-badge pink-or-purple">高一｜2023–2024</span>
+                    <span class="honor-badge pink-or-purple">高一</span>
                     <h3 class="honor-title">第 16 屆生活科技學藝競賽 高中職組</h3>
                     <p class="honor-sub">獲「佳作」與「精英銅獎」</p>
                 </article>
 
                 <article class="glass-card honor-card reveal">
-                    <span class="honor-badge">高一｜2023–2024</span>
+                    <span class="honor-badge">高一</span>
                     <h3 class="honor-title">2024 台灣仿生設計競賽 高中職組</h3>
                     <p class="honor-sub">全國第二名</p>
                 </article>
 
                 <article class="glass-card honor-card reveal">
-                    <span class="honor-badge pink-or-purple">高二｜2024–2025</span>
+                    <span class="honor-badge pink-or-purple">高二</span>
                     <h3 class="honor-title">2024 青年程式設計競賽 全國自走車競賽</h3>
                     <p class="honor-sub">高中職開放車型組全國第二名</p>
                 </article>
 
                 <article class="glass-card honor-card reveal">
-                    <span class="honor-badge pink-or-purple">高二｜2024–2025</span>
+                    <span class="honor-badge">高二</span>
                     <h3 class="honor-title">高二下自走車課程</h3>
                     <p class="honor-sub">班排第一</p>
                 </article>
 
                 <article class="glass-card honor-card reveal">
-                    <span class="honor-badge pink-or-purple">高二｜2024–2025</span>
+                    <span class="honor-badge pink-or-purple">高二</span>
                     <h3 class="honor-title">GoSTEAM 自造之星競賽 高中組</h3>
                     <p class="honor-sub">高中組優勝</p>
                 </article>
 
                 <article class="glass-card honor-card reveal">
-                    <span class="honor-badge pink-or-purple">高二｜2024–2025</span>
+                    <span class="honor-badge">高二</span>
                     <h3 class="honor-title">中學生網站小論文寫作比賽</h3>
                     <p class="honor-sub">第 1140315 梯次優等</p>
                 </article>
 
                 <article class="glass-card honor-card reveal">
-                    <span class="honor-badge pink-or-purple">高二｜2024–2025</span>
+                    <span class="honor-badge pink-or-purple">高二</span>
                     <h3 class="honor-title">第十二屆捷運盃高中校際小論文暨專題發表會</h3>
                     <p class="honor-sub">海報組參與發表</p>
                 </article>
 
                 <article class="glass-card honor-card reveal">
-                    <span class="honor-badge">高三｜2025–2026</span>
+                    <span class="honor-badge">高三</span>
                     <h3 class="honor-title">特殊選才錄取 6 校系</h3>
                     <p class="honor-sub">中教大資工、長庚資管、高醫醫管暨醫資、中山醫醫資、世新資管 AI 組、輔仁醫資</p>
                 </article>
 
                 <article class="glass-card honor-card reveal">
-                    <span class="honor-badge">大一｜2026–至今</span>
+                    <span class="honor-badge pink-or-purple">大一</span>
                     <h3 class="honor-title">醫學資訊管理師證照</h3>
                     <p class="honor-sub">通過醫學資訊管理師考試</p>
                 </article>
