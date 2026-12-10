@@ -502,7 +502,6 @@
             gap: 18px;
         }
 
-        /* 標準線位置與樣式維持不動 */
         .sidebar-header {
             padding: 0 6px 16px;
             border-bottom: 1px dashed var(--border);
@@ -521,7 +520,6 @@
             color: var(--purple);
         }
 
-        /* SELINA LIU 單行不換行，移除右邊方點並保持左右平衡 */
         .brand {
             width: 100%;
             font-size: 1.12rem;
@@ -753,7 +751,7 @@
             text-align: center;
         }
 
-        /* 主內容區在側欄右側剩餘空間內置中，不再偏左造成右側空曠 */
+        /* 主內容區在側欄右側剩餘空間內置中 */
         .container {
             position: relative;
             z-index: 1;
@@ -798,7 +796,6 @@
             border-radius: 1px;
         }
 
-        /* 大標容器：大標改用爪子圖示，小標維持原本字體與樣式 */
         .section-title {
             display: flex;
             align-items: baseline;
@@ -842,20 +839,6 @@
             padding: 3px 11px;
             border-radius: 999px;
             line-height: 1.5;
-        }
-
-        .section-sub {
-            color: var(--ink-sub);
-            font-size: 0.96rem;
-            line-height: 1.75;
-            margin-top: 8px;
-            background: var(--surface);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
         }
 
         .glass-card {
@@ -1443,7 +1426,7 @@
             display: none;
         }
 
-        /* 時間軸左側節點：放大並優化比例的可愛小爪印 */
+        /* 時間軸左側節點：可愛小爪印 */
         .timeline-card::after {
             content: "";
             position: absolute;
@@ -1767,6 +1750,18 @@
             gap: 10px;
         }
 
+        .honor-card.hidden {
+            display: none;
+        }
+
+        .honor-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
         .honor-badge {
             display: inline-block;
             width: fit-content;
@@ -1790,6 +1785,12 @@
         body.dark-theme .honor-badge.pink-or-purple {
             background: var(--purple-soft);
             color: var(--purple);
+        }
+
+        .honor-kind {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--ink-muted);
         }
 
         .honor-title {
@@ -2083,7 +2084,7 @@
                             stroke-linecap="round" />
                     </svg>
                 </span>
-                <!-- 虎斑小貓（帶三角耳、粉紅內耳、額頭三道虎斑紋、鬍鬚與貓嘴） -->
+                <!-- 虎斑小貓 -->
                 <span class="intro-icon-badge">
                     <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
                         <path
@@ -2188,7 +2189,6 @@
             <path d="M13 54C26 41 39 28 51 17" stroke="#5c98f2" stroke-width="1.5" stroke-linecap="round" />
         </svg>
 
-        <!-- 背景左側漂浮虎斑小貓 -->
         <svg class="decor-item decor-item--drift" style="top: 41%; left: 3%; width: 82px; animation-delay: 2.6s;"
             viewBox="0 0 84 84" fill="none">
             <path
@@ -2366,9 +2366,9 @@
                             </button>
                         </div>
                         <ul class="sub-nav-list">
-                            <li><a href="#honors" class="sub-nav-link" data-sub-target="#honors">競賽獎項</a></li>
-                            <li><a href="#honors" class="sub-nav-link" data-sub-target="#honors">專業證照</a></li>
-                            <li><a href="#honors" class="sub-nav-link" data-sub-target="#honors">特殊選才</a></li>
+                            <li><a href="#honors" class="sub-nav-link" data-honor-jump="award">競賽獎項</a></li>
+                            <li><a href="#honors" class="sub-nav-link" data-honor-jump="cert">專業證照</a></li>
+                            <li><a href="#honors" class="sub-nav-link" data-honor-jump="admission">特殊選才</a></li>
                         </ul>
                     </li>
                 </ul>
@@ -2546,7 +2546,6 @@
                     </span>
                     <span class="section-sub-inline">程式 × 硬體 × 領導</span>
                 </h2>
-                <p class="section-sub">可依領域高亮篩選，涵蓋程式開發、硬體實作與團隊研究。</p>
             </div>
 
             <div class="filter-bar" role="group" aria-label="技能領域高亮">
@@ -2601,7 +2600,6 @@
                     </span>
                     <span class="section-sub-inline">國中 → 高中 → 大一</span>
                 </h2>
-                <p class="section-sub">依時間先後整理從國中、萬芳高中數位學習實驗班到輔仁大一的經歷。</p>
             </div>
 
             <div class="filter-bar" role="group" aria-label="求學階段篩選">
@@ -2737,7 +2735,6 @@
                     </span>
                     <span class="section-sub-inline">智慧醫療 × 物聯網 × 競賽實作</span>
                 </h2>
-                <p class="section-sub">依時間先後排列代表專題與實作成果。</p>
             </div>
 
             <div class="filter-bar" role="group" aria-label="作品分類篩選">
@@ -2899,72 +2896,120 @@
                     </span>
                     <span class="section-sub-inline">獎項 × 證照 × 特殊選才</span>
                 </h2>
-                <p class="section-sub">依時間先後排列，每張卡片獨立呈現單一項目。</p>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="獎項與證照分類篩選">
+                <button type="button" class="filter-btn active" data-honor-filter="all">全部紀錄 (12)</button>
+                <button type="button" class="filter-btn" data-honor-filter="award">競賽獎項 (9)</button>
+                <button type="button" class="filter-btn" data-honor-filter="cert">專業證照 (2)</button>
+                <button type="button" class="filter-btn" data-honor-filter="admission">特殊選才 (1)</button>
             </div>
 
             <div class="honors-grid">
-                <article class="glass-card honor-card reveal">
-                    <span class="honor-badge pink-or-purple">國中</span>
+                <article class="glass-card honor-card reveal" data-honor-type="cert">
+                    <div class="honor-meta-row">
+                        <span class="honor-badge">國前</span>
+                        <span class="honor-kind">專業證照</span>
+                    </div>
+                    <h3 class="honor-title">Microsoft Technology Associate (MTA)</h3>
+                    <p class="honor-sub">Python 程式設計國際認證（97 分）</p>
+                </article>
+
+                <article class="glass-card honor-card reveal" data-honor-type="award">
+                    <div class="honor-meta-row">
+                        <span class="honor-badge pink-or-purple">國中</span>
+                        <span class="honor-kind">競賽獎項</span>
+                    </div>
                     <h3 class="honor-title">110 學年度全國學生音樂比賽</h3>
                     <p class="honor-sub">行進管樂國中團體組 71 人以上「特優」</p>
                 </article>
 
-                <article class="glass-card honor-card reveal">
-                    <span class="honor-badge">高一</span>
+                <article class="glass-card honor-card reveal" data-honor-type="award">
+                    <div class="honor-meta-row">
+                        <span class="honor-badge">高一</span>
+                        <span class="honor-kind">競賽獎項</span>
+                    </div>
                     <h3 class="honor-title">Bebras 國際運算思維挑戰賽 Junior 組</h3>
                     <p class="honor-sub">全國 PR 94</p>
                 </article>
 
-                <article class="glass-card honor-card reveal">
-                    <span class="honor-badge pink-or-purple">高一</span>
+                <article class="glass-card honor-card reveal" data-honor-type="award">
+                    <div class="honor-meta-row">
+                        <span class="honor-badge pink-or-purple">高一</span>
+                        <span class="honor-kind">競賽獎項</span>
+                    </div>
                     <h3 class="honor-title">第 16 屆生活科技學藝競賽 高中職組</h3>
                     <p class="honor-sub">獲「佳作」與「菁英銅獎」</p>
                 </article>
 
-                <article class="glass-card honor-card reveal">
-                    <span class="honor-badge">高一</span>
+                <article class="glass-card honor-card reveal" data-honor-type="award">
+                    <div class="honor-meta-row">
+                        <span class="honor-badge">高一</span>
+                        <span class="honor-kind">競賽獎項</span>
+                    </div>
                     <h3 class="honor-title">2024 台灣仿生設計競賽 高中職組</h3>
                     <p class="honor-sub">全國第二名</p>
                 </article>
 
-                <article class="glass-card honor-card reveal">
-                    <span class="honor-badge pink-or-purple">高二</span>
+                <article class="glass-card honor-card reveal" data-honor-type="award">
+                    <div class="honor-meta-row">
+                        <span class="honor-badge pink-or-purple">高二</span>
+                        <span class="honor-kind">競賽獎項</span>
+                    </div>
                     <h3 class="honor-title">2024 青年程式設計競賽 全國自走車競賽</h3>
                     <p class="honor-sub">高中職開放車型組全國第二名</p>
                 </article>
 
-                <article class="glass-card honor-card reveal">
-                    <span class="honor-badge">高二</span>
+                <article class="glass-card honor-card reveal" data-honor-type="award">
+                    <div class="honor-meta-row">
+                        <span class="honor-badge">高二</span>
+                        <span class="honor-kind">競賽獎項</span>
+                    </div>
                     <h3 class="honor-title">高二下自走車課程</h3>
                     <p class="honor-sub">班排第一</p>
                 </article>
 
-                <article class="glass-card honor-card reveal">
-                    <span class="honor-badge pink-or-purple">高二</span>
+                <article class="glass-card honor-card reveal" data-honor-type="award">
+                    <div class="honor-meta-row">
+                        <span class="honor-badge pink-or-purple">高二</span>
+                        <span class="honor-kind">競賽獎項</span>
+                    </div>
                     <h3 class="honor-title">GoSTEAM 自造之星競賽 高中組</h3>
                     <p class="honor-sub">高中組優勝</p>
                 </article>
 
-                <article class="glass-card honor-card reveal">
-                    <span class="honor-badge">高二</span>
+                <article class="glass-card honor-card reveal" data-honor-type="award">
+                    <div class="honor-meta-row">
+                        <span class="honor-badge">高二</span>
+                        <span class="honor-kind">競賽獎項</span>
+                    </div>
                     <h3 class="honor-title">中學生網站小論文寫作比賽</h3>
                     <p class="honor-sub">第 1140315 梯次優等</p>
                 </article>
 
-                <article class="glass-card honor-card reveal">
-                    <span class="honor-badge pink-or-purple">高二</span>
+                <article class="glass-card honor-card reveal" data-honor-type="award">
+                    <div class="honor-meta-row">
+                        <span class="honor-badge pink-or-purple">高二</span>
+                        <span class="honor-kind">競賽獎項</span>
+                    </div>
                     <h3 class="honor-title">第十二屆捷運盃高中校際小論文暨專題發表會</h3>
                     <p class="honor-sub">海報組參與發表</p>
                 </article>
 
-                <article class="glass-card honor-card reveal">
-                    <span class="honor-badge">高三</span>
+                <article class="glass-card honor-card reveal" data-honor-type="admission">
+                    <div class="honor-meta-row">
+                        <span class="honor-badge">高三</span>
+                        <span class="honor-kind">特殊選才</span>
+                    </div>
                     <h3 class="honor-title">特殊選才錄取 6 校系</h3>
                     <p class="honor-sub">中教大資工、長庚資管、高醫醫管暨醫資、中山醫醫資、世新資管人工智慧暨科技傳播組、輔仁醫資</p>
                 </article>
 
-                <article class="glass-card honor-card reveal">
-                    <span class="honor-badge pink-or-purple">大一</span>
+                <article class="glass-card honor-card reveal" data-honor-type="cert">
+                    <div class="honor-meta-row">
+                        <span class="honor-badge pink-or-purple">大一</span>
+                        <span class="honor-kind">專業證照</span>
+                    </div>
                     <h3 class="honor-title">醫學資訊管理師證照</h3>
                     <p class="honor-sub">通過醫學資訊管理師考試</p>
                 </article>
@@ -3193,6 +3238,7 @@
 
         const funFacts = [
             '國中管樂團長笛手 ＆ 樂旗隊指揮',
+            '國前取得 Python MTA 認證（97 分）',
             '從國一一路當英文小老師到高三',
             '高一 Bebras Junior 全國 PR 94',
             '高一第 16 屆生活科技學藝競賽佳作 ＆ 菁英銅獎',
@@ -3311,6 +3357,25 @@
             btn.addEventListener('click', () => setProjectFilter(btn.dataset.projectFilter));
         });
 
+        const honorBtns = document.querySelectorAll('[data-honor-filter]');
+        const honorCards = document.querySelectorAll('.honor-card');
+
+        function setHonorFilter(honorType) {
+            honorBtns.forEach((b) => b.classList.toggle('active', b.dataset.honorFilter === honorType));
+            honorCards.forEach((card) => {
+                const match = honorType === 'all' || card.dataset.honorType === honorType;
+                card.classList.toggle('hidden', !match);
+                if (match) {
+                    card.classList.add('visible');
+                }
+            });
+            updateScrollState();
+        }
+
+        honorBtns.forEach((btn) => {
+            btn.addEventListener('click', () => setHonorFilter(btn.dataset.honorFilter));
+        });
+
         const subNavLinks = document.querySelectorAll('.sub-nav-link');
         subNavLinks.forEach((link) => {
             link.addEventListener('click', (e) => {
@@ -3327,6 +3392,9 @@
                 } else if (link.dataset.projectJump) {
                     setProjectFilter(link.dataset.projectJump);
                     scrollToTarget('#projects');
+                } else if (link.dataset.honorJump) {
+                    setHonorFilter(link.dataset.honorJump);
+                    scrollToTarget('#honors');
                 } else if (link.dataset.subTarget) {
                     scrollToTarget(link.dataset.subTarget);
                 }
