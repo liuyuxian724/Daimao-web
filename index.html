@@ -170,9 +170,9 @@
             background-color: var(--bg-base);
             background-image: var(--bg-layers);
             background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px, 100% 100%;
-            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-                visibility 0.65s;
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0.75s;
         }
 
         .intro-overlay.is-done {
@@ -183,8 +183,8 @@
         }
 
         .intro-card {
-            width: min(420px, 92vw);
-            padding: 32px 28px;
+            width: min(430px, 92vw);
+            padding: 34px 28px;
             border-radius: 26px;
             background: var(--surface-strong);
             backdrop-filter: blur(12px);
@@ -192,7 +192,7 @@
             border: 2px solid var(--border-strong);
             box-shadow: var(--shadow-lg);
             text-align: center;
-            animation: introCardPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation: introCardPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         @keyframes introCardPop {
@@ -212,29 +212,29 @@
             align-items: center;
             justify-content: center;
             gap: 14px;
-            margin-bottom: 16px;
+            margin-bottom: 18px;
         }
 
         .intro-icon-badge {
-            width: 44px;
-            height: 44px;
-            border-radius: 14px;
+            width: 48px;
+            height: 48px;
+            border-radius: 15px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             background: var(--blue-soft);
             border: 1px solid var(--border);
-            animation: introBounce 1.1s ease-in-out infinite;
+            animation: introBounce 1.2s ease-in-out infinite;
         }
 
         .intro-icon-badge:nth-child(2) {
             background: var(--pink-soft);
-            animation-delay: 0.16s;
+            animation-delay: 0.18s;
         }
 
         .intro-icon-badge:nth-child(3) {
             background: var(--purple-soft);
-            animation-delay: 0.32s;
+            animation-delay: 0.36s;
         }
 
         @keyframes introBounce {
@@ -272,7 +272,7 @@
         .intro-sub {
             font-size: 0.88rem;
             color: var(--ink-sub);
-            margin-bottom: 20px;
+            margin-bottom: 22px;
         }
 
         .intro-bar-track {
@@ -290,7 +290,7 @@
             width: 0%;
             border-radius: 4px;
             background: var(--main-grad-h);
-            transition: width 0.12s linear;
+            transition: width 0.16s ease-out;
         }
 
         .intro-status-row {
@@ -977,8 +977,8 @@
         }
 
         .pet-badge svg {
-            width: 24px;
-            height: 24px;
+            width: 26px;
+            height: 26px;
         }
 
         .pet-badge--cat {
@@ -1720,8 +1720,9 @@
     <div class="intro-overlay" id="introOverlay" role="dialog" aria-label="網頁進場動畫">
         <div class="intro-card">
             <div class="intro-icons" aria-hidden="true">
+                <!-- 羽毛 -->
                 <span class="intro-icon-badge">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
                         <path
                             d="M20.6 3.4C15.2 3.2 9.8 6 7 11.2C5.6 13.8 4.8 16.2 4.4 18.2L6.6 18.8C8.8 18.4 11.8 17.4 14.8 15.4L13.5 13.4L16.4 13.8C19.4 11.4 20.9 7.6 20.6 3.4Z"
                             fill="#cfe2ff" stroke="#5c98f2" stroke-width="1.6" stroke-linejoin="round" />
@@ -1729,19 +1730,36 @@
                             stroke-linecap="round" />
                     </svg>
                 </span>
+                <!-- 虎斑小貓（帶三角耳、粉紅內耳、額頭三道虎斑紋、鬍鬚與貓嘴） -->
                 <span class="intro-icon-badge">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <!-- 貓頭與尖三角貓耳 -->
                         <path
-                            d="M5.5 10L4.5 5.5L9 7.5C10 7.1 11 7 12 7C13 7 14 7.1 15 7.5L19.5 5.5L18.5 10C19.8 11.2 20.5 12.8 20.5 14.5C20.5 17.8 16.9 20 12 20C7.1 20 3.5 17.8 3.5 14.5C3.5 12.8 4.2 11.2 5.5 10Z"
-                            fill="#ffffff" stroke="#e0639b" stroke-width="1.8" stroke-linejoin="round" />
-                        <circle cx="9.5" cy="13.5" r="1.25" fill="#4a3b52" />
-                        <circle cx="14.5" cy="13.5" r="1.25" fill="#4a3b52" />
-                        <path d="M11.3 15.6L12 16.3L12.7 15.6" stroke="#e0639b" stroke-width="1.6"
-                            stroke-linecap="round" stroke-linejoin="round" />
+                            d="M6.2 12.2L5.2 4.8L10.6 8.3C11.7 8.0 12.8 7.8 14 7.8C15.2 7.8 16.3 8.0 17.4 8.3L22.8 4.8L21.8 12.2C23.1 13.5 23.8 15.1 23.8 16.8C23.8 20.4 19.6 23.0 14 23.0C8.4 23.0 4.2 20.4 4.2 16.8C4.2 15.1 4.9 13.5 6.2 12.2Z"
+                            fill="#ffffff" stroke="#e0639b" stroke-width="1.7" stroke-linejoin="round" />
+                        <!-- 粉紅內耳 -->
+                        <path d="M7.1 10.6L6.6 6.8L9.6 8.8Z" fill="#ffb6d6" />
+                        <path d="M20.9 10.6L21.4 6.8L18.4 8.8Z" fill="#ffb6d6" />
+                        <!-- 額頭虎斑三條紋 -->
+                        <path d="M14 8.2V11.2M11.6 8.7L12.1 10.9M16.4 8.7L15.9 10.9" stroke="#f28ab8" stroke-width="1.4"
+                            stroke-linecap="round" />
+                        <!-- 眼睛 -->
+                        <ellipse cx="10.4" cy="14.8" rx="1.35" ry="1.65" fill="#3a2f45" />
+                        <ellipse cx="17.6" cy="14.8" rx="1.35" ry="1.65" fill="#3a2f45" />
+                        <circle cx="10.0" cy="14.3" r="0.45" fill="#ffffff" />
+                        <circle cx="17.2" cy="14.3" r="0.45" fill="#ffffff" />
+                        <!-- 小粉鼻與 ω 貓嘴 -->
+                        <path d="M13.1 17.0H14.9L14 18.0L13.1 17.0Z" fill="#ff7eb6" />
+                        <path d="M11.9 18.9C12.5 19.6 13.5 19.5 14 18.4C14.5 19.5 15.5 19.6 16.1 18.9" stroke="#e0639b"
+                            stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                        <!-- 左右貓鬍鬚 -->
+                        <path d="M2.2 15.3L6.2 16.1M2.4 18.1L6.2 17.7M25.8 15.3L21.8 16.1M25.6 18.1L21.8 17.7"
+                            stroke="#e0639b" stroke-width="1.3" stroke-linecap="round" />
                     </svg>
                 </span>
+                <!-- 狗掌印 -->
                 <span class="intro-icon-badge">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
                         <path
                             d="M12 12.5C9.3 12.5 7.2 14.6 7.2 17.2C7.2 19.1 8.9 20.3 10.7 19.8C11.5 19.6 12.5 19.6 13.3 19.8C15.1 20.3 16.8 19.1 16.8 17.2C16.8 14.6 14.7 12.5 12 12.5Z"
                             fill="#9d82f5" />
@@ -1823,13 +1841,24 @@
             <path d="M13 54C26 41 39 28 51 17" stroke="#5c98f2" stroke-width="1.5" stroke-linecap="round" />
         </svg>
 
-        <svg class="decor-item decor-item--drift" style="top: 41%; left: 2.2%; width: 78px; animation-delay: 2.6s;"
-            viewBox="0 0 80 80" fill="none">
+        <!-- 背景左側漂浮虎斑小貓（含三角內耳、虎斑紋、鬍鬚與毛線球） -->
+        <svg class="decor-item decor-item--drift" style="top: 41%; left: 2.2%; width: 82px; animation-delay: 2.6s;"
+            viewBox="0 0 84 84" fill="none">
             <path
-                d="M18 30L15 16L27 23C30 22 33 21.5 36 21.5C39 21.5 42 22 45 23L57 16L54 30C57.5 33.5 59 38 59 43C59 52 50 57 36 57C22 57 13 52 13 43C13 38 14.5 33.5 18 30Z"
-                fill="#ffe5f0" fill-opacity="0.78" stroke="#e586b1" stroke-width="1.7" stroke-linejoin="round" />
-            <circle cx="56" cy="58" r="7.5" fill="#c7deff" fill-opacity="0.82" stroke="#5c98f2" stroke-width="1.6" />
-            <path d="M50.5 55.5C54 58 58.5 57.5 62.5 55M52 63.5C56 61.5 60 62 63 63.5" stroke="#5c98f2"
+                d="M18 31L14 14L27 22.5C30 21.5 33 21 36 21C39 21 42 21.5 45 22.5L58 14L54 31C57.5 34.5 59.5 39 59.5 44C59.5 53.5 50 58.5 36 58.5C22 58.5 12.5 53.5 12.5 44C12.5 39 14.5 34.5 18 31Z"
+                fill="#ffe8f2" fill-opacity="0.85" stroke="#e586b1" stroke-width="1.7" stroke-linejoin="round" />
+            <!-- 粉紅內耳 -->
+            <path d="M19.5 27.5L17.5 18.5L25.5 23.5Z" fill="#f9b5d3" />
+            <path d="M52.5 27.5L54.5 18.5L46.5 23.5Z" fill="#f9b5d3" />
+            <!-- 額頭虎斑三條紋 -->
+            <path d="M36 22V29M30.5 23.2L31.5 28.2M41.5 23.2L40.5 28.2" stroke="#e586b1" stroke-width="1.7"
+                stroke-linecap="round" />
+            <!-- 兩側貓鬍鬚 -->
+            <path d="M7 39L16 41M7.5 45.5L16 44.5M65 39L56 41M64.5 45.5L56 44.5" stroke="#e586b1" stroke-width="1.5"
+                stroke-linecap="round" />
+            <!-- 小毛線球 -->
+            <circle cx="58" cy="60" r="8" fill="#c7deff" fill-opacity="0.86" stroke="#5c98f2" stroke-width="1.6" />
+            <path d="M52 57.5C56 60 60.5 59.5 64.5 57M53.5 65.5C57.5 63.5 61.5 64 65 65.5" stroke="#5c98f2"
                 stroke-width="1.3" stroke-linecap="round" />
         </svg>
 
@@ -2014,14 +2043,25 @@
 
                     <div class="pet-charm-strip" aria-label="個人特色標籤">
                         <span class="pet-badge pet-badge--cat" aria-hidden="true">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <!-- 重新繪製虎斑小貓徽章 -->
+                            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
                                 <path
-                                    d="M5.5 10L4.5 5.5L9 7.5C10 7.1 11 7 12 7C13 7 14 7.1 15 7.5L19.5 5.5L18.5 10C19.8 11.2 20.5 12.8 20.5 14.5C20.5 17.8 16.9 20 12 20C7.1 20 3.5 17.8 3.5 14.5C3.5 12.8 4.2 11.2 5.5 10Z"
-                                    fill="#ffffff" stroke="#e0639b" stroke-width="1.8" stroke-linejoin="round" />
-                                <circle cx="9.5" cy="13.5" r="1.25" fill="#4a3b52" />
-                                <circle cx="14.5" cy="13.5" r="1.25" fill="#4a3b52" />
-                                <path d="M11.3 15.6L12 16.3L12.7 15.6" stroke="#e0639b" stroke-width="1.6"
-                                    stroke-linecap="round" stroke-linejoin="round" />
+                                    d="M6.2 12.2L5.2 4.8L10.6 8.3C11.7 8.0 12.8 7.8 14 7.8C15.2 7.8 16.3 8.0 17.4 8.3L22.8 4.8L21.8 12.2C23.1 13.5 23.8 15.1 23.8 16.8C23.8 20.4 19.6 23.0 14 23.0C8.4 23.0 4.2 20.4 4.2 16.8C4.2 15.1 4.9 13.5 6.2 12.2Z"
+                                    fill="#ffffff" stroke="#e0639b" stroke-width="1.7" stroke-linejoin="round" />
+                                <path d="M7.1 10.6L6.6 6.8L9.6 8.8Z" fill="#ffb6d6" />
+                                <path d="M20.9 10.6L21.4 6.8L18.4 8.8Z" fill="#ffb6d6" />
+                                <path d="M14 8.2V11.2M11.6 8.7L12.1 10.9M16.4 8.7L15.9 10.9" stroke="#f28ab8"
+                                    stroke-width="1.4" stroke-linecap="round" />
+                                <ellipse cx="10.4" cy="14.8" rx="1.35" ry="1.65" fill="#3a2f45" />
+                                <ellipse cx="17.6" cy="14.8" rx="1.35" ry="1.65" fill="#3a2f45" />
+                                <circle cx="10.0" cy="14.3" r="0.45" fill="#ffffff" />
+                                <circle cx="17.2" cy="14.3" r="0.45" fill="#ffffff" />
+                                <path d="M13.1 17.0H14.9L14 18.0L13.1 17.0Z" fill="#ff7eb6" />
+                                <path d="M11.9 18.9C12.5 19.6 13.5 19.5 14 18.4C14.5 19.5 15.5 19.6 16.1 18.9"
+                                    stroke="#e0639b" stroke-width="1.4" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M2.2 15.3L6.2 16.1M2.4 18.1L6.2 17.7M25.8 15.3L21.8 16.1M25.6 18.1L21.8 17.7"
+                                    stroke="#e0639b" stroke-width="1.3" stroke-linecap="round" />
                             </svg>
                         </span>
 
@@ -2497,7 +2537,7 @@
             // 忽略無法存取 localStorage 的環境
         }
 
-        /* ================= 進場動畫控制 ================= */
+        /* ================= 進場動畫控制（延長停留至約 2.8 秒） ================= */
         const introOverlay = document.getElementById('introOverlay');
         const introBarFill = document.getElementById('introBarFill');
         const introPercentText = document.getElementById('introPercentText');
@@ -2506,7 +2546,7 @@
         let introFinished = false;
         let introTimer = null;
 
-        function finishIntro() {
+        function finishIntro(immediate = false) {
             if (introFinished) return;
             introFinished = true;
             if (introTimer) clearInterval(introTimer);
@@ -2514,11 +2554,12 @@
             if (introPercentText) introPercentText.textContent = '100%';
             if (introStatusText) introStatusText.textContent = 'READY!';
 
+            const holdDelay = immediate ? 60 : 650;
             setTimeout(() => {
                 introOverlay?.classList.add('is-done');
                 document.body.classList.remove('is-loading');
                 document.body.classList.add('is-entered');
-            }, 180);
+            }, holdDelay);
         }
 
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !introOverlay) {
@@ -2527,19 +2568,19 @@
         } else {
             let progress = 0;
             introTimer = setInterval(() => {
-                progress += Math.floor(Math.random() * 14) + 8;
+                progress += Math.floor(Math.random() * 6) + 4;
                 if (progress >= 100) {
                     progress = 100;
-                    finishIntro();
+                    finishIntro(false);
                 } else {
                     if (introBarFill) introBarFill.style.width = `${progress}%`;
                     if (introPercentText) introPercentText.textContent = `${progress}%`;
                 }
-            }, 110);
+            }, 135);
 
-            introSkipBtn?.addEventListener('click', finishIntro);
+            introSkipBtn?.addEventListener('click', () => finishIntro(true));
         }
-        /* ============================================== */
+        /* ====================================================================== */
 
         themeToggle?.addEventListener('click', () => {
             const nextDark = !document.body.classList.contains('dark-theme');
@@ -2641,7 +2682,7 @@
                 setTimeout(runTypewriter, 62);
             }
         }
-        setTimeout(runTypewriter, 2600);
+        setTimeout(runTypewriter, 3800);
 
         const funFacts = [
             '國中管樂團長笛手 ＆ 樂旗隊指揮',
