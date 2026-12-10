@@ -23,8 +23,10 @@
 
         :root {
             --bg-base: #f6f9ff;
-            --surface: rgba(255, 255, 255, 0.64);
-            --surface-strong: rgba(255, 255, 255, 0.86);
+            --bg-photo: url("374443.jpg");
+            --bg-tint: linear-gradient(155deg, rgba(245, 249, 255, 0.56) 0%, rgba(255, 248, 251, 0.56) 100%);
+            --surface: rgba(255, 255, 255, 0.72);
+            --surface-strong: rgba(255, 255, 255, 0.88);
             --ink-main: #23263d;
             --ink-sub: #4f5675;
             --ink-muted: #7c84a6;
@@ -44,29 +46,23 @@
             --main-grad: linear-gradient(135deg, var(--blue), var(--pink));
             --main-grad-h: linear-gradient(90deg, var(--blue), var(--pink));
 
-            --border: rgba(92, 152, 242, 0.25);
-            --border-strong: rgba(235, 122, 169, 0.45);
-            --shadow-sm: 0 8px 26px rgba(92, 152, 242, 0.09);
-            --shadow-lg: 0 20px 46px rgba(235, 122, 169, 0.16);
+            --border: rgba(92, 152, 242, 0.28);
+            --border-strong: rgba(235, 122, 169, 0.48);
+            --shadow-sm: 0 8px 26px rgba(92, 152, 242, 0.12);
+            --shadow-lg: 0 20px 46px rgba(235, 122, 169, 0.2);
             --radius-xl: 25px;
 
-            /* 標題專用：英文像素 Silkscreen + 繁中純正像素 Cubic 11 + DotGothic16 備援 */
+            /* 像素字體：英文 Silkscreen + 繁中 Cubic 11 + DotGothic16 備援 */
             --font-pixel: "Silkscreen", "Cubic 11", "DotGothic16", monospace;
-            /* 內文專用：清晰易讀的思源黑體 */
+            /* 內文與卡片小標題專用：清晰易讀的思源黑體 */
             --font-body: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-
-            --bg-layers:
-                radial-gradient(circle at 12% 14%, rgba(168, 208, 255, 0.6) 0%, transparent 38%),
-                radial-gradient(circle at 88% 16%, rgba(255, 212, 231, 0.54) 0%, transparent 40%),
-                radial-gradient(circle at 72% 84%, rgba(176, 215, 255, 0.52) 0%, transparent 42%),
-                radial-gradient(rgba(120, 155, 215, 0.2) 1px, transparent 1px),
-                linear-gradient(155deg, #f5f9ff 0%, #f9fbff 52%, #fff8fb 100%);
         }
 
         body.dark-theme {
             --bg-base: #0b1020;
-            --surface: rgba(18, 22, 44, 0.56);
-            --surface-strong: rgba(28, 34, 66, 0.76);
+            --bg-tint: linear-gradient(160deg, rgba(11, 16, 32, 0.64) 0%, rgba(23, 20, 41, 0.68) 100%);
+            --surface: rgba(18, 22, 44, 0.68);
+            --surface-strong: rgba(28, 34, 66, 0.84);
             --ink-main: #f6f5ff;
             --ink-sub: #c6c9e8;
             --ink-muted: #8c92bc;
@@ -86,17 +82,10 @@
             --main-grad: linear-gradient(135deg, var(--blue), var(--purple));
             --main-grad-h: linear-gradient(90deg, var(--blue), var(--purple));
 
-            --border: rgba(140, 184, 255, 0.24);
-            --border-strong: rgba(194, 168, 255, 0.44);
-            --shadow-sm: 0 10px 28px rgba(0, 0, 0, 0.38);
-            --shadow-lg: 0 24px 52px rgba(0, 0, 0, 0.56);
-
-            --bg-layers:
-                radial-gradient(circle at 15% 15%, rgba(92, 138, 242, 0.28) 0%, transparent 42%),
-                radial-gradient(circle at 86% 20%, rgba(162, 112, 245, 0.24) 0%, transparent 44%),
-                radial-gradient(circle at 65% 85%, rgba(110, 175, 255, 0.18) 0%, transparent 45%),
-                radial-gradient(rgba(165, 190, 255, 0.13) 1px, transparent 1px),
-                linear-gradient(160deg, #0b1020 0%, #12182d 52%, #171429 100%);
+            --border: rgba(140, 184, 255, 0.26);
+            --border-strong: rgba(194, 168, 255, 0.46);
+            --shadow-sm: 0 10px 28px rgba(0, 0, 0, 0.42);
+            --shadow-lg: 0 24px 52px rgba(0, 0, 0, 0.6);
         }
 
         *,
@@ -123,9 +112,11 @@
             font-family: var(--font-body);
             color: var(--ink-main);
             background-color: var(--bg-base);
-            background-image: var(--bg-layers);
-            background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px, 100% 100%;
-            background-attachment: fixed;
+            background-image: var(--bg-tint), var(--bg-photo);
+            background-size: cover, cover;
+            background-position: center center, center center;
+            background-repeat: no-repeat, no-repeat;
+            background-attachment: fixed, fixed;
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
@@ -136,8 +127,12 @@
             font-family: var(--font-body);
         }
 
-        /* ================= 標題統一像素風 ================= */
+        /* ================= 像素風指定區塊 ================= */
         .brand,
+        .nav-links a,
+        .theme-toggle,
+        .contact-btn--github,
+        .pet-charm-text,
         .intro-kicker,
         .intro-title,
         .intro-status-row,
@@ -146,15 +141,20 @@
         .hero-name,
         .typewriter-row,
         .stat-num,
-        .timeline-title,
-        .project-title,
         .project-index,
-        .honor-title,
         .footer-friends {
             font-family: var(--font-pixel);
             font-weight: 400;
             -webkit-font-smoothing: none;
             font-smooth: never;
+        }
+
+        /* 卡片內部小標題改回一般易讀字體 */
+        .timeline-title,
+        .project-title,
+        .honor-title {
+            font-family: var(--font-body);
+            font-weight: 700;
         }
 
         /* ================= 進場載入動畫 (Intro Splash) ================= */
@@ -168,8 +168,10 @@
             justify-content: center;
             padding: 24px;
             background-color: var(--bg-base);
-            background-image: var(--bg-layers);
-            background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px, 100% 100%;
+            background-image: var(--bg-tint), var(--bg-photo);
+            background-size: cover, cover;
+            background-position: center center, center center;
+            background-repeat: no-repeat, no-repeat;
             transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
                 transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
                 visibility 0.75s;
@@ -323,7 +325,6 @@
             transform: translateY(-1px);
         }
 
-        /* 進場完成後，首屏區塊依序浮現 */
         body.is-loading header.navbar,
         body.is-loading .hero-main,
         body.is-loading .hero-side {
@@ -379,8 +380,6 @@
             }
         }
 
-        /* ============================================================== */
-
         .bg-decor-layer {
             position: fixed;
             inset: 0;
@@ -391,7 +390,7 @@
 
         .decor-item {
             position: absolute;
-            opacity: 0.38;
+            opacity: 0.34;
             will-change: transform;
             animation: floatSlow 10s ease-in-out infinite;
         }
@@ -405,7 +404,7 @@
         }
 
         body.dark-theme .decor-item {
-            opacity: 0.32;
+            opacity: 0.28;
         }
 
         @keyframes floatSlow {
@@ -466,46 +465,50 @@
             transform: translateX(-50%);
             width: 100%;
             z-index: 120;
-            max-width: 1000px;
+            max-width: 1040px;
             margin: 0;
             padding: 0 18px;
         }
 
         .nav-pill {
-            background: rgba(255, 255, 255, 0.84);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border: 1px solid var(--border);
             box-shadow: var(--shadow-sm);
             border-radius: 999px;
-            padding: 10px 20px;
+            padding: 10px 22px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 14px;
         }
 
         body.dark-theme .nav-pill {
-            background: rgba(18, 22, 44, 0.84);
+            background: rgba(18, 22, 44, 0.86);
         }
 
+        /* 放大 SELINA LIU 品牌字樣 */
         .brand {
-            font-size: 0.94rem;
-            letter-spacing: 0.04em;
-            color: var(--ink-main);
+            font-size: 1.25rem;
+            letter-spacing: 0.05em;
+            background: var(--main-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 9px;
+            gap: 10px;
             flex-shrink: 0;
         }
 
         .brand-dot {
-            width: 11px;
-            height: 11px;
+            width: 12px;
+            height: 12px;
             border-radius: 2px;
             background: var(--main-grad);
             box-shadow: 0 0 0 3px var(--blue-soft);
+            flex-shrink: 0;
         }
 
         body.dark-theme .brand-dot {
@@ -529,8 +532,8 @@
         .nav-links a {
             text-decoration: none;
             color: var(--ink-sub);
-            font-weight: 700;
-            font-size: 0.88rem;
+            font-size: 0.82rem;
+            letter-spacing: 0.02em;
             padding: 6px 12px;
             border-radius: 999px;
             transition: all 0.22s ease;
@@ -553,8 +556,8 @@
             border: 1px solid var(--border);
             background: var(--surface-strong);
             color: var(--ink-main);
-            font-size: 0.84rem;
-            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 0.02em;
             padding: 6px 13px;
             border-radius: 999px;
             cursor: pointer;
@@ -576,7 +579,7 @@
             z-index: 1;
             max-width: 1000px;
             margin: 0 auto;
-            padding: 88px 20px 64px;
+            padding: 90px 20px 64px;
         }
 
         section {
@@ -596,6 +599,9 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
+            background: var(--surface-strong);
+            padding: 4px 10px;
+            border-radius: 8px;
         }
 
         body.dark-theme .section-kicker {
@@ -604,7 +610,7 @@
 
         .section-kicker::before {
             content: "";
-            width: 16px;
+            width: 14px;
             height: 4px;
             background: var(--main-grad-h);
             border-radius: 1px;
@@ -615,20 +621,32 @@
             letter-spacing: 0.05em;
             color: var(--ink-main);
             line-height: 1.35;
+            text-shadow: 0 2px 14px rgba(255, 255, 255, 0.85);
+        }
+
+        body.dark-theme .section-title {
+            text-shadow: 0 2px 16px rgba(11, 16, 32, 0.9);
         }
 
         .section-sub {
             color: var(--ink-sub);
             font-size: 0.96rem;
             line-height: 1.75;
-            margin-top: 6px;
+            margin-top: 8px;
+            background: var(--surface);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
         }
 
         .glass-card {
             position: relative;
             background: var(--surface);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border: 1px solid var(--border);
             border-radius: var(--radius-xl);
             box-shadow: var(--shadow-sm);
@@ -697,7 +715,7 @@
         }
 
         body.dark-theme .status-pill {
-            background: rgba(35, 42, 74, 0.85);
+            background: rgba(35, 42, 74, 0.88);
             color: var(--purple);
         }
 
@@ -862,8 +880,8 @@
             justify-content: center;
             padding: 0 18px;
             border-radius: 16px;
-            font-size: 13.5px;
-            font-weight: 700;
+            font-size: 0.82rem;
+            letter-spacing: 0.03em;
             text-decoration: none;
             white-space: nowrap;
             background: linear-gradient(135deg, #7eb2ff, #f7a8c8);
@@ -990,9 +1008,8 @@
         }
 
         .pet-charm-text {
-            font-size: 0.92rem;
-            font-weight: 700;
-            letter-spacing: 0.02em;
+            font-size: 0.84rem;
+            letter-spacing: 0.03em;
             color: var(--ink-main);
             white-space: nowrap;
         }
@@ -1312,11 +1329,11 @@
         }
 
         .timeline-title {
-            font-size: 1.24rem;
-            letter-spacing: 0.04em;
+            font-size: 1.18rem;
+            letter-spacing: 0.01em;
             color: var(--ink-main);
             margin-bottom: 10px;
-            line-height: 1.55;
+            line-height: 1.5;
         }
 
         .timeline-body {
@@ -1447,11 +1464,11 @@
         }
 
         .project-title {
-            font-size: 1.24rem;
-            letter-spacing: 0.04em;
+            font-size: 1.18rem;
+            letter-spacing: 0.01em;
             color: var(--ink-main);
             margin-bottom: 10px;
-            line-height: 1.5;
+            line-height: 1.45;
         }
 
         .project-desc {
@@ -1562,10 +1579,10 @@
         }
 
         .honor-title {
-            font-size: 1.12rem;
-            letter-spacing: 0.03em;
+            font-size: 1.08rem;
+            letter-spacing: 0.01em;
             color: var(--ink-main);
-            line-height: 1.55;
+            line-height: 1.5;
         }
 
         .honor-sub {
@@ -1611,11 +1628,15 @@
             position: relative;
             z-index: 1;
             text-align: center;
-            color: var(--ink-muted);
+            color: var(--ink-sub);
             margin: 28px auto 0;
-            padding: 20px 20px 32px;
+            padding: 20px 24px 32px;
             max-width: 1000px;
-            border-top: 1px solid var(--border);
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
         }
 
         .footer-friends {
@@ -1627,12 +1648,13 @@
             flex-wrap: wrap;
             font-size: 0.96rem;
             letter-spacing: 0.03em;
-            color: var(--ink-sub);
+            color: var(--ink-main);
         }
 
         footer p {
             font-size: 0.84rem;
             line-height: 1.75;
+            color: var(--ink-muted);
         }
 
         @media (max-width: 860px) {
@@ -1647,7 +1669,7 @@
             }
 
             .container {
-                padding-top: 156px;
+                padding-top: 162px;
             }
 
             .nav-pill {
@@ -1658,8 +1680,12 @@
                 gap: 8px;
             }
 
+            .brand {
+                font-size: 1.08rem;
+            }
+
             .nav-links a {
-                font-size: 0.84rem;
+                font-size: 0.78rem;
                 padding: 5px 9px;
             }
 
@@ -1733,26 +1759,20 @@
                 <!-- 虎斑小貓（帶三角耳、粉紅內耳、額頭三道虎斑紋、鬍鬚與貓嘴） -->
                 <span class="intro-icon-badge">
                     <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-                        <!-- 貓頭與尖三角貓耳 -->
                         <path
                             d="M6.2 12.2L5.2 4.8L10.6 8.3C11.7 8.0 12.8 7.8 14 7.8C15.2 7.8 16.3 8.0 17.4 8.3L22.8 4.8L21.8 12.2C23.1 13.5 23.8 15.1 23.8 16.8C23.8 20.4 19.6 23.0 14 23.0C8.4 23.0 4.2 20.4 4.2 16.8C4.2 15.1 4.9 13.5 6.2 12.2Z"
                             fill="#ffffff" stroke="#e0639b" stroke-width="1.7" stroke-linejoin="round" />
-                        <!-- 粉紅內耳 -->
                         <path d="M7.1 10.6L6.6 6.8L9.6 8.8Z" fill="#ffb6d6" />
                         <path d="M20.9 10.6L21.4 6.8L18.4 8.8Z" fill="#ffb6d6" />
-                        <!-- 額頭虎斑三條紋 -->
                         <path d="M14 8.2V11.2M11.6 8.7L12.1 10.9M16.4 8.7L15.9 10.9" stroke="#f28ab8" stroke-width="1.4"
                             stroke-linecap="round" />
-                        <!-- 眼睛 -->
                         <ellipse cx="10.4" cy="14.8" rx="1.35" ry="1.65" fill="#3a2f45" />
                         <ellipse cx="17.6" cy="14.8" rx="1.35" ry="1.65" fill="#3a2f45" />
                         <circle cx="10.0" cy="14.3" r="0.45" fill="#ffffff" />
                         <circle cx="17.2" cy="14.3" r="0.45" fill="#ffffff" />
-                        <!-- 小粉鼻與 ω 貓嘴 -->
                         <path d="M13.1 17.0H14.9L14 18.0L13.1 17.0Z" fill="#ff7eb6" />
                         <path d="M11.9 18.9C12.5 19.6 13.5 19.5 14 18.4C14.5 19.5 15.5 19.6 16.1 18.9" stroke="#e0639b"
                             stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-                        <!-- 左右貓鬍鬚 -->
                         <path d="M2.2 15.3L6.2 16.1M2.4 18.1L6.2 17.7M25.8 15.3L21.8 16.1M25.6 18.1L21.8 17.7"
                             stroke="#e0639b" stroke-width="1.3" stroke-linecap="round" />
                     </svg>
@@ -1841,22 +1861,18 @@
             <path d="M13 54C26 41 39 28 51 17" stroke="#5c98f2" stroke-width="1.5" stroke-linecap="round" />
         </svg>
 
-        <!-- 背景左側漂浮虎斑小貓（含三角內耳、虎斑紋、鬍鬚與毛線球） -->
+        <!-- 背景左側漂浮虎斑小貓 -->
         <svg class="decor-item decor-item--drift" style="top: 41%; left: 2.2%; width: 82px; animation-delay: 2.6s;"
             viewBox="0 0 84 84" fill="none">
             <path
                 d="M18 31L14 14L27 22.5C30 21.5 33 21 36 21C39 21 42 21.5 45 22.5L58 14L54 31C57.5 34.5 59.5 39 59.5 44C59.5 53.5 50 58.5 36 58.5C22 58.5 12.5 53.5 12.5 44C12.5 39 14.5 34.5 18 31Z"
                 fill="#ffe8f2" fill-opacity="0.85" stroke="#e586b1" stroke-width="1.7" stroke-linejoin="round" />
-            <!-- 粉紅內耳 -->
             <path d="M19.5 27.5L17.5 18.5L25.5 23.5Z" fill="#f9b5d3" />
             <path d="M52.5 27.5L54.5 18.5L46.5 23.5Z" fill="#f9b5d3" />
-            <!-- 額頭虎斑三條紋 -->
             <path d="M36 22V29M30.5 23.2L31.5 28.2M41.5 23.2L40.5 28.2" stroke="#e586b1" stroke-width="1.7"
                 stroke-linecap="round" />
-            <!-- 兩側貓鬍鬚 -->
             <path d="M7 39L16 41M7.5 45.5L16 44.5M65 39L56 41M64.5 45.5L56 44.5" stroke="#e586b1" stroke-width="1.5"
                 stroke-linecap="round" />
-            <!-- 小毛線球 -->
             <circle cx="58" cy="60" r="8" fill="#c7deff" fill-opacity="0.86" stroke="#5c98f2" stroke-width="1.6" />
             <path d="M52 57.5C56 60 60.5 59.5 64.5 57M53.5 65.5C57.5 63.5 61.5 64 65 65.5" stroke="#5c98f2"
                 stroke-width="1.3" stroke-linecap="round" />
@@ -2043,7 +2059,6 @@
 
                     <div class="pet-charm-strip" aria-label="個人特色標籤">
                         <span class="pet-badge pet-badge--cat" aria-hidden="true">
-                            <!-- 重新繪製虎斑小貓徽章 -->
                             <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
                                 <path
                                     d="M6.2 12.2L5.2 4.8L10.6 8.3C11.7 8.0 12.8 7.8 14 7.8C15.2 7.8 16.3 8.0 17.4 8.3L22.8 4.8L21.8 12.2C23.1 13.5 23.8 15.1 23.8 16.8C23.8 20.4 19.6 23.0 14 23.0C8.4 23.0 4.2 20.4 4.2 16.8C4.2 15.1 4.9 13.5 6.2 12.2Z"
@@ -2537,7 +2552,7 @@
             // 忽略無法存取 localStorage 的環境
         }
 
-        /* ================= 進場動畫控制（延長停留至約 2.8 秒） ================= */
+        /* ================= 進場動畫控制 ================= */
         const introOverlay = document.getElementById('introOverlay');
         const introBarFill = document.getElementById('introBarFill');
         const introPercentText = document.getElementById('introPercentText');
@@ -2580,7 +2595,7 @@
 
             introSkipBtn?.addEventListener('click', () => finishIntro(true));
         }
-        /* ====================================================================== */
+        /* ============================================== */
 
         themeToggle?.addEventListener('click', () => {
             const nextDark = !document.body.classList.contains('dark-theme');
