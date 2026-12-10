@@ -7,11 +7,8 @@
     <title>劉羽軒｜Portfolio &amp; Resume</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Silkscreen:wght@400;700&display=swap"
-        rel="stylesheet" />
-    <link href="https://cdn.jsdelivr.net/npm/@fontpkg/cubic-11/index.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cubic-11@latest/dist/cubic-11.css" />
     <style>
         :root {
             --bg-base: #f6f9ff;
@@ -42,9 +39,8 @@
             --shadow-lg: 0 20px 46px rgba(235, 122, 169, 0.16);
             --radius-xl: 25px;
 
-            --font-pixel: "Silkscreen", "Cubic 11", "Chakra Petch", "Noto Sans TC", monospace;
-            --font-cyber: "Chakra Petch", "Cubic 11", "Noto Sans TC", sans-serif;
-            --font-body: "Noto Sans TC", "Chakra Petch", sans-serif;
+            /* 英文像素 Silkscreen + 繁中像素 Cubic 11（俐方體 11 號） */
+            --font-pixel: "Silkscreen", "Cubic 11", monospace;
 
             --bg-layers:
                 radial-gradient(circle at 12% 14%, rgba(168, 208, 255, 0.6) 0%, transparent 38%),
@@ -96,13 +92,14 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            font-family: var(--font-pixel);
         }
 
         html {
             scroll-behavior: smooth;
             max-width: 100%;
             overflow-x: hidden;
-            font-family: var(--font-body);
+            font-size: 16px;
         }
 
         body {
@@ -116,6 +113,8 @@
             background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px, 100% 100%;
             background-attachment: fixed;
             transition: background-color 0.25s ease, color 0.25s ease;
+            -webkit-font-smoothing: none;
+            font-smooth: never;
         }
 
         .bg-decor-layer {
@@ -237,9 +236,8 @@
         }
 
         .brand {
-            font-family: var(--font-pixel);
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             letter-spacing: 0.04em;
             color: var(--ink-main);
             text-decoration: none;
@@ -252,7 +250,7 @@
         .brand-dot {
             width: 11px;
             height: 11px;
-            border-radius: 3px;
+            border-radius: 2px;
             background: var(--main-grad);
             box-shadow: 0 0 0 3px var(--blue-soft);
         }
@@ -278,9 +276,8 @@
         .nav-links a {
             text-decoration: none;
             color: var(--ink-sub);
-            font-family: var(--font-cyber);
             font-weight: 700;
-            font-size: 0.86rem;
+            font-size: 0.88rem;
             padding: 6px 12px;
             border-radius: 999px;
             transition: all 0.22s ease;
@@ -303,8 +300,7 @@
             border: 1px solid var(--border);
             background: var(--surface-strong);
             color: var(--ink-main);
-            font-family: var(--font-cyber);
-            font-size: 0.81rem;
+            font-size: 0.84rem;
             font-weight: 700;
             padding: 6px 13px;
             border-radius: 999px;
@@ -339,10 +335,9 @@
         }
 
         .section-kicker {
-            font-family: var(--font-pixel);
-            font-size: 0.74rem;
+            font-size: 0.78rem;
             font-weight: 700;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
             color: var(--pink-dark);
             margin-bottom: 8px;
@@ -364,17 +359,16 @@
         }
 
         .section-title {
-            font-family: var(--font-cyber);
             font-size: 1.88rem;
             font-weight: 700;
-            letter-spacing: 0.02em;
+            letter-spacing: 0.03em;
             color: var(--ink-main);
         }
 
         .section-sub {
             color: var(--ink-sub);
-            font-size: 0.96rem;
-            line-height: 1.7;
+            font-size: 1rem;
+            line-height: 1.9;
             margin-top: 6px;
         }
 
@@ -442,8 +436,7 @@
             max-width: calc(100% - 88px);
             background: var(--surface-strong);
             color: var(--blue-dark);
-            font-family: var(--font-cyber);
-            font-size: 0.8rem;
+            font-size: 0.84rem;
             font-weight: 700;
             padding: 6px 14px;
             border-radius: 999px;
@@ -486,11 +479,10 @@
         }
 
         .hero-name {
-            font-family: var(--font-cyber);
-            font-size: 2.6rem;
+            font-size: 2.55rem;
             font-weight: 700;
-            letter-spacing: 0.03em;
-            line-height: 1.2;
+            letter-spacing: 0.04em;
+            line-height: 1.25;
             margin-bottom: 8px;
             background: var(--main-grad);
             -webkit-background-clip: text;
@@ -501,12 +493,11 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            font-family: var(--font-pixel);
-            font-size: 0.84rem;
+            font-size: 0.88rem;
             font-weight: 700;
             color: var(--pink-dark);
             letter-spacing: 0.02em;
-            line-height: 1.5;
+            line-height: 1.6;
             margin-bottom: 14px;
             min-height: 1.6em;
         }
@@ -538,8 +529,9 @@
 
         .hero-bio {
             color: var(--ink-sub);
-            font-size: 0.97rem;
-            line-height: 1.9;
+            font-size: 1rem;
+            line-height: 2.15;
+            letter-spacing: 0.04em;
             margin-bottom: 20px;
         }
 
@@ -550,10 +542,9 @@
         }
 
         .id-chip {
-            font-family: var(--font-cyber);
-            font-size: 0.82rem;
+            font-size: 0.88rem;
             font-weight: 700;
-            padding: 5px 12px;
+            padding: 6px 12px;
             border-radius: 10px;
             background: var(--blue-soft);
             color: var(--blue-dark);
@@ -584,7 +575,6 @@
             flex: 1 1 auto;
             min-width: 0;
             text-align: left;
-            font-family: inherit;
             padding: 11px 16px;
             border-radius: 16px;
             background: var(--surface-strong);
@@ -602,17 +592,15 @@
 
         .contact-mail-label {
             display: block;
-            font-family: var(--font-cyber);
-            font-size: 11.5px;
+            font-size: 12px;
             letter-spacing: 0.04em;
             color: var(--ink-muted);
-            margin-bottom: 3px;
+            margin-bottom: 4px;
         }
 
         .contact-mail-value {
             display: block;
-            font-family: "JetBrains Mono", monospace;
-            font-size: clamp(12.2px, 1.25vw, 13.8px);
+            font-size: clamp(12px, 1.25vw, 14px);
             font-weight: 700;
             color: var(--ink-main);
             white-space: nowrap;
@@ -625,8 +613,7 @@
             justify-content: center;
             padding: 0 18px;
             border-radius: 16px;
-            font-family: var(--font-pixel);
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
             text-decoration: none;
             white-space: nowrap;
@@ -754,10 +741,9 @@
         }
 
         .pet-charm-text {
-            font-family: var(--font-cyber);
-            font-size: 0.92rem;
+            font-size: 0.96rem;
             font-weight: 700;
-            letter-spacing: 0.02em;
+            letter-spacing: 0.03em;
             color: var(--ink-main);
             white-space: nowrap;
         }
@@ -778,9 +764,8 @@
             border: 1px dashed var(--pink);
             border-radius: 15px;
             padding: 11px 14px;
-            font-family: var(--font-cyber);
-            font-size: 0.88rem;
-            line-height: 1.65;
+            font-size: 0.92rem;
+            line-height: 1.85;
             color: var(--ink-main);
             font-weight: 700;
             cursor: pointer;
@@ -812,8 +797,7 @@
         }
 
         .stat-num {
-            font-family: var(--font-pixel);
-            font-size: 1.02rem;
+            font-size: 1.08rem;
             font-weight: 700;
             color: var(--blue-dark);
         }
@@ -831,8 +815,7 @@
         }
 
         .stat-label {
-            font-family: var(--font-cyber);
-            font-size: 0.76rem;
+            font-size: 0.84rem;
             color: var(--ink-sub);
             font-weight: 700;
             margin-top: 4px;
@@ -849,8 +832,7 @@
             border: 1px solid var(--border);
             background: var(--surface-strong);
             color: var(--ink-sub);
-            font-family: var(--font-cyber);
-            font-size: 0.86rem;
+            font-size: 0.9rem;
             font-weight: 700;
             padding: 8px 16px;
             border-radius: 999px;
@@ -888,9 +870,8 @@
             border-radius: 14px;
             background: var(--surface-strong);
             color: var(--ink-main);
-            font-family: var(--font-cyber);
             font-weight: 700;
-            font-size: 0.93rem;
+            font-size: 0.96rem;
             border: 1px solid var(--border);
             transition: all 0.22s ease;
             cursor: default;
@@ -1045,8 +1026,7 @@
         .timeline-stage {
             display: inline-flex;
             align-items: center;
-            font-family: var(--font-cyber);
-            font-size: 0.8rem;
+            font-size: 0.86rem;
             font-weight: 700;
             padding: 4px 12px;
             border-radius: 999px;
@@ -1078,25 +1058,24 @@
         }
 
         .timeline-year {
-            font-family: "JetBrains Mono", monospace;
-            font-size: 0.8rem;
+            font-size: 0.86rem;
             font-weight: 700;
             color: var(--ink-muted);
         }
 
         .timeline-title {
-            font-family: var(--font-cyber);
-            font-size: 1.18rem;
+            font-size: 1.2rem;
             font-weight: 700;
             color: var(--ink-main);
             margin-bottom: 10px;
-            line-height: 1.45;
+            line-height: 1.65;
         }
 
         .timeline-body {
             color: var(--ink-sub);
-            font-size: 0.95rem;
-            line-height: 1.85;
+            font-size: 1rem;
+            line-height: 2.1;
+            letter-spacing: 0.03em;
         }
 
         .timeline-tags {
@@ -1107,10 +1086,9 @@
         }
 
         .t-tag {
-            font-family: var(--font-cyber);
-            font-size: 0.79rem;
+            font-size: 0.84rem;
             font-weight: 700;
-            padding: 3px 10px;
+            padding: 4px 10px;
             border-radius: 8px;
             background: var(--surface-strong);
             color: var(--ink-sub);
@@ -1168,8 +1146,7 @@
         }
 
         .project-category {
-            font-family: var(--font-cyber);
-            font-size: 0.8rem;
+            font-size: 0.86rem;
             font-weight: 700;
             padding: 4px 11px;
             border-radius: 8px;
@@ -1205,8 +1182,7 @@
         }
 
         .favorite-tag {
-            font-family: var(--font-cyber);
-            font-size: 0.78rem;
+            font-size: 0.84rem;
             font-weight: 700;
             padding: 4px 10px;
             border-radius: 8px;
@@ -1219,31 +1195,31 @@
         }
 
         .project-index {
-            font-family: var(--font-pixel);
-            font-size: 0.8rem;
+            font-size: 0.86rem;
             font-weight: 700;
             color: var(--ink-muted);
         }
 
         .project-title {
-            font-family: var(--font-cyber);
             font-size: 1.2rem;
             font-weight: 700;
             color: var(--ink-main);
             margin-bottom: 10px;
-            line-height: 1.42;
+            line-height: 1.6;
         }
 
         .project-desc {
             color: var(--ink-sub);
-            font-size: 0.94rem;
-            line-height: 1.82;
+            font-size: 0.98rem;
+            line-height: 2.08;
+            letter-spacing: 0.03em;
             margin-bottom: 16px;
         }
 
         .project-role {
-            font-size: 0.89rem;
-            line-height: 1.75;
+            font-size: 0.94rem;
+            line-height: 2.02;
+            letter-spacing: 0.03em;
             color: var(--ink-main);
             background: var(--blue-soft);
             border-radius: 13px;
@@ -1262,7 +1238,6 @@
         }
 
         .project-role strong {
-            font-family: var(--font-cyber);
             color: var(--blue-dark);
         }
 
@@ -1287,8 +1262,7 @@
             align-items: center;
             gap: 5px;
             margin-top: 12px;
-            font-family: var(--font-cyber);
-            font-size: 0.88rem;
+            font-size: 0.92rem;
             font-weight: 700;
             text-decoration: none;
             color: var(--blue-dark);
@@ -1321,8 +1295,7 @@
         .honor-badge {
             display: inline-block;
             width: fit-content;
-            font-family: var(--font-cyber);
-            font-size: 0.77rem;
+            font-size: 0.84rem;
             font-weight: 700;
             padding: 4px 10px;
             border-radius: 8px;
@@ -1345,16 +1318,16 @@
         }
 
         .honor-title {
-            font-family: var(--font-cyber);
-            font-size: 1.06rem;
+            font-size: 1.08rem;
             font-weight: 700;
             color: var(--ink-main);
-            line-height: 1.45;
+            line-height: 1.65;
         }
 
         .honor-sub {
-            font-size: 0.87rem;
-            line-height: 1.75;
+            font-size: 0.92rem;
+            line-height: 1.95;
+            letter-spacing: 0.03em;
             color: var(--ink-sub);
         }
 
@@ -1409,16 +1382,15 @@
             gap: 10px;
             margin-bottom: 10px;
             flex-wrap: wrap;
-            font-family: var(--font-pixel);
-            font-size: 0.92rem;
+            font-size: 0.96rem;
             font-weight: 700;
+            letter-spacing: 0.03em;
             color: var(--ink-sub);
         }
 
         footer p {
-            font-family: "JetBrains Mono", monospace;
-            font-size: 0.8rem;
-            line-height: 1.65;
+            font-size: 0.84rem;
+            line-height: 1.85;
         }
 
         @media (max-width: 860px) {
@@ -1445,7 +1417,7 @@
             }
 
             .nav-links a {
-                font-size: 0.82rem;
+                font-size: 0.84rem;
                 padding: 5px 9px;
             }
 
@@ -1461,8 +1433,8 @@
             }
 
             .status-pill {
-                font-size: 0.76rem;
-                line-height: 1.45;
+                font-size: 0.78rem;
+                line-height: 1.6;
                 padding: 6px 12px;
                 max-width: calc(100% - 54px);
                 align-items: flex-start;
