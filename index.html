@@ -1993,11 +1993,28 @@
         }
 
         @media (max-width: 860px) {
+            body:not(.dark-theme) {
+                --bg-tint: linear-gradient(155deg, rgba(245, 249, 255, 0.04) 0%, rgba(255, 248, 251, 0.04) 100%);
+                --surface: rgba(255, 255, 255, 0.24);
+                --surface-strong: rgba(255, 255, 255, 0.46);
+            }
+
+            body.dark-theme {
+                --bg-tint: linear-gradient(160deg, rgba(11, 16, 32, 0.14) 0%, rgba(23, 20, 41, 0.16) 100%);
+                --surface: rgba(18, 22, 44, 0.28);
+                --surface-strong: rgba(28, 34, 66, 0.48);
+            }
 
             body,
             .intro-overlay {
                 background-attachment: scroll, scroll;
-                background-position: center center, 62% center;
+                background-size: 100% 100%, auto 100vh;
+                background-position: center center, 72% center;
+            }
+
+            .glass-card {
+                backdrop-filter: blur(2px);
+                -webkit-backdrop-filter: blur(2px);
             }
 
             .hero-bento {
@@ -2019,6 +2036,11 @@
                 align-items: center;
                 row-gap: 7px;
                 column-gap: 8px;
+                background: rgba(255, 255, 255, 0.66);
+            }
+
+            body.dark-theme aside.sidebar-nav {
+                background: rgba(18, 22, 44, 0.72);
             }
 
             body.is-entered aside.sidebar-nav {
