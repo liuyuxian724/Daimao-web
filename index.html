@@ -1993,6 +1993,12 @@
         }
 
         @media (max-width: 860px) {
+
+            body,
+            .intro-overlay {
+                background-attachment: scroll, scroll;
+            }
+
             .hero-bento {
                 grid-template-columns: 1fr;
             }
@@ -3370,10 +3376,21 @@
         bindInteractiveClickAndKey(funFactBox, nextFunFact);
         bindInteractiveClickAndKey(avatarEgg, triggerAvatarConfetti);
 
+        const subNavLinks = document.querySelectorAll('.sub-nav-link');
+
+        function clearSubNavSelection(attrName) {
+            document.querySelectorAll(`.sub-nav-link[${attrName}]`).forEach((l) => {
+                l.classList.remove('is-selected');
+            });
+        }
+
         const domainBtns = document.querySelectorAll('[data-skill-domain]');
         const skillPills = document.querySelectorAll('.skill-pill');
 
         function setSkillDomain(domain) {
+            if (domain === 'all') {
+                clearSubNavSelection('data-skill-jump');
+            }
             domainBtns.forEach((b) => b.classList.toggle('active', b.dataset.skillDomain === domain));
             skillPills.forEach((pill) => {
                 const match = domain === 'all' || pill.dataset.domain === domain;
@@ -3389,6 +3406,9 @@
         const timelineCards = document.querySelectorAll('.timeline-card');
 
         function setStageFilter(targetStage) {
+            if (targetStage === 'all') {
+                clearSubNavSelection('data-stage-jump');
+            }
             stageBtns.forEach((b) => b.classList.toggle('active', b.dataset.stageFilter === targetStage));
             timelineCards.forEach((card) => {
                 const match = targetStage === 'all' || card.dataset.stage === targetStage;
@@ -3408,6 +3428,9 @@
         const projectCards = document.querySelectorAll('.project-card');
 
         function setProjectFilter(category) {
+            if (category === 'all') {
+                clearSubNavSelection('data-project-jump');
+            }
             projectBtns.forEach((b) => b.classList.toggle('active', b.dataset.projectFilter === category));
             projectCards.forEach((card) => {
                 const match = category === 'all' || card.dataset.category === category;
@@ -3427,6 +3450,9 @@
         const honorCards = document.querySelectorAll('.honor-card');
 
         function setHonorFilter(honorType) {
+            if (honorType === 'all') {
+                clearSubNavSelection('data-honor-jump');
+            }
             honorBtns.forEach((b) => b.classList.toggle('active', b.dataset.honorFilter === honorType));
             honorCards.forEach((card) => {
                 const match = honorType === 'all' || card.dataset.honorType === honorType;
@@ -3442,7 +3468,6 @@
             btn.addEventListener('click', () => setHonorFilter(btn.dataset.honorFilter));
         });
 
-        const subNavLinks = document.querySelectorAll('.sub-nav-link');
         subNavLinks.forEach((link) => {
             link.addEventListener('click', (e) => {
                 e.preventDefault();
