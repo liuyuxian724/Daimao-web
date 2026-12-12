@@ -8,14 +8,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@400;500;700&family=Silkscreen:wght@400;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Quicksand:wght@600;700&display=swap"
         rel="stylesheet" />
     <style>
-        /* 直接引入官方開源 Cubic 11（俐方體 11 號）WOFF2 字型，確保中文標題 100% 呈現純正繁中像素點陣 */
+        /* Version B A/B 測試：改用開源粉圓體 (jf-openhuninn) 呈現圓潤清新視覺風格 */
         @font-face {
-            font-family: "Cubic 11";
-            src: url("https://cdn.jsdelivr.net/gh/ACh-K/Cubic-11@main/fonts/web/Cubic_11.woff2") format("woff2"),
-                url("https://cdn.jsdelivr.net/gh/ACh-K/Cubic-11@main/fonts/web/Cubic_11.woff") format("woff");
+            font-family: "jf-openhuninn";
+            src: url("https://cdn.jsdelivr.net/gh/justfont/open-huninn-font@master/font/jf-openhuninn-2.0.woff2") format("woff2");
             font-weight: normal;
             font-style: normal;
             font-display: swap;
@@ -53,8 +52,8 @@
             --shadow-lg: 0 20px 46px rgba(235, 122, 169, 0.2);
             --radius-xl: 25px;
 
-            /* 像素字體：英文 Silkscreen + 繁中 Cubic 11 + DotGothic16 備援 */
-            --font-pixel: "Silkscreen", "Cubic 11", "DotGothic16", monospace;
+            /* Version B 圓潤無襯線標題字體：英文 Quicksand + 繁中粉圓體 jf-openhuninn */
+            --font-pixel: "Quicksand", "jf-openhuninn", "Noto Sans TC", sans-serif;
             /* 內文與卡片小標題專用：清晰易讀的思源黑體 */
             --font-body: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
