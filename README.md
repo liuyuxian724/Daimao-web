@@ -16,3 +16,5 @@ GitHub Pages 網址：https://liuyuxian724.github.io/Daimao-web/
 ## A/B 測試紀錄（字體視覺風格）
 * **Version A（`ab-test/version-a` — 最終採用）**：標題採用 `Silkscreen` 搭配繁中點陣字型 `Cubic 11`，內文使用 `Noto Sans TC`，能突顯個人網站的科技感與數位創作特色。
 * **Version B（`ab-test/version-b` — 對照測試）**：標題改為圓潤無襯線字型 `Quicksand` 搭配開源粉圓體 `jf-openhuninn`，整體偏向柔和日系風格，但辨識度與個人風格張力不如 Version A 鮮明，故正式版保留 Version A。
+
+我在這次作業中使用 git revert 回復某個 commit（`db7163f`），原因是為了演練版本還原流程，先建立一筆暫時性測試提交，再使用 `git revert` 安全還原並保留完整的提交歷史紀錄。
