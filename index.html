@@ -113,12 +113,20 @@
             font-family: var(--font-body);
             color: var(--ink-main);
             background-color: var(--bg-base);
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* 鎖定在視窗大小（100vw × 100vh）的背景圖層，避免手機版被整頁高度拉大糊掉 */
+        .fixed-bg-wallpaper {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-color: var(--bg-base);
             background-image: var(--bg-tint), var(--bg-photo);
             background-size: cover, cover;
             background-position: center center, center center;
             background-repeat: no-repeat, no-repeat;
-            background-attachment: fixed, fixed;
-            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
         button,
@@ -2005,12 +2013,6 @@
                 --surface-strong: rgba(28, 34, 66, 0.48);
             }
 
-            body {
-                background-attachment: scroll, scroll;
-                background-size: cover, cover;
-                background-position: center center, center center;
-            }
-
             .glass-card {
                 backdrop-filter: blur(2px);
                 -webkit-backdrop-filter: blur(2px);
@@ -2164,6 +2166,8 @@
 </head>
 
 <body class="is-loading">
+    <div class="fixed-bg-wallpaper" aria-hidden="true"></div>
+
     <!-- 進場載入畫面 -->
     <div class="intro-overlay" id="introOverlay" role="dialog" aria-label="網頁進場動畫">
         <div class="intro-card">
