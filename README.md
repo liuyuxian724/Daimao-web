@@ -12,3 +12,5 @@ GitHub Pages 網址：https://liuyuxian724.github.io/Daimao-web/
 * **版本回覆 (Revert)**：演練使用 `git revert` 還原指定提交並保留完整歷史紀錄。
 * **A/B 測試**：針對不同排版與視覺呈現進行比較測試並記錄最佳方案。
 * **GitHub Pages 部署**：透過 `main` 分支自動部署靜態網頁。
+
+測試版本回復功能
